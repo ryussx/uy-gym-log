@@ -2,10 +2,10 @@ var vt;
 (function(t) {
   t[t.SCAN_MODE_LOW_POWER = 0] = "SCAN_MODE_LOW_POWER", t[t.SCAN_MODE_BALANCED = 1] = "SCAN_MODE_BALANCED", t[t.SCAN_MODE_LOW_LATENCY = 2] = "SCAN_MODE_LOW_LATENCY";
 })(vt || (vt = {}));
-var _t;
+var Rt;
 (function(t) {
   t[t.PHY_LE_1M = 1] = "PHY_LE_1M", t[t.PHY_LE_2M = 2] = "PHY_LE_2M", t[t.PHY_LE_CODED = 3] = "PHY_LE_CODED", t[t.PHY_LE_ALL_SUPPORTED = 255] = "PHY_LE_ALL_SUPPORTED";
-})(_t || (_t = {}));
+})(Rt || (Rt = {}));
 var It;
 (function(t) {
   t[t.CONNECTION_PRIORITY_BALANCED = 0] = "CONNECTION_PRIORITY_BALANCED", t[t.CONNECTION_PRIORITY_HIGH = 1] = "CONNECTION_PRIORITY_HIGH", t[t.CONNECTION_PRIORITY_LOW_POWER = 2] = "CONNECTION_PRIORITY_LOW_POWER";
@@ -20,45 +20,45 @@ class it extends Error {
     super(e), this.message = e, this.code = n, this.data = s;
   }
 }
-const Dn = (t) => {
+const Tn = (t) => {
   var e, n;
   return t?.androidBridge ? "android" : !((n = (e = t?.webkit) === null || e === void 0 ? void 0 : e.messageHandlers) === null || n === void 0) && n.bridge ? "ios" : "web";
-}, Tn = (t) => {
-  const e = t.CapacitorCustomPlatform || null, n = t.Capacitor || {}, s = n.Plugins = n.Plugins || {}, i = () => e !== null ? e.name : Dn(t), a = () => i() !== "web", o = (f) => {
-    const m = l.get(f);
-    return !!(m?.platforms.has(i()) || c(f));
+}, An = (t) => {
+  const e = t.CapacitorCustomPlatform || null, n = t.Capacitor || {}, s = n.Plugins = n.Plugins || {}, i = () => e !== null ? e.name : Tn(t), a = () => i() !== "web", o = (f) => {
+    const g = u.get(f);
+    return !!(g?.platforms.has(i()) || c(f));
   }, c = (f) => {
-    var m;
-    return (m = n.PluginHeaders) === null || m === void 0 ? void 0 : m.find((v) => v.name === f);
-  }, d = (f) => t.console.error(f), l = /* @__PURE__ */ new Map(), h = (f, m = {}) => {
-    const v = l.get(f);
+    var g;
+    return (g = n.PluginHeaders) === null || g === void 0 ? void 0 : g.find((v) => v.name === f);
+  }, d = (f) => t.console.error(f), u = /* @__PURE__ */ new Map(), h = (f, g = {}) => {
+    const v = u.get(f);
     if (v)
       return console.warn(`Capacitor plugin "${f}" already registered. Cannot register plugins twice.`), v.proxy;
-    const y = i(), b = c(f);
-    let u;
-    const p = async () => (!u && y in m ? u = typeof m[y] == "function" ? u = await m[y]() : u = m[y] : e !== null && !u && "web" in m && (u = typeof m.web == "function" ? u = await m.web() : u = m.web), u), D = (S, x) => {
+    const m = i(), b = c(f);
+    let l;
+    const p = async () => (!l && m in g ? l = typeof g[m] == "function" ? l = await g[m]() : l = g[m] : e !== null && !l && "web" in g && (l = typeof g.web == "function" ? l = await g.web() : l = g.web), l), T = (S, x) => {
       var z, V;
       if (b) {
-        const Z = b?.methods.find((g) => x === g.name);
+        const Z = b?.methods.find((y) => x === y.name);
         if (Z)
-          return Z.rtype === "promise" ? (g) => n.nativePromise(f, x.toString(), g) : (g, $) => n.nativeCallback(f, x.toString(), g, $);
+          return Z.rtype === "promise" ? (y) => n.nativePromise(f, x.toString(), y) : (y, $) => n.nativeCallback(f, x.toString(), y, $);
         if (S)
           return (z = S[x]) === null || z === void 0 ? void 0 : z.bind(S);
       } else {
         if (S)
           return (V = S[x]) === null || V === void 0 ? void 0 : V.bind(S);
-        throw new it(`"${f}" plugin is not implemented on ${y}`, xe.Unimplemented);
+        throw new it(`"${f}" plugin is not implemented on ${m}`, xe.Unimplemented);
       }
     }, P = (S) => {
       let x;
       const z = (...V) => {
-        const Z = p().then((g) => {
-          const $ = D(g, S);
+        const Z = p().then((y) => {
+          const $ = T(y, S);
           if ($) {
             const H = $(...V);
             return x = H?.remove, H;
           } else
-            throw new it(`"${f}.${S}()" is not implemented on ${y}`, xe.Unimplemented);
+            throw new it(`"${f}.${S}()" is not implemented on ${m}`, xe.Unimplemented);
         });
         return S === "addListener" && (Z.remove = async () => x()), Z;
       };
@@ -67,14 +67,14 @@ const Dn = (t) => {
         writable: !1,
         configurable: !1
       }), z;
-    }, C = P("addListener"), T = P("removeListener"), j = (S, x) => {
+    }, C = P("addListener"), A = P("removeListener"), j = (S, x) => {
       const z = C({ eventName: S }, x), V = async () => {
-        const g = await z;
-        T({
+        const y = await z;
+        A({
           eventName: S,
-          callbackId: g
+          callbackId: y
         }, x);
-      }, Z = new Promise((g) => z.then(() => g({ remove: V })));
+      }, Z = new Promise((y) => z.then(() => y({ remove: V })));
       return Z.remove = async () => {
         console.warn("Using addListener() without 'await' is deprecated."), await V();
       }, Z;
@@ -88,20 +88,20 @@ const Dn = (t) => {
           case "addListener":
             return b ? j : C;
           case "removeListener":
-            return T;
+            return A;
           default:
             return P(x);
         }
       }
     });
-    return s[f] = $e, l.set(f, {
+    return s[f] = $e, u.set(f, {
       name: f,
       proxy: $e,
-      platforms: /* @__PURE__ */ new Set([...Object.keys(m), ...b ? [y] : []])
+      platforms: /* @__PURE__ */ new Set([...Object.keys(g), ...b ? [m] : []])
     }), $e;
   };
   return n.convertFileSrc || (n.convertFileSrc = (f) => f), n.getPlatform = i, n.handleError = d, n.isNativePlatform = a, n.isPluginAvailable = o, n.registerPlugin = h, n.Exception = it, n.DEBUG = !!n.DEBUG, n.isLoggingEnabled = !!n.isLoggingEnabled, n;
-}, An = (t) => t.Capacitor = Tn(t), B = /* @__PURE__ */ An(typeof globalThis < "u" ? globalThis : typeof self < "u" ? self : typeof window < "u" ? window : typeof global < "u" ? global : {}), re = B.registerPlugin;
+}, Mn = (t) => t.Capacitor = An(t), B = /* @__PURE__ */ Mn(typeof globalThis < "u" ? globalThis : typeof self < "u" ? self : typeof window < "u" ? window : typeof global < "u" ? global : {}), re = B.registerPlugin;
 class oe {
   constructor() {
     this.listeners = {}, this.retainedEventArguments = {}, this.windowListeners = {};
@@ -171,8 +171,8 @@ class oe {
     }));
   }
 }
-const Rt = (t) => encodeURIComponent(t).replace(/%(2[346B]|5E|60|7C)/g, decodeURIComponent).replace(/[()]/g, escape), Ft = (t) => t.replace(/(%[\dA-F]{2})+/gi, decodeURIComponent);
-class Mn extends oe {
+const _t = (t) => encodeURIComponent(t).replace(/%(2[346B]|5E|60|7C)/g, decodeURIComponent).replace(/[()]/g, escape), Ft = (t) => t.replace(/(%[\dA-F]{2})+/gi, decodeURIComponent);
+class Rn extends oe {
   async getCookies() {
     const e = document.cookie, n = {};
     return e.split(";").forEach((s) => {
@@ -184,7 +184,7 @@ class Mn extends oe {
   }
   async setCookie(e) {
     try {
-      const n = Rt(e.key), s = Rt(e.value), i = e.expires ? `; expires=${e.expires.replace("expires=", "")}` : "", a = (e.path || "/").replace("path=", ""), o = e.url != null && e.url.length > 0 ? `domain=${e.url}` : "";
+      const n = _t(e.key), s = _t(e.value), i = e.expires ? `; expires=${e.expires.replace("expires=", "")}` : "", a = (e.path || "/").replace("path=", ""), o = e.url != null && e.url.length > 0 ? `domain=${e.url}` : "";
       document.cookie = `${n}=${s || ""}${i}; path=${a}; ${o};`;
     } catch (n) {
       return Promise.reject(n);
@@ -215,25 +215,25 @@ class Mn extends oe {
   }
 }
 re("CapacitorCookies", {
-  web: () => new Mn()
+  web: () => new Rn()
 });
-const _n = async (t) => new Promise((e, n) => {
+const In = async (t) => new Promise((e, n) => {
   const s = new FileReader();
   s.onload = () => {
     const i = s.result;
     e(i.indexOf(",") >= 0 ? i.split(",")[1] : i);
   }, s.onerror = (i) => n(i), s.readAsDataURL(t);
-}), In = (t = {}) => {
+}), _n = (t = {}) => {
   const e = Object.keys(t);
   return Object.keys(t).map((i) => i.toLocaleLowerCase()).reduce((i, a, o) => (i[a] = t[e[o]], i), {});
-}, Rn = (t, e = !0) => t ? Object.entries(t).reduce((s, i) => {
+}, Fn = (t, e = !0) => t ? Object.entries(t).reduce((s, i) => {
   const [a, o] = i;
   let c, d;
-  return Array.isArray(o) ? (d = "", o.forEach((l) => {
-    c = e ? encodeURIComponent(l) : l, d += `${a}=${c}&`;
+  return Array.isArray(o) ? (d = "", o.forEach((u) => {
+    c = e ? encodeURIComponent(u) : u, d += `${a}=${c}&`;
   }), d.slice(0, -1)) : (c = e ? encodeURIComponent(o) : o, d = `${a}=${c}`), `${s}&${d}`;
 }, "").substr(1) : null, sn = (t, e = {}) => {
-  const n = Object.assign({ method: t.method || "GET", headers: t.headers }, e), i = In(t.headers)["content-type"] || "";
+  const n = Object.assign({ method: t.method || "GET", headers: t.headers }, e), i = _n(t.headers)["content-type"] || "";
   if (typeof t.data == "string")
     n.body = t.data;
   else if (i.includes("application/x-www-form-urlencoded")) {
@@ -256,20 +256,20 @@ const _n = async (t) => new Promise((e, n) => {
   } else (i.includes("application/json") || typeof t.data == "object") && (n.body = JSON.stringify(t.data));
   return n;
 };
-class Fn extends oe {
+class Nn extends oe {
   /**
    * Perform an Http request given a set of options
    * @param options Options to build the HTTP request
    */
   async request(e) {
-    const n = sn(e, e.webFetchExtra), s = Rn(e.params, e.shouldEncodeUrlParams), i = s ? `${e.url}?${s}` : e.url, a = await fetch(i, n), o = a.headers.get("content-type") || "";
+    const n = sn(e, e.webFetchExtra), s = Fn(e.params, e.shouldEncodeUrlParams), i = s ? `${e.url}?${s}` : e.url, a = await fetch(i, n), o = a.headers.get("content-type") || "";
     let { responseType: c = "text" } = a.ok ? e : {};
     o.includes("application/json") && (c = "json");
-    let d, l;
+    let d, u;
     switch (c) {
       case "arraybuffer":
       case "blob":
-        l = await a.blob(), d = await _n(l);
+        u = await a.blob(), d = await In(u);
         break;
       case "json":
         d = await a.json();
@@ -280,8 +280,8 @@ class Fn extends oe {
         d = await a.text();
     }
     const h = {};
-    return a.headers.forEach((f, m) => {
-      h[m] = f;
+    return a.headers.forEach((f, g) => {
+      h[g] = f;
     }), {
       data: d,
       headers: h,
@@ -326,7 +326,7 @@ class Fn extends oe {
   }
 }
 re("CapacitorHttp", {
-  web: () => new Fn()
+  web: () => new Nn()
 });
 var Nt;
 (function(t) {
@@ -336,7 +336,7 @@ var Bt;
 (function(t) {
   t.StatusBar = "StatusBar", t.NavigationBar = "NavigationBar";
 })(Bt || (Bt = {}));
-class Nn extends oe {
+class Bn extends oe {
   async setStyle() {
     this.unavailable("not available for web");
   }
@@ -351,15 +351,15 @@ class Nn extends oe {
   }
 }
 re("SystemBars", {
-  web: () => new Nn()
+  web: () => new Bn()
 });
-function Bn(t) {
+function qn(t) {
   return new DataView(Uint8Array.from(t).buffer);
 }
-function qn(t) {
+function jn(t) {
   return Array.from(new Uint8Array(t.buffer, t.byteOffset, t.byteLength));
 }
-function jn(t) {
+function Un(t) {
   return `0000${t.toString(16).padStart(4, "0")}-0000-1000-8000-00805f9b34fb`;
 }
 function Ae(t) {
@@ -367,19 +367,19 @@ function Ae(t) {
   let n, s, i = 1, a = 0;
   for (n = 0; n < t.length; n++)
     s = t.charCodeAt(n), (s > 47 && s < 58 || s > 64 && s < 71 || s > 96 && s < 103) && (a = a << 4 ^ (s > 64 ? s + 9 : s) & 15, (i ^= 1) && e.push(a & 255));
-  return Bn(e);
+  return qn(e);
 }
 function Me(t) {
-  return qn(t).map((e) => {
+  return jn(t).map((e) => {
     let n = e.toString(16);
     return n.length == 1 && (n = "0" + n), n;
   }).join("");
 }
-function Un(t) {
+function Vn(t) {
   if (typeof t == "string")
     return t;
   if (typeof t == "number")
-    return jn(t);
+    return Un(t);
   throw new Error("Invalid UUID");
 }
 function qt(t) {
@@ -410,24 +410,24 @@ function at(t) {
   return t;
 }
 const w = re("BluetoothLe", {
-  web: () => Promise.resolve().then(() => Ts).then((t) => new t.BluetoothLeWeb())
-}), Vn = () => {
+  web: () => Promise.resolve().then(() => Rs).then((t) => new t.BluetoothLeWeb())
+}), Hn = () => {
   let t = Promise.resolve();
   return (e) => new Promise((n, s) => {
     t = t.then(() => e()).then(n).catch(s);
   });
 };
 function rt(t) {
-  return t ? Vn() : (e) => e();
+  return t ? Hn() : (e) => e();
 }
-function A(t) {
+function M(t) {
   if (typeof t != "string")
     throw new Error(`Invalid UUID type ${typeof t}. Expected string.`);
   if (t = t.toLowerCase(), !(t.search(/^[0-9a-f]{8}\b-[0-9a-f]{4}\b-[0-9a-f]{4}\b-[0-9a-f]{4}\b-[0-9a-f]{12}$/) >= 0))
     throw new Error(`Invalid UUID format ${t}. Expected 128 bit string (e.g. "0000180d-0000-1000-8000-00805f9b34fb").`);
   return t;
 }
-class Hn {
+class Kn {
   constructor() {
     this.scanListener = null, this.eventListeners = /* @__PURE__ */ new Map(), this.queue = rt(!0);
   }
@@ -527,7 +527,7 @@ class Hn {
   async getConnectedDevices(e) {
     if (!Array.isArray(e))
       throw new Error("services must be an array");
-    return e = e.map(A), this.queue(async () => (await w.getConnectedDevices({ services: e })).devices);
+    return e = e.map(M), this.queue(async () => (await w.getConnectedDevices({ services: e })).devices);
   }
   async getBondedDevices() {
     return this.queue(async () => (await w.getBondedDevices()).devices);
@@ -582,7 +582,7 @@ class Hn {
     });
   }
   async read(e, n, s, i) {
-    return n = A(n), s = A(s), await this.queue(async () => {
+    return n = M(n), s = M(s), await this.queue(async () => {
       const o = await w.read(Object.assign({
         deviceId: e,
         service: n,
@@ -592,7 +592,7 @@ class Hn {
     });
   }
   async write(e, n, s, i, a) {
-    return n = A(n), s = A(s), this.queue(async () => {
+    return n = M(n), s = M(s), this.queue(async () => {
       if (!i?.buffer)
         throw new Error("Invalid data.");
       let o = i;
@@ -605,7 +605,7 @@ class Hn {
     });
   }
   async writeWithoutResponse(e, n, s, i, a) {
-    n = A(n), s = A(s), await this.queue(async () => {
+    n = M(n), s = M(s), await this.queue(async () => {
       if (!i?.buffer)
         throw new Error("Invalid data.");
       let o = i;
@@ -618,7 +618,7 @@ class Hn {
     });
   }
   async readDescriptor(e, n, s, i, a) {
-    return n = A(n), s = A(s), i = A(i), await this.queue(async () => {
+    return n = M(n), s = M(s), i = M(i), await this.queue(async () => {
       const c = await w.readDescriptor(Object.assign({
         deviceId: e,
         service: n,
@@ -629,7 +629,7 @@ class Hn {
     });
   }
   async writeDescriptor(e, n, s, i, a, o) {
-    return n = A(n), s = A(s), i = A(i), this.queue(async () => {
+    return n = M(n), s = M(s), i = M(i), this.queue(async () => {
       if (!a?.buffer)
         throw new Error("Invalid data.");
       let c = a;
@@ -643,12 +643,12 @@ class Hn {
     });
   }
   async startNotifications(e, n, s, i, a) {
-    n = A(n), s = A(s), await this.queue(async () => {
+    n = M(n), s = M(s), await this.queue(async () => {
       var o;
       const c = `notification|${e}|${n}|${s}`;
       await ((o = this.eventListeners.get(c)) === null || o === void 0 ? void 0 : o.remove());
-      const d = await w.addListener(c, (l) => {
-        i(this.convertValue(l?.value));
+      const d = await w.addListener(c, (u) => {
+        i(this.convertValue(u?.value));
       });
       this.eventListeners.set(c, d), await w.startNotifications(Object.assign({
         deviceId: e,
@@ -658,7 +658,7 @@ class Hn {
     });
   }
   async stopNotifications(e, n, s) {
-    n = A(n), s = A(s), await this.queue(async () => {
+    n = M(n), s = M(s), await this.queue(async () => {
       var i;
       const a = `notification|${e}|${n}|${s}`;
       await ((i = this.eventListeners.get(a)) === null || i === void 0 ? void 0 : i.remove()), this.eventListeners.delete(a), await w.stopNotifications({
@@ -669,7 +669,7 @@ class Hn {
     });
   }
   validateRequestBleDeviceOptions(e) {
-    return e = Object.assign({}, e), e.services && (e.services = e.services.map(A)), e.optionalServices && (e.optionalServices = e.optionalServices.map(A)), e.serviceData && B.getPlatform() !== "web" && (e.serviceData = e.serviceData.map((n) => Object.assign(Object.assign({}, n), { serviceUuid: A(n.serviceUuid), dataPrefix: je(n.dataPrefix), mask: je(n.mask) }))), e.manufacturerData && (B.getPlatform() !== "web" ? e.manufacturerData = e.manufacturerData.map((n) => Object.assign(Object.assign({}, n), { dataPrefix: je(n.dataPrefix), mask: je(n.mask) })) : e.manufacturerData = e.manufacturerData.map((n) => Object.assign(Object.assign({}, n), { dataPrefix: jt(n.dataPrefix), mask: jt(n.mask) }))), e;
+    return e = Object.assign({}, e), e.services && (e.services = e.services.map(M)), e.optionalServices && (e.optionalServices = e.optionalServices.map(M)), e.serviceData && B.getPlatform() !== "web" && (e.serviceData = e.serviceData.map((n) => Object.assign(Object.assign({}, n), { serviceUuid: M(n.serviceUuid), dataPrefix: je(n.dataPrefix), mask: je(n.mask) }))), e.manufacturerData && (B.getPlatform() !== "web" ? e.manufacturerData = e.manufacturerData.map((n) => Object.assign(Object.assign({}, n), { dataPrefix: je(n.dataPrefix), mask: je(n.mask) })) : e.manufacturerData = e.manufacturerData.map((n) => Object.assign(Object.assign({}, n), { dataPrefix: jt(n.dataPrefix), mask: jt(n.mask) }))), e;
   }
   convertValue(e) {
     return typeof e == "string" ? Ae(e) : e === void 0 ? new DataView(new ArrayBuffer(0)) : e;
@@ -683,7 +683,7 @@ class Hn {
     return n;
   }
 }
-const me = new Hn(), ot = 256, ct = 10, Kn = 4e3;
+const me = new Kn(), ot = 256, ct = 10, Wn = 4e3;
 class an {
   constructor() {
     this.sampleFns = [], this.statusFns = [], this.tareKg = 0, this.lastRaw = 0, this.lostTimer = null, this.status = "idle";
@@ -703,7 +703,7 @@ class an {
   emitRaw(e) {
     this.lastRaw = e;
     const n = { t: Date.now(), kg: e - this.tareKg };
-    this.setStatus("live"), this.sampleFns.forEach((s) => s(n)), this.lostTimer && clearTimeout(this.lostTimer), this.lostTimer = setTimeout(() => this.setStatus("lost"), Kn);
+    this.setStatus("live"), this.sampleFns.forEach((s) => s(n)), this.lostTimer && clearTimeout(this.lostTimer), this.lostTimer = setTimeout(() => this.setStatus("lost"), Wn);
   }
   clearLost() {
     this.lostTimer && clearTimeout(this.lostTimer), this.lostTimer = null;
@@ -726,7 +726,7 @@ function Vt(t, e) {
     n += s + 1;
   }
 }
-function Wn(t) {
+function zn(t) {
   return t.byteLength < ct + 2 ? null : (t.getUint8(ct) << 8 | t.getUint8(ct + 1)) / 100;
 }
 class pe extends an {
@@ -768,7 +768,7 @@ class pe extends an {
         const n = e.localName ?? e.device.name ?? "", s = e.manufacturerData ?? {}, i = Object.keys(s);
         let a = s[String(ot)] ?? s[ot.toString(16)];
         !a && /^(IF_|WH-|WEIHENG)/i.test(n) && i.length && (a = s[i[0]]), !a && e.rawAdvertisement && (a = Vt(e.rawAdvertisement, ot) ?? (/^IF_/i.test(n) ? Vt(e.rawAdvertisement) : void 0));
-        const o = a ? Wn(a) : null, c = { id: e.device.deviceId, name: n, rssi: e.rssi ?? 0, keys: i.join(","), hex: a ? Ut(a) : e.rawAdvertisement ? Ut(e.rawAdvertisement).slice(0, 60) : "", kg: o, t: Date.now() };
+        const o = a ? zn(a) : null, c = { id: e.device.deviceId, name: n, rssi: e.rssi ?? 0, keys: i.join(","), hex: a ? Ut(a) : e.rawAdvertisement ? Ut(e.rawAdvertisement).slice(0, 60) : "", kg: o, t: Date.now() };
         if (this.seen.set(c.id, c), this.onSeen(c), o !== null) {
           if (this.preferredId) {
             if (c.id !== this.preferredId) return;
@@ -787,7 +787,7 @@ class pe extends an {
     this.scanning = !1, this.clearLost(), this.setStatus("idle");
   }
 }
-class zn extends an {
+class Gn extends an {
   constructor() {
     super(...arguments), this.name = "Simulator", this.timer = null, this.effort = 0, this.exact = !1, this.current = 0, this.fatigue = 0;
   }
@@ -808,15 +808,15 @@ class zn extends an {
     this.emitRaw(s);
   }
 }
-const Gn = { both: "", left: "Left", right: "Right", altLR: "Alt L→R", altRL: "Alt R→L" }, Yn = { complete: "", concentric: "Concentric", eccentric: "Eccentric" };
+const Yn = { both: "", left: "Left", right: "Right", altLR: "Alt L→R", altRL: "Alt R→L" }, Jn = { complete: "", concentric: "Concentric", eccentric: "Eccentric" };
 function Ce(t, e, n, s, i, a) {
-  const o = [s?.trim() ?? "", Gn[e] ?? "", Yn[n ?? "complete"] ?? "", (i ?? 0) > 1 ? `${i} links` : "", a ? `+${a} kg` : ""].filter(Boolean);
+  const o = [s?.trim() ?? "", Yn[e] ?? "", Jn[n ?? "complete"] ?? "", (i ?? 0) > 1 ? `${i} links` : "", a ? `+${a} kg` : ""].filter(Boolean);
   return o.length ? `${t} — ${o.join(", ")}` : t;
 }
 function ke(t, e, n, s, i, a) {
-  const o = n ?? "complete", c = s?.trim() ?? "", d = (i ?? 0) > 1 ? i : 0, l = a ?? 0;
-  let h = o === "complete" && !c && !d && !l ? `${t}|${e}` : `${t}|${e}|${o}`;
-  return (c || d || l) && (h += `|${c}`), (d || l) && (h += `|${d}L`), l && (h += `|${l}E`), h;
+  const o = n ?? "complete", c = s?.trim() ?? "", d = (i ?? 0) > 1 ? i : 0, u = a ?? 0;
+  let h = o === "complete" && !c && !d && !u ? `${t}|${e}` : `${t}|${e}|${o}`;
+  return (c || d || u) && (h += `|${c}`), (d || u) && (h += `|${d}L`), u && (h += `|${u}E`), h;
 }
 function rn(t, e, n, s, i, a, o) {
   return t.exercise === e && t.side === n && (t.contraction ?? "complete") === (s ?? "complete") && (t.handle ?? "") === (i?.trim() ?? "") && Math.max(1, t.links ?? 1) === Math.max(1, a ?? 1) && (t.extKg ?? 0) === (o ?? 0);
@@ -828,7 +828,7 @@ function ge(t) {
   return t.performedAt ?? t.startedAt;
 }
 const We = 2;
-class Jn {
+class Xn {
   constructor() {
     this.samples = [], this.t0 = 0, this.recording = !1;
   }
@@ -876,32 +876,36 @@ function on(t) {
   let e = 0, n = 0, s = 0, i = 0;
   for (let d = 0; d < t.length; d++) {
     i = Math.min(i, t[d].kg);
-    const l = Math.max(0, t[d].kg);
-    e = Math.max(e, l), n += l, d > 0 && (s += l * (t[d].t - t[d - 1].t));
+    const u = Math.max(0, t[d].kg);
+    e = Math.max(e, u), n += u, d > 0 && (s += u * (t[d].t - t[d - 1].t));
   }
   const a = n / t.length, o = t.filter((d) => d.kg > We);
   let c = 0;
   if (o.length >= 10) {
-    const d = Math.max(3, Math.floor(o.length * 0.2)), l = Math.max(...o.slice(0, d).map((f) => f.kg)), h = Math.max(...o.slice(-d).map((f) => f.kg));
-    c = l > 0 ? Math.max(0, (l - h) / l * 100) : 0;
+    const d = Math.max(3, Math.floor(o.length * 0.2)), u = Math.max(...o.slice(0, d).map((f) => f.kg)), h = Math.max(...o.slice(-d).map((f) => f.kg));
+    c = u > 0 ? Math.max(0, (u - h) / u * 100) : 0;
   }
   return { peak: F(e), avg: F(a), output: F(s), inroad: F(c), low: F(i) };
 }
-function Ct(t) {
-  if (t.length < 5) return [];
-  const e = Math.max(...t.map((l) => l.kg));
-  if (e < We * 2) return [];
-  const n = Math.max(We, e * 0.35), s = Math.max(We * 0.5, e * 0.2), i = [];
-  let a = !1, o = 0, c = 0, d = 0;
-  for (const l of t)
-    !a && l.kg >= n ? (a = !0, o = l.t, c = l.kg, d = l.t) : a && (l.kg > c && (c = l.kg, d = l.t), l.kg <= s && (l.t - o >= 0.6 && i.push({ index: i.length + 1, peak: F(c), peakT: F(d), startS: F(o), endS: F(l.t), durationS: F(l.t - o) }), a = !1));
-  if (a) {
-    const l = t[t.length - 1].t;
-    l - o >= 0.6 && i.push({ index: i.length + 1, peak: F(c), peakT: F(d), startS: F(o), endS: F(l), durationS: F(l - o) });
-  }
-  return i.length >= 2 ? i : [];
+let cn = {};
+function Zn(t) {
+  cn = t;
 }
-function Xn(t) {
+function Ct(t, e = cn) {
+  if (t.length < 5) return [];
+  const n = Math.max(...t.map((m) => m.kg));
+  if (n < We * 2) return [];
+  const s = e.refKg && e.refKg > 0 ? e.refKg : n, i = (e.startPct ?? 35) / 100, a = Math.min((e.endPct ?? 20) / 100, i * 0.95), o = e.minS ?? 0.6, c = Math.max(We, s * i), d = Math.max(We * 0.5, s * a), u = [];
+  let h = !1, f = 0, g = 0, v = 0;
+  for (const m of t)
+    !h && m.kg >= c ? (h = !0, f = m.t, g = m.kg, v = m.t) : h && (m.kg > g && (g = m.kg, v = m.t), m.kg <= d && (m.t - f >= o && u.push({ index: u.length + 1, peak: F(g), peakT: F(v), startS: F(f), endS: F(m.t), durationS: F(m.t - f) }), h = !1));
+  if (h) {
+    const m = t[t.length - 1].t;
+    m - f >= o && u.push({ index: u.length + 1, peak: F(g), peakT: F(v), startS: F(f), endS: F(m), durationS: F(m - f) });
+  }
+  return u.length >= 2 ? u : [];
+}
+function Qn(t) {
   if (t.length < 6) return null;
   const e = t.slice(-Math.max(3, Math.floor(t.length / 3)));
   return F(e.reduce((n, s) => n + s.peak, 0) / e.length);
@@ -909,7 +913,7 @@ function Xn(t) {
 function F(t) {
   return Math.round(t * 100) / 100;
 }
-class cn {
+class ln {
   constructor(e) {
     this.canvas = e, this.dpr = Math.max(1, window.devicePixelRatio || 1), this.opts = { windowS: 60, zone: null, ghost: null, marks: [] }, this.last = null, this.ctx = e.getContext("2d"), this.resize(), new ResizeObserver(() => this.resize()).observe(e.parentElement ?? e);
   }
@@ -921,63 +925,63 @@ class cn {
     this.last = [e, n, s], this.render(e, n, s);
   }
   render(e, n, s) {
-    const { ctx: i } = this, a = this.canvas.width / this.dpr, o = this.canvas.height / this.dpr, c = 42, d = 12, l = 12, h = 24, f = a - c - d, m = o - l - h, v = getComputedStyle(document.getElementById("view-force") ?? document.documentElement), y = v.getPropertyValue("--muted").trim() || "#888", b = v.getPropertyValue("--grid").trim() || "#333", u = v.getPropertyValue("--accent").trim() || "#e8552f", p = v.getPropertyValue("--ghost").trim() || "#7a7a7a", D = v.getPropertyValue("--zone").trim() || "rgba(60,180,90,0.18)";
+    const { ctx: i } = this, a = this.canvas.width / this.dpr, o = this.canvas.height / this.dpr, c = 42, d = 12, u = 12, h = 24, f = a - c - d, g = o - u - h, v = getComputedStyle(document.getElementById("view-force") ?? document.documentElement), m = v.getPropertyValue("--muted").trim() || "#888", b = v.getPropertyValue("--grid").trim() || "#333", l = v.getPropertyValue("--accent").trim() || "#e8552f", p = v.getPropertyValue("--ghost").trim() || "#7a7a7a", T = v.getPropertyValue("--zone").trim() || "rgba(60,180,90,0.18)";
     i.clearRect(0, 0, a, o);
     const P = Math.max(this.opts.windowS, Math.ceil(n / 10) * 10 || 10), C = this.opts.ghost ?? [];
-    let T = 10;
-    for (const g of e) T = Math.max(T, g.kg);
-    for (const g of C) T = Math.max(T, g.kg);
-    this.opts.zone && (T = Math.max(T, this.opts.zone.hi)), T = Ht(T * 1.1);
+    let A = 10;
+    for (const y of e) A = Math.max(A, y.kg);
+    for (const y of C) A = Math.max(A, y.kg);
+    this.opts.zone && (A = Math.max(A, this.opts.zone.hi)), A = Ht(A * 1.1);
     let j = 0;
-    for (const g of e) j = Math.min(j, g.kg);
-    for (const g of C) j = Math.min(j, g.kg);
+    for (const y of e) j = Math.min(j, y.kg);
+    for (const y of C) j = Math.min(j, y.kg);
     j < 0 && (j = -Ht(-j * 1.1));
-    const $e = T - j, S = (g) => c + g / P * f, x = (g) => l + m - (g - j) / $e * m;
+    const $e = A - j, S = (y) => c + y / P * f, x = (y) => u + g - (y - j) / $e * g;
     if (this.opts.zone) {
-      i.fillStyle = D;
-      const g = x(this.opts.zone.hi), $ = x(this.opts.zone.lo);
-      i.fillRect(c, g, f, $ - g);
+      i.fillStyle = T;
+      const y = x(this.opts.zone.hi), $ = x(this.opts.zone.lo);
+      i.fillRect(c, y, f, $ - y);
     }
-    i.strokeStyle = b, i.lineWidth = 1, i.fillStyle = y, i.font = "11px system-ui, sans-serif", i.textAlign = "right", i.textBaseline = "middle";
-    const V = T / 5;
-    for (let g = 0; g <= T + 1e-6; g += V) {
-      const $ = x(g);
-      i.beginPath(), i.moveTo(c, $), i.lineTo(a - d, $), i.stroke(), i.fillText(g.toFixed(0), c - 6, $);
+    i.strokeStyle = b, i.lineWidth = 1, i.fillStyle = m, i.font = "11px system-ui, sans-serif", i.textAlign = "right", i.textBaseline = "middle";
+    const V = A / 5;
+    for (let y = 0; y <= A + 1e-6; y += V) {
+      const $ = x(y);
+      i.beginPath(), i.moveTo(c, $), i.lineTo(a - d, $), i.stroke(), i.fillText(y.toFixed(0), c - 6, $);
     }
-    for (let g = -V; g >= j - 1e-6; g -= V) {
-      const $ = x(g);
-      i.beginPath(), i.moveTo(c, $), i.lineTo(a - d, $), i.stroke(), i.fillText(g.toFixed(0), c - 6, $);
+    for (let y = -V; y >= j - 1e-6; y -= V) {
+      const $ = x(y);
+      i.beginPath(), i.moveTo(c, $), i.lineTo(a - d, $), i.stroke(), i.fillText(y.toFixed(0), c - 6, $);
     }
-    j < 0 && (i.save(), i.strokeStyle = y, i.lineWidth = 1.5, i.beginPath(), i.moveTo(c, x(0)), i.lineTo(a - d, x(0)), i.stroke(), i.restore()), i.textAlign = "center", i.textBaseline = "top";
+    j < 0 && (i.save(), i.strokeStyle = m, i.lineWidth = 1.5, i.beginPath(), i.moveTo(c, x(0)), i.lineTo(a - d, x(0)), i.stroke(), i.restore()), i.textAlign = "center", i.textBaseline = "top";
     const Z = P <= 30 ? 5 : P <= 90 ? 10 : 30;
-    for (let g = 0; g <= P; g += Z) {
-      const $ = S(g);
-      i.beginPath(), i.moveTo($, l), i.lineTo($, l + m), i.stroke(), i.fillText(Zn(g), $, l + m + 6);
+    for (let y = 0; y <= P; y += Z) {
+      const $ = S(y);
+      i.beginPath(), i.moveTo($, u), i.lineTo($, u + g), i.stroke(), i.fillText(es(y), $, u + g + 6);
     }
     if (this.opts.marks?.length) {
       i.strokeStyle = p, i.setLineDash([3, 4]);
-      for (const g of this.opts.marks)
-        i.beginPath(), i.moveTo(S(g), l), i.lineTo(S(g), l + m), i.stroke();
+      for (const y of this.opts.marks)
+        i.beginPath(), i.moveTo(S(y), u), i.lineTo(S(y), u + g), i.stroke();
       i.setLineDash([]);
     }
-    if (C.length > 1 && (i.strokeStyle = p, i.lineWidth = 1.5, i.globalAlpha = 0.55, i.beginPath(), C.forEach((g, $) => $ ? i.lineTo(S(g.t), x(g.kg)) : i.moveTo(S(g.t), x(g.kg))), i.stroke(), i.globalAlpha = 1), e.length > 1) {
-      i.strokeStyle = u, i.lineWidth = 2.5, i.lineJoin = "round", i.beginPath(), e.forEach((H, se) => se ? i.lineTo(S(H.t), x(H.kg)) : i.moveTo(S(H.t), x(H.kg))), i.stroke();
-      const g = e[e.length - 1];
-      i.lineTo(S(g.t), x(0)), i.lineTo(S(e[0].t), x(0)), i.closePath(), i.fillStyle = u, i.globalAlpha = 0.12, i.fill(), i.globalAlpha = 1;
+    if (C.length > 1 && (i.strokeStyle = p, i.lineWidth = 1.5, i.globalAlpha = 0.55, i.beginPath(), C.forEach((y, $) => $ ? i.lineTo(S(y.t), x(y.kg)) : i.moveTo(S(y.t), x(y.kg))), i.stroke(), i.globalAlpha = 1), e.length > 1) {
+      i.strokeStyle = l, i.lineWidth = 2.5, i.lineJoin = "round", i.beginPath(), e.forEach((H, se) => se ? i.lineTo(S(H.t), x(H.kg)) : i.moveTo(S(H.t), x(H.kg))), i.stroke();
+      const y = e[e.length - 1];
+      i.lineTo(S(y.t), x(0)), i.lineTo(S(e[0].t), x(0)), i.closePath(), i.fillStyle = l, i.globalAlpha = 0.12, i.fill(), i.globalAlpha = 1;
       const $ = this.opts.peaks ?? [];
       if ($.length) {
         const H = Math.max(...$.map((se) => se.kg));
         i.font = "bold 11px system-ui, sans-serif", i.textAlign = "center", i.textBaseline = "bottom";
         for (const se of $) {
           const Ot = S(se.t), Dt = x(se.kg);
-          i.fillStyle = se.kg === H ? u : "#ecebe6", i.beginPath(), i.arc(Ot, Dt, 3.5, 0, Math.PI * 2), i.fill();
-          const Tt = se.kg.toFixed(0), qe = i.measureText(Tt).width + 8, At = Math.min(Math.max(Ot, c + qe / 2), c + f - qe / 2), Mt = Math.max(l + 14, Dt - 6);
-          i.fillStyle = se.kg === H ? u : "rgba(40,42,48,0.92)", i.fillRect(At - qe / 2, Mt - 14, qe, 14), i.fillStyle = "#fff", i.fillText(Tt, At, Mt - 1);
+          i.fillStyle = se.kg === H ? l : "#ecebe6", i.beginPath(), i.arc(Ot, Dt, 3.5, 0, Math.PI * 2), i.fill();
+          const Tt = se.kg.toFixed(0), qe = i.measureText(Tt).width + 8, At = Math.min(Math.max(Ot, c + qe / 2), c + f - qe / 2), Mt = Math.max(u + 14, Dt - 6);
+          i.fillStyle = se.kg === H ? l : "rgba(40,42,48,0.92)", i.fillRect(At - qe / 2, Mt - 14, qe, 14), i.fillStyle = "#fff", i.fillText(Tt, At, Mt - 1);
         }
         i.textAlign = "left", i.textBaseline = "alphabetic";
       }
-      i.fillStyle = u, i.beginPath(), i.arc(S(g.t), x(g.kg), 4, 0, Math.PI * 2), i.fill();
-    } else s > 0 && (i.fillStyle = u, i.beginPath(), i.arc(S(0), x(s), 4, 0, Math.PI * 2), i.fill());
+      i.fillStyle = l, i.beginPath(), i.arc(S(y.t), x(y.kg), 4, 0, Math.PI * 2), i.fill();
+    } else s > 0 && (i.fillStyle = l, i.beginPath(), i.arc(S(0), x(s), 4, 0, Math.PI * 2), i.fill());
   }
 }
 function Ht(t) {
@@ -985,11 +989,11 @@ function Ht(t) {
   for (const n of e) if (t <= n) return n;
   return Math.ceil(t / 100) * 100;
 }
-function Zn(t) {
+function es(t) {
   const e = Math.floor(t / 60), n = t % 60;
   return `${e}:${n.toString().padStart(2, "0")}`;
 }
-function Re(t, e = {}) {
+function _e(t, e = {}) {
   const n = e.hold ?? 10, s = e.rest ?? 20, i = e.reps ?? 6, a = e.ramp ?? 5, o = e.total ?? 60;
   switch (t) {
     case "free":
@@ -1040,10 +1044,10 @@ function Re(t, e = {}) {
         repeat: 24
       };
     default:
-      return Re("free");
+      return _e("free");
   }
 }
-function ln(t) {
+function un(t) {
   if (!t.repeat || t.phases.length < 2) return t.phases;
   const [e, ...n] = t.phases, s = [e];
   for (let i = 0; i < t.repeat; i++)
@@ -1051,7 +1055,7 @@ function ln(t) {
       i === t.repeat - 1 && a === n[n.length - 1] && a.cue === "rest" || s.push({ ...a, name: n.length > 1 && a.cue !== "rest" ? `${a.name} ${i + 1}/${t.repeat}` : a.name });
   return s;
 }
-class Qn {
+class ts {
   constructor() {
     this.timeline = [], this.idx = -1, this.phaseStart = 0, this.timer = null, this.running = !1, this.onPhase = () => {
     }, this.onTick = () => {
@@ -1059,7 +1063,7 @@ class Qn {
     };
   }
   start(e) {
-    this.timeline = ln(e), this.idx = -1, this.running = !0, this.next(), this.timer = setInterval(() => this.tick(), 100);
+    this.timeline = un(e), this.idx = -1, this.running = !0, this.next(), this.timer = setInterval(() => this.tick(), 100);
   }
   stop() {
     this.timer && clearInterval(this.timer), this.timer = null, this.running = !1;
@@ -1086,15 +1090,15 @@ var Kt;
   t[t.Flush = 0] = "Flush", t[t.Add = 1] = "Add";
 })(Kt || (Kt = {}));
 const Ue = re("TextToSpeech", {
-  web: () => Promise.resolve().then(() => Ms).then((t) => new t.TextToSpeechWeb())
+  web: () => Promise.resolve().then(() => _s).then((t) => new t.TextToSpeechWeb())
 }), Ve = B.isNativePlatform();
 let lt = null;
-function es() {
+function ns() {
   return lt || (lt = new (window.AudioContext || window.webkitAudioContext)()), lt;
 }
 function ce(t = 880, e = 120, n = 0.25) {
   try {
-    const s = es(), i = s.createOscillator(), a = s.createGain();
+    const s = ns(), i = s.createOscillator(), a = s.createGain();
     i.frequency.value = t, i.type = "sine", a.gain.value = n, i.connect(a), a.connect(s.destination), i.start(), a.gain.exponentialRampToValueAtTime(1e-4, s.currentTime + e / 1e3), i.stop(s.currentTime + e / 1e3);
   } catch {
   }
@@ -1109,7 +1113,7 @@ const K = {
   inZone: () => ce(1e3, 50, 0.1),
   outZone: () => ce(300, 120, 0.2)
 };
-class ts {
+class ss {
   constructor() {
     if (this.enabled = !0, this.onSpeak = () => {
     }, this.lastSpoke = 0, this.lastText = "", this.keep = [], this.voice = null, this.busySince = 0, this.nativeBusy = !1, this.rate = 1.2, this.pitch = 1, "speechSynthesis" in window) {
@@ -1183,15 +1187,15 @@ class ts {
       }
   }
 }
-function ns(t) {
+function is(t) {
   const e = Math.floor(t / 60), n = t % 60;
   return n === 0 && e > 0 ? e === 1 ? "1 minute" : `${e} minutes` : String(n);
 }
 const Wt = re("KeepAwake", {
-  web: () => Promise.resolve().then(() => Is).then((t) => new t.KeepAwakeWeb())
-}), un = re("Preferences", {
-  web: () => Promise.resolve().then(() => Fs).then((t) => new t.PreferencesWeb())
-}), Pe = "ufl.sets.v1", He = "ufl.max.v1", ut = "ufl.exercises.v1", dn = [
+  web: () => Promise.resolve().then(() => Ns).then((t) => new t.KeepAwakeWeb())
+}), dn = re("Preferences", {
+  web: () => Promise.resolve().then(() => qs).then((t) => new t.PreferencesWeb())
+}), Pe = "ufl.sets.v1", He = "ufl.max.v1", ut = "ufl.exercises.v1", hn = [
   // Isometric
   "Isometric Row",
   "Isometric Deadlift Pull",
@@ -1209,12 +1213,12 @@ const Wt = re("KeepAwake", {
   "SR One-Arm Chest Press",
   "SR Curl / Pushdown"
 ];
-function ss(t) {
+function as(t) {
   return /^SR\b|self.?resisted/i.test(t) ? "self-resisted" : "iso";
 }
 async function dt(t, e) {
   try {
-    const n = B.isNativePlatform() ? (await un.get({ key: t })).value : localStorage.getItem(t);
+    const n = B.isNativePlatform() ? (await dn.get({ key: t })).value : localStorage.getItem(t);
     return n ? JSON.parse(n) : e;
   } catch {
     return e;
@@ -1222,7 +1226,7 @@ async function dt(t, e) {
 }
 async function ie(t, e) {
   const n = JSON.stringify(e);
-  B.isNativePlatform() ? await un.set({ key: t, value: n }) : localStorage.setItem(t, n);
+  B.isNativePlatform() ? await dn.set({ key: t, value: n }) : localStorage.setItem(t, n);
 }
 const I = {
   async sets() {
@@ -1252,7 +1256,7 @@ const I = {
     delete e[t], await ie(He, e);
   },
   async exercises() {
-    return dt(ut, dn);
+    return dt(ut, hn);
   },
   /** Rename an exercise in every stored set and max (and the local list). */
   async renameExercise(t, e) {
@@ -1261,7 +1265,7 @@ const I = {
     await ie(Pe, n);
     const s = await this.maxes(), i = {};
     for (const [o, c] of Object.entries(s)) {
-      const [d, ...l] = o.split("|"), h = [d === t ? e : d, ...l].join("|");
+      const [d, ...u] = o.split("|"), h = [d === t ? e : d, ...u].join("|");
       (!i[h] || i[h].kg < c.kg) && (i[h] = c);
     }
     await ie(He, i);
@@ -1275,7 +1279,7 @@ const I = {
     await ie(ut, t);
   }
 };
-function is(t) {
+function rs(t) {
   t.CapacitorUtils.Synapse = new Proxy(
     {},
     {
@@ -1294,10 +1298,10 @@ function is(t) {
               }
               (async () => {
                 try {
-                  const l = await d[i](a);
-                  o(l);
-                } catch (l) {
-                  c(l);
+                  const u = await d[i](a);
+                  o(u);
+                } catch (u) {
+                  c(u);
                 }
               })();
             };
@@ -1307,7 +1311,7 @@ function is(t) {
     }
   );
 }
-function as(t) {
+function os(t) {
   t.CapacitorUtils.Synapse = new Proxy(
     {},
     {
@@ -1317,8 +1321,8 @@ function as(t) {
     }
   );
 }
-function rs(t = !1) {
-  typeof window > "u" || (window.CapacitorUtils = window.CapacitorUtils || {}, window.Capacitor !== void 0 && !t ? is(window) : window.cordova !== void 0 && as(window));
+function cs(t = !1) {
+  typeof window > "u" || (window.CapacitorUtils = window.CapacitorUtils || {}, window.Capacitor !== void 0 && !t ? rs(window) : window.cordova !== void 0 && os(window));
 }
 var yt;
 (function(t) {
@@ -1328,14 +1332,14 @@ var Je;
 (function(t) {
   t.UTF8 = "utf8", t.ASCII = "ascii", t.UTF16 = "utf16";
 })(Je || (Je = {}));
-const os = re("Filesystem", {
-  web: () => Promise.resolve().then(() => Bs).then((t) => new t.FilesystemWeb())
+const ls = re("Filesystem", {
+  web: () => Promise.resolve().then(() => Us).then((t) => new t.FilesystemWeb())
 });
-rs();
-const cs = re("Share", {
-  web: () => Promise.resolve().then(() => js).then((t) => new t.ShareWeb())
+cs();
+const us = re("Share", {
+  web: () => Promise.resolve().then(() => Hs).then((t) => new t.ShareWeb())
 });
-function ls(t) {
+function ds(t) {
   const e = ["id", "date_performed", "recorded_at", "exercise", "side", "contraction", "handle", "links", "external_kg", "offset_kg", "lowest_kg", "mode", "duration_s", "peak_kg", "avg_kg", "output_kgs", "inroad_pct", "reps", "auto_reps", "rep_peaks"], n = t.map((s) => [
     s.id,
     Fe(ge(s)),
@@ -1361,7 +1365,7 @@ function ls(t) {
   return [e.join(","), ...n].join(`
 `);
 }
-function us(t) {
+function hs(t) {
   return ["t_s,kg", ...t.samples.map((e) => `${e.t.toFixed(2)},${e.kg.toFixed(2)}`)].join(`
 `);
 }
@@ -1370,8 +1374,8 @@ function ht(t) {
 }
 async function wt(t, e, n) {
   if (B.isNativePlatform()) {
-    const o = await os.writeFile({ path: t, data: e, directory: yt.Cache, encoding: Je.UTF8 });
-    await cs.share({ title: t, files: [o.uri] });
+    const o = await ls.writeFile({ path: t, data: e, directory: yt.Cache, encoding: Je.UTF8 });
+    await us.share({ title: t, files: [o.uri] });
     return;
   }
   const s = new Blob([e], { type: n }), i = URL.createObjectURL(s), a = document.createElement("a");
@@ -1383,7 +1387,7 @@ function Fe(t) {
   const e = new Date(t);
   return `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}`;
 }
-class ds {
+class fs {
   constructor(e) {
     this.video = e, this.stream = null, this.facing = "user";
   }
@@ -1407,28 +1411,28 @@ class ds {
 function X() {
   return window.GymLog ?? null;
 }
-function hn(t) {
+function fn(t) {
   return {
     id: `fl-${t.id}`,
     date: Fe(ge(t)),
     exercise: Ce(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg),
     kg: t.peak,
     reps: Se(t),
-    variation: ss(t.exercise),
+    variation: as(t.exercise),
     at: t.startedAt,
     dur: t.durationS,
     note: [t.extKg ? `external load ${t.extKg} kg` : "", t.offsetKg ? `offset ${t.offsetKg} kg` : "", t.mode, t.note].filter(Boolean).join(" · ")
   };
 }
-function hs() {
+function ps() {
   const t = X();
   if (t)
-    for (const e of dn) t.addExercise(e);
+    for (const e of hn) t.addExercise(e);
 }
 let G = null;
-const fn = /* @__PURE__ */ new Map();
-function fs(t) {
-  fn.get(t)?.();
+const pn = /* @__PURE__ */ new Map();
+function gs(t) {
+  pn.get(t)?.();
 }
 function he(t) {
   return t.replace(/[&<>"']/g, (e) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[e]);
@@ -1441,7 +1445,7 @@ function ft(t, e) {
     const i = t.value;
     n.textContent = i || (e.allOption?.label ?? "Choose…"), n.disabled = t.disabled;
   };
-  return s(), new MutationObserver(s).observe(t, { attributes: !0, childList: !0 }), t.addEventListener("change", s), n.onclick = () => zt(t, e, s), fn.set(t, () => zt(t, e, s)), s;
+  return s(), new MutationObserver(s).observe(t, { attributes: !0, childList: !0 }), t.addEventListener("change", s), n.onclick = () => zt(t, e, s), pn.set(t, () => zt(t, e, s)), s;
 }
 function zt(t, e, n) {
   Oe();
@@ -1453,15 +1457,15 @@ function zt(t, e, n) {
   const i = G.querySelector(".picker-search"), a = G.querySelector(".picker-list"), o = (d) => {
     t.value = d, t.dispatchEvent(new Event("change", { bubbles: !0 })), n(), Oe();
   }, c = () => {
-    const d = i.value.trim().toLowerCase(), l = e.recent().filter((v) => !d || v.toLowerCase().includes(d)), h = e.all().filter((v) => !l.includes(v) && (!d || v.toLowerCase().includes(d))).sort((v, y) => v.localeCompare(y));
+    const d = i.value.trim().toLowerCase(), u = e.recent().filter((v) => !d || v.toLowerCase().includes(d)), h = e.all().filter((v) => !u.includes(v) && (!d || v.toLowerCase().includes(d))).sort((v, m) => v.localeCompare(m));
     let f = "";
-    e.allOption && (!d || e.allOption.label.toLowerCase().includes(d)) && (f += `<button type="button" class="picker-item" data-v="${he(e.allOption.value)}">${he(e.allOption.label)}</button>`), l.length && (f += '<div class="picker-group">Recent in Force Lab</div>' + l.map((v) => `<button type="button" class="picker-item" data-v="${he(v)}">${he(v)}</button>`).join("")), h.length && (f += `<div class="picker-group">${l.length ? "All exercises" : "Exercises"}</div>` + h.map((v) => `<button type="button" class="picker-item" data-v="${he(v)}">${he(v)}</button>`).join(""));
-    const m = i.value.trim();
-    m && e.onCreate && !e.all().some((v) => v.toLowerCase() === m.toLowerCase()) && (f += `<button type="button" class="picker-item picker-create" data-create="1">+ Create "${he(m)}"</button>`), f || (f = '<div class="picker-group">No match</div>'), a.innerHTML = f, a.querySelectorAll(".picker-item").forEach((v) => {
+    e.allOption && (!d || e.allOption.label.toLowerCase().includes(d)) && (f += `<button type="button" class="picker-item" data-v="${he(e.allOption.value)}">${he(e.allOption.label)}</button>`), u.length && (f += '<div class="picker-group">Recent in Force Lab</div>' + u.map((v) => `<button type="button" class="picker-item" data-v="${he(v)}">${he(v)}</button>`).join("")), h.length && (f += `<div class="picker-group">${u.length ? "All exercises" : "Exercises"}</div>` + h.map((v) => `<button type="button" class="picker-item" data-v="${he(v)}">${he(v)}</button>`).join(""));
+    const g = i.value.trim();
+    g && e.onCreate && !e.all().some((v) => v.toLowerCase() === g.toLowerCase()) && (f += `<button type="button" class="picker-item picker-create" data-create="1">+ Create "${he(g)}"</button>`), f || (f = '<div class="picker-group">No match</div>'), a.innerHTML = f, a.querySelectorAll(".picker-item").forEach((v) => {
       v.onclick = async () => {
         if (v.dataset.create) {
-          const y = i.value.trim();
-          await e.onCreate(y) && o(y);
+          const m = i.value.trim();
+          await e.onCreate(m) && o(m);
           return;
         }
         o(v.dataset.v);
@@ -1478,20 +1482,20 @@ function Oe() {
   G?.remove(), G = null;
 }
 const r = (t) => document.getElementById(t);
-let R = null, Q = null, Xe = 0, E = [], q = [], le = null, ue = 0, ee = 0, ve = null, U = !0, _e = localStorage.getItem("ufl.ghostOn") !== "0", Ke = null;
+let _ = null, Q = null, Xe = 0, E = [], q = [], le = null, ue = 0, ee = 0, ve = null, U = !0, Re = localStorage.getItem("ufl.ghostOn") !== "0", Ke = null;
 const Ee = (t, e) => localStorage.getItem(t) ?? e;
 let ze = Math.max(1, Number(Ee("ufl.calloutEvery", "5"))), bt = Ee("ufl.calloutOn", "1") === "1", xt = Ee("ufl.secBeep", "0") === "1", kt = Ee("ufl.secCount", "0") === "1", Ge = null, pt = -1;
-const k = new ts(), N = new Jn(), ae = new Qn(), W = new cn(r("chart")), De = r("progressChart"), ps = {
+const k = new ss(), N = new Xn(), ae = new ts(), W = new ln(r("chart")), De = r("progressChart"), ms = {
   countdown: [{ key: "total", label: "seconds", def: 60 }],
   ramp: [{ key: "ramp", label: "ramp s", def: 5 }, { key: "hold", label: "hold s", def: 10 }],
   repeaters: [{ key: "reps", label: "reps", def: 6 }, { key: "hold", label: "on s", def: 10 }, { key: "rest", label: "off s", def: 20 }],
   offset: [{ key: "steady", label: "steady for s", def: 5 }, { key: "tol", label: "± kg", def: 0.5 }]
 };
 let Be = null;
-function gs(t, e) {
+function vs(t, e) {
   Be = { active: !0, t0: 0, lo: 0, hi: 0, sum: 0, n: 0, steady: t, tol: e, spoken: -1 }, J("rest", "Hang still…", ""), k.say("Hang from the scale and stay still", !0);
 }
-function ms(t) {
+function ys(t) {
   const e = Be;
   if (!e || !e.active) return;
   const n = Date.now();
@@ -1508,11 +1512,18 @@ function ms(t) {
     e.active = !1;
     const o = Math.round(e.sum / e.n * 10) / 10;
     U && K.go(), k.say(`Offset ${o.toFixed(1)} kilograms?`, !0), confirm(`Steady for ${e.steady}s at ${o.toFixed(1)} kg.
-Use ${o.toFixed(1)} kg as the offset for ${r("exercise").value}?`) ? (r("offsetKg").value = o.toFixed(1), localStorage.setItem(`ufl.offset.${r("exercise").value}`, String(o)), J("rest", `Offset set: ${o.toFixed(1)} kg`, "")) : J("rest", "Offset not changed", ""), pn();
+Use ${o.toFixed(1)} kg as the offset for ${r("exercise").value}?`) ? (r("offsetKg").value = o.toFixed(1), localStorage.setItem(`ufl.offset.${r("exercise").value}`, String(o)), J("rest", `Offset set: ${o.toFixed(1)} kg`, "")) : J("rest", "Offset not changed", ""), gn();
   }
 }
-function pn() {
+function gn() {
   Be = null, r("btnStop").classList.add("hidden"), r("btnStart").classList.remove("hidden"), Le(!1);
+}
+function ws(t) {
+  const e = (o) => {
+    const c = Number(r(o).value);
+    return c > 0 ? c : void 0;
+  }, n = r("repRef").value, s = t.reduce((o, c) => Math.max(o, c.peak), 0), i = t.length ? t[t.length - 1] : null, a = n === "best" ? s : n === "last" ? i?.peak ?? 0 : 0;
+  Zn({ startPct: e("repStart"), endPct: e("repEnd"), minS: e("repMinS"), refKg: a > 0 ? a : void 0 });
 }
 function Ze() {
   const t = r("handle").value;
@@ -1521,7 +1532,7 @@ function Ze() {
 function Ne() {
   return Math.max(1, Math.floor(Number(r("links").value) || 1));
 }
-let gn = 0;
+let mn = 0;
 function Qe() {
   return Math.max(0, Math.round((Number(r("offsetKg").value) || 0) * 10) / 10);
 }
@@ -1532,31 +1543,31 @@ function fe() {
   const t = r("exercise").value || "Choose exercise", e = r("side").value, n = r("protocol").value, s = r("contraction").value;
   r("hdrExName").textContent = r("exercise").value ? Ce(t, e, s, Ze(), Ne(), et()) : t, r("hdrExMeta").textContent = n;
 }
-async function vs(t, e) {
+async function bs(t, e) {
   const n = X();
   if (n) {
     if (!n.renameExercise(t, e)) return;
     E = n.exerciseNames();
   } else
-    await mn(t, e), E = await I.exercises();
-  de(), te(), ne(), await M();
+    await vn(t, e), E = await I.exercises();
+  de(), te(), ne(), await O();
 }
-async function mn(t, e) {
+async function vn(t, e) {
   await I.renameExercise(t, e), q = await I.sets(), r("exercise").value === t && (de(), r("exercise").value = e);
 }
-async function ys() {
-  hs(), E = X()?.exerciseNames() ?? await I.exercises(), q = await I.sets(), de(), yn(), await M(), ne(), te(), Ps(), Cn(), k.enabled = r("voiceOn").checked;
+async function xs() {
+  ps(), E = X()?.exerciseNames() ?? await I.exercises(), q = await I.sets(), de(), wn(), await O(), ne(), te(), Ts(), $n(), k.enabled = r("voiceOn").checked;
 }
 function gt() {
   const t = /* @__PURE__ */ new Map();
   for (const e of q) t.set(e.exercise, Math.max(t.get(e.exercise) ?? 0, e.startedAt));
-  for (const e of Object.keys(vn)) {
+  for (const e of Object.keys(yn)) {
     const n = e.split("|")[0];
     t.has(n) || t.set(n, 0);
   }
   return [...t.entries()].filter(([e]) => E.includes(e)).sort((e, n) => n[1] - e[1]).map(([e]) => e);
 }
-let vn = {};
+let yn = {};
 async function Gt(t) {
   if (t = t.trim(), !t) return !1;
   if (!E.includes(t)) {
@@ -1574,27 +1585,27 @@ function de() {
   const t = r("histExercise"), e = t.value;
   t.innerHTML = '<option value="">All</option>' + E.map((n) => `<option>${L(n)}</option>`).join(""), t.value = e;
 }
-function yn() {
+function wn() {
   const t = r("protocol").value, e = r("params"), n = JSON.parse(localStorage.getItem(`ufl.params.${t}`) ?? "{}");
-  e.innerHTML = (ps[t] ?? []).map((s) => `<label>${s.label}<input type="number" data-k="${s.key}" value="${n[s.key] ?? s.def}" min="${s.key === "tol" ? 0.1 : 1}" step="${s.key === "tol" ? 0.1 : 1}" /></label>`).join(""), e.querySelectorAll("input").forEach((s) => s.oninput = () => {
-    localStorage.setItem(`ufl.params.${t}`, JSON.stringify(ye())), r("protocolHelp").textContent = Re(t, ye()).describe;
-  }), r("protocolHelp").textContent = Re(t, ye()).describe;
+  e.innerHTML = (ms[t] ?? []).map((s) => `<label>${s.label}<input type="number" data-k="${s.key}" value="${n[s.key] ?? s.def}" min="${s.key === "tol" ? 0.1 : 1}" step="${s.key === "tol" ? 0.1 : 1}" /></label>`).join(""), e.querySelectorAll("input").forEach((s) => s.oninput = () => {
+    localStorage.setItem(`ufl.params.${t}`, JSON.stringify(ye())), r("protocolHelp").textContent = _e(t, ye()).describe;
+  }), r("protocolHelp").textContent = _e(t, ye()).describe;
 }
 function ye() {
   const t = {};
   return r("params").querySelectorAll("input").forEach((e) => t[e.dataset.k] = Number(e.value) || (e.dataset.k === "tol" ? 0.5 : 1)), t;
 }
-async function M() {
+async function O() {
   const t = r("exercise").value, e = r("side").value, n = r("contraction").value, s = Ze(), i = Ne(), a = et(), o = q.filter((h) => rn(h, t, e, n, s, i, a));
   le = o.length ? o[o.length - 1] : null, ue = o.reduce((h, f) => Math.max(h, f.output), 0);
   const c = await I.maxes();
-  vn = c;
-  const d = o.reduce((h, f) => Math.max(h, f.peak), 0), l = r("zoneRef").value;
-  if (ee = l === "last" ? le?.peak ?? 0 : l === "maxtest" ? c[ke(t, e, n, s, i, a)]?.kg ?? 0 : Math.max(c[ke(t, e, n, s, i, a)]?.kg ?? 0, d), !N.recording) {
-    const h = o.reduce((f, m) => Math.max(f, m.peak), 0);
-    r("sPeak").textContent = le ? O(le.peak) : "–", r("dPeak").innerHTML = le ? `<span class="muted">last · best ${O(h)} kg</span>` : '<span class="muted">no previous set</span>';
+  yn = c;
+  const d = o.reduce((h, f) => Math.max(h, f.peak), 0), u = r("zoneRef").value;
+  if (ee = u === "last" ? le?.peak ?? 0 : u === "maxtest" ? c[ke(t, e, n, s, i, a)]?.kg ?? 0 : Math.max(c[ke(t, e, n, s, i, a)]?.kg ?? 0, d), ws(o), !N.recording) {
+    const h = o.reduce((f, g) => Math.max(f, g.peak), 0);
+    r("sPeak").textContent = le ? D(le.peak) : "–", r("dPeak").innerHTML = le ? `<span class="muted">last · best ${D(h)} kg</span>` : '<span class="muted">no previous set</span>';
   }
-  r("zoneMax").textContent = ee ? `(${l === "last" ? "last" : l === "maxtest" ? "max test" : "best"} ${ee.toFixed(1)} kg → ${Ye().lo.toFixed(1)}–${Ye().hi.toFixed(1)} kg)` : l === "maxtest" ? "(no Max test for this exercise yet)" : "(no previous set for this exercise yet)", r("sGoal").textContent = ue ? O(ue) : "–", W.opts.ghost = _e ? le?.samples ?? null : null, W.opts.zone = $t() ? Ye() : null, N.recording || (W.opts.marks = []);
+  r("zoneMax").textContent = ee ? `(${u === "last" ? "last" : u === "maxtest" ? "max test" : "best"} ${ee.toFixed(1)} kg → ${Ye().lo.toFixed(1)}–${Ye().hi.toFixed(1)} kg)` : u === "maxtest" ? "(no Max test for this exercise yet)" : "(no previous set for this exercise yet)", r("sGoal").textContent = ue ? D(ue) : "–", W.opts.ghost = Re ? le?.samples ?? null : null, W.opts.zone = $t() ? Ye() : null, N.recording || (W.opts.marks = []);
 }
 function $t() {
   return r("zoneOn").checked && ee > 0;
@@ -1604,13 +1615,13 @@ function Ye() {
   return { lo: Math.min(t, e), hi: Math.max(t, e) };
 }
 async function St(t) {
-  R && await R.stop(), R = t, t.onStatus(Ie), t.onSample((e) => {
-    if (gn = e.kg, Be?.active) {
-      ms(e.kg);
+  _ && await _.stop(), _ = t, t.onStatus(Ie), t.onSample((e) => {
+    if (mn = e.kg, Be?.active) {
+      ys(e.kg);
       return;
     }
     const n = Qe(), s = e.kg - n, i = n ? { ...e, kg: s } : e;
-    Xe = i.kg, Y === "live" && (r("statusKg").textContent = n ? `${s.toFixed(1)} kg (raw ${e.kg.toFixed(1)})` : `${i.kg.toFixed(1)} kg`), N.push(i), ws(Math.max(0, i.kg));
+    Xe = i.kg, Y === "live" && (r("statusKg").textContent = n ? `${s.toFixed(1)} kg (raw ${e.kg.toFixed(1)})` : `${i.kg.toFixed(1)} kg`), N.push(i), ks(Math.max(0, i.kg));
   });
   try {
     await t.start(), r("btnTare").disabled = !1, r("btnStart").disabled = !1;
@@ -1619,20 +1630,20 @@ async function St(t) {
   }
 }
 let Y = "idle";
-function wn() {
+function bn() {
   return localStorage.getItem("ufl.keepAwake") !== "0";
 }
-function bn() {
+function xn() {
   if (!B.isNativePlatform()) return;
-  (wn() && (Y === "live" || Y === "scanning" || Y === "lost") ? Wt.keepAwake() : Wt.allowSleep()).catch(() => {
+  (bn() && (Y === "live" || Y === "scanning" || Y === "lost") ? Wt.keepAwake() : Wt.allowSleep()).catch(() => {
   });
 }
 function Ie(t) {
-  Y = t, bn(), r("statusDot").className = `dot ${t}`, r("statusPill").className = `pill ${t}`;
+  Y = t, xn(), r("statusDot").className = `dot ${t}`, r("statusPill").className = `pill ${t}`;
   const e = {
     idle: "Not connected",
     scanning: "Listening…",
-    live: R instanceof pe && R.activeName ? nt(R.activeName) : "",
+    live: _ instanceof pe && _.activeName ? nt(_.activeName) : "",
     lost: "Lost — retrying…",
     error: "Error"
   };
@@ -1640,18 +1651,18 @@ function Ie(t) {
   const n = r("btnConnect");
   n.textContent = t === "live" || t === "scanning" ? "Disconnect" : "Connect scale";
 }
-function xn() {
+function kn() {
   return localStorage.getItem("ufl.autoConnect") !== "0";
 }
 let tt = !1, Et = !1, mt = !1;
 function Lt() {
-  if (!xn() || !B.isNativePlatform() || R instanceof pe || Q || Et || tt && Y === "error") return;
+  if (!kn() || !B.isNativePlatform() || _ instanceof pe || Q || Et || tt && Y === "error") return;
   tt = !0;
   const t = new pe();
-  t.onSeen = () => Pn(t), r("simPanel").classList.add("hidden"), St(t);
+  t.onSeen = () => On(t), r("simPanel").classList.add("hidden"), St(t);
 }
 let Yt = 0;
-function ws(t) {
+function ks(t) {
   if (!N.recording || !$t()) {
     ve = null;
     return;
@@ -1665,7 +1676,7 @@ function ws(t) {
   s && ve !== "in" && (ve = "in", i.classList.add("inzone"), i.classList.remove("outzone"), k.say("in zone")), !s && ve !== "out" && (ve = "out", i.classList.add("outzone"), i.classList.remove("inzone"), t > 2 && k.say(t < n.lo ? "more" : "ease off"), U && t > 2 && Date.now() - Yt > 1500 && (K.outZone(), Yt = Date.now()));
 }
 let Pt = null, we = null;
-function bs() {
+function Ss() {
   const t = Math.max(0, Math.floor(Number(r("preCount").value) || 0));
   if (!t || r("protocol").value === "offset") {
     Jt();
@@ -1684,47 +1695,47 @@ function bs() {
     n();
   }, 1e3);
 }
-function xs() {
+function Es() {
   return we ? (clearInterval(we), we = null, r("btnStop").textContent = "Stop", r("btnStop").classList.add("hidden"), r("btnStart").classList.remove("hidden"), Le(!1), J("rest", "Ready", ""), !0) : !1;
 }
 function Jt() {
   Pt = null;
   const t = r("protocol").value;
   if (t === "offset") {
-    if (!R) {
+    if (!_) {
       alert("Connect the scale (or the simulator) first.");
       return;
     }
     const s = ye();
-    r("summary").classList.add("hidden"), r("btnStart").classList.add("hidden"), r("btnStop").classList.remove("hidden"), Le(!0), gs(Math.max(1, s.steady || 5), Math.max(0.1, s.tol || 1));
+    r("summary").classList.add("hidden"), r("btnStart").classList.add("hidden"), r("btnStop").classList.remove("hidden"), Le(!0), vs(Math.max(1, s.steady || 5), Math.max(0.1, s.tol || 1));
     return;
   }
-  const e = Re(t, ye());
-  r("summary").classList.add("hidden"), N.start(), k.unlock(), Es(), W.opts.marks = [], W.opts.peaks = [];
-  const n = e.phases.length ? ln(e).reduce((s, i) => s + i.seconds, 0) : 60;
-  W.opts.windowS = Math.max(10, Math.ceil(n / 10) * 10), r("btnStart").classList.add("hidden"), r("btnStop").classList.remove("hidden"), Le(!0), e.phases.length ? (ae.onPhase = ks, ae.onTick = Ss, ae.onDone = () => kn(), ae.start(e)) : (J("work", "Free set — go", ""), k.say("Go", !0), U && K.go());
+  const e = _e(t, ye());
+  r("summary").classList.add("hidden"), N.start(), k.unlock(), $s(), W.opts.marks = [], W.opts.peaks = [];
+  const n = e.phases.length ? un(e).reduce((s, i) => s + i.seconds, 0) : 60;
+  W.opts.windowS = Math.max(10, Math.ceil(n / 10) * 10), r("btnStart").classList.add("hidden"), r("btnStop").classList.remove("hidden"), Le(!0), e.phases.length ? (ae.onPhase = Ls, ae.onTick = Cs, ae.onDone = () => Sn(), ae.start(e)) : (J("work", "Free set — go", ""), k.say("Go", !0), U && K.go());
 }
-function ks(t, e, n) {
+function Ls(t, e, n) {
   J(t.cue, t.name, t.seconds.toFixed(0)), t.cue === "work" ? (U && K.go(), k.say(t.name.replace(/\d+\/\d+/, ""), !0), W.opts.marks.push(N.elapsed())) : t.cue === "ramp" ? (U && K.go(), k.say("Build up", !0)) : (e > 0 && U && K.rest(), e > 0 && k.say(e === n - 1 ? "Done" : "Rest", !0));
 }
 let Xt = -1;
-function Ss(t, e) {
+function Cs(t, e) {
   r("phaseTime").textContent = t.toFixed(t < 10 ? 1 : 0);
   const n = Math.ceil(t);
   n !== Xt && (Xt = n, n <= 3 && n > 0 && U && K.tick());
 }
-async function kn() {
-  if (xs()) return;
+async function Sn() {
+  if (Es()) return;
   if (Be) {
-    pn(), J("rest", "Offset capture cancelled", "");
+    gn(), J("rest", "Offset capture cancelled", "");
     return;
   }
-  ae.stop(), Sn();
+  ae.stop(), En();
   const t = r("exercise").value, e = r("side").value, n = r("protocol").value, s = r("contraction").value, i = N.finish({ exercise: t, side: e, mode: n, contraction: s, handle: Ze(), links: Ne(), extKg: et(), offsetKg: Qe() });
-  i && i.manualReps === void 0 && (i.reps?.length ?? 0) >= 2 && (i.manualReps = i.reps.length), Pt = i, r("btnStop").classList.add("hidden"), r("btnStart").classList.remove("hidden"), Le(!1), J("idle", "Done", "—"), U && K.done(), i && (n === "maxtest" && i.peak > 0 && (await I.setMax(ke(t, e, s, Ze(), Ne(), et()), i.peak), k.say(`New max ${i.peak.toFixed(0)} kilos`, !0)), await I.saveSet(i), q.push(i), X()?.upsertForceSet(hn(i)), await Ls(i), await M(), ne(), te());
+  i && i.manualReps === void 0 && (i.reps?.length ?? 0) >= 2 && (i.manualReps = i.reps.length), Pt = i, r("btnStop").classList.add("hidden"), r("btnStart").classList.remove("hidden"), Le(!1), J("idle", "Done", "—"), U && K.done(), i && (n === "maxtest" && i.peak > 0 && (await I.setMax(ke(t, e, s, Ze(), Ne(), et()), i.peak), k.say(`New max ${i.peak.toFixed(0)} kilos`, !0)), await I.saveSet(i), q.push(i), X()?.upsertForceSet(fn(i)), await Ps(i), await O(), ne(), te());
 }
-function Es() {
-  Sn(), pt = -1, Ge = setInterval(() => {
+function $s() {
+  En(), pt = -1, Ge = setInterval(() => {
     if (!N.recording) return;
     const t = Math.floor(N.elapsed());
     if (t === pt || t === 0) return;
@@ -1734,10 +1745,10 @@ function Es() {
     const n = bt && !$t() && t % ze === 0;
     (xt && U || n && U) && K.tick();
     const s = [];
-    kt && s.push(ns(t)), n && s.push(Xe.toFixed(0)), s.length && (!n && k.speaking() || k.say(s.join(", "), n, !0));
+    kt && s.push(is(t)), n && s.push(Xe.toFixed(0)), s.length && (!n && k.speaking() || k.say(s.join(", "), n, !0));
   }, 100);
 }
-function Sn() {
+function En() {
   Ge && clearInterval(Ge), Ge = null;
 }
 function Le(t) {
@@ -1747,32 +1758,32 @@ function J(t, e, n) {
   const s = r("phaseBanner");
   s.className = `banner ${t}`, r("phaseName").textContent = e, r("phaseTime").textContent = n;
 }
-async function Ls(t) {
+async function Ps(t) {
   const e = le, n = await I.maxes(), s = t.side === "left" ? "right" : t.side === "right" ? "left" : null, i = [];
-  t.extKg && i.push(_("External load", `+${t.extKg} kg (not measured by the scale)`)), t.offsetKg && i.push(_("Offset", `−${t.offsetKg} kg subtracted from every reading`)), t.low !== void 0 && t.low < 0 && i.push(_("Lowest reading", `${t.low.toFixed(1)} kg — the other arm carried ${(-t.low).toFixed(1)} kg more than the offset`)), i.push(_("Duration", `${t.durationS.toFixed(1)} s`)), i.push(_("Peak force", `${O(t.peak)} kg`, be(t.peak, e?.peak))), i.push(_("Intensity (avg)", `${O(t.avg)} kg`, be(t.avg, e?.avg))), i.push(_("Output (kg·s)", O(t.output), be(t.output, e?.output))), i.push(_("Inroad", `${t.inroad.toFixed(0)}%`, t.inroad >= 30 ? '<span class="badge good">deep fatigue</span>' : t.inroad >= 15 ? '<span class="badge">moderate</span>' : '<span class="badge warn">shallow — stopped early?</span>')), ue && i.push(_("vs. best output", `${(t.output / ue * 100).toFixed(0)}%`, t.output > ue ? '<span class="badge good">new best</span>' : "")), ee && i.push(_("Peak as % of max", `${(t.peak / ee * 100).toFixed(0)}%`));
+  t.extKg && i.push(R("External load", `+${t.extKg} kg (not measured by the scale)`)), t.offsetKg && i.push(R("Offset", `−${t.offsetKg} kg subtracted from every reading`)), t.low !== void 0 && t.low < 0 && i.push(R("Lowest reading", `${t.low.toFixed(1)} kg — the other arm carried ${(-t.low).toFixed(1)} kg more than the offset`)), i.push(R("Duration", `${t.durationS.toFixed(1)} s`)), i.push(R("Peak force", `${D(t.peak)} kg`, be(t.peak, e?.peak))), i.push(R("Intensity (avg)", `${D(t.avg)} kg`, be(t.avg, e?.avg))), i.push(R("Output (kg·s)", D(t.output), be(t.output, e?.output))), i.push(R("Inroad", `${t.inroad.toFixed(0)}%`, t.inroad >= 30 ? '<span class="badge good">deep fatigue</span>' : t.inroad >= 15 ? '<span class="badge">moderate</span>' : '<span class="badge warn">shallow — stopped early?</span>')), ue && i.push(R("vs. best output", `${(t.output / ue * 100).toFixed(0)}%`, t.output > ue ? '<span class="badge good">new best</span>' : "")), ee && i.push(R("Peak as % of max", `${(t.peak / ee * 100).toFixed(0)}%`));
   let a = "";
   if (t.reps && t.reps.length) {
     const d = Math.max(...t.reps.map((h) => h.peak));
-    a = `<div class="muted" style="margin-top:8px">Reps: ${t.reps.length} · first ${O(t.reps[0].peak)} → last ${O(t.reps[t.reps.length - 1].peak)} kg · avg rep ${(t.reps.reduce((h, f) => h + f.durationS, 0) / t.reps.length).toFixed(1)} s</div>
+    a = `<div class="muted" style="margin-top:8px">Reps: ${t.reps.length} · first ${D(t.reps[0].peak)} → last ${D(t.reps[t.reps.length - 1].peak)} kg · avg rep ${(t.reps.reduce((h, f) => h + f.durationS, 0) / t.reps.length).toFixed(1)} s</div>
       <div class="repbars">${t.reps.map((h) => `<div style="height:${Math.max(4, h.peak / d * 100)}%"><span>${h.peak.toFixed(0)}</span></div>`).join("")}</div>`;
-    const l = t.mode === "critical" ? Xn(t.reps) : null;
-    l && (a += _("Critical force", `${O(l)} kg${ee ? ` (${(l / ee * 100).toFixed(0)}% of max)` : ""}`));
+    const u = t.mode === "critical" ? Qn(t.reps) : null;
+    u && (a += R("Critical force", `${D(u)} kg${ee ? ` (${(u / ee * 100).toFixed(0)}% of max)` : ""}`));
   }
   let o = "";
   if (s) {
-    const d = (f) => q.filter((m) => rn(m, t.exercise, f, t.contraction, t.handle, t.links, t.extKg)).reduce((m, v) => Math.max(m, v.peak), 0), l = Math.max(n[ke(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg)]?.kg ?? 0, d(t.side)) || void 0, h = Math.max(n[ke(t.exercise, s, t.contraction, t.handle, t.links, t.extKg)]?.kg ?? 0, d(s)) || void 0;
-    if (l && h) {
-      const f = (Math.abs(l - h) / Math.max(l, h) * 100).toFixed(0);
-      o = _("Left/right gap", `${f}% (L ${O(t.side === "left" ? l : h)} / R ${O(t.side === "left" ? h : l)})`, Number(f) > 10 ? '<span class="badge warn">asymmetry</span>' : '<span class="badge good">balanced</span>');
+    const d = (f) => q.filter((g) => rn(g, t.exercise, f, t.contraction, t.handle, t.links, t.extKg)).reduce((g, v) => Math.max(g, v.peak), 0), u = Math.max(n[ke(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg)]?.kg ?? 0, d(t.side)) || void 0, h = Math.max(n[ke(t.exercise, s, t.contraction, t.handle, t.links, t.extKg)]?.kg ?? 0, d(s)) || void 0;
+    if (u && h) {
+      const f = (Math.abs(u - h) / Math.max(u, h) * 100).toFixed(0);
+      o = R("Left/right gap", `${f}% (L ${D(t.side === "left" ? u : h)} / R ${D(t.side === "left" ? h : u)})`, Number(f) > 10 ? '<span class="badge warn">asymmetry</span>' : '<span class="badge good">balanced</span>');
     }
   }
   const c = r("summary");
   c.innerHTML = `<h4>${L(Ce(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg))} · ${t.mode}</h4>${i.join("")}${o}${a}
-    ${En(t, "sum")}`, c.classList.remove("hidden"), Ln(t, "sum", async () => {
-    await M(), ne();
+    ${Ln(t, "sum")}`, c.classList.remove("hidden"), Cn(t, "sum", async () => {
+    await O(), ne();
   });
 }
-function En(t, e) {
+function Ln(t, e) {
   const n = Fe(ge(t));
   return `<div class="editor">
       <label>Reps <input type="number" id="${e}Reps" min="1" step="1" inputmode="numeric" placeholder="1" value="${t.manualReps ?? ""}" /></label>
@@ -1782,16 +1793,16 @@ function En(t, e) {
       <span class="muted" id="${e}Msg">${t.reps?.length ? `auto-detected ${t.reps.length} — change it if that's wrong` : "blank reps = 1"}</span>
     </div>`;
 }
-function Ln(t, e, n) {
+function Cn(t, e, n) {
   const s = async () => {
     const i = Number(r(`${e}Reps`).value);
     t.manualReps = i > 0 ? Math.round(i) : void 0;
     const a = r(`${e}Date`).value;
     if (a) {
-      const [c, d, l] = a.split("-").map(Number), h = new Date(t.startedAt);
-      t.performedAt = new Date(c, d - 1, l, h.getHours(), h.getMinutes(), h.getSeconds()).getTime();
+      const [c, d, u] = a.split("-").map(Number), h = new Date(t.startedAt);
+      t.performedAt = new Date(c, d - 1, u, h.getHours(), h.getMinutes(), h.getSeconds()).getTime();
     }
-    t.note = r(`${e}Note`).value.trim() || void 0, await I.updateSet(t), X()?.upsertForceSet(hn(t));
+    t.note = r(`${e}Note`).value.trim() || void 0, await I.updateSet(t), X()?.upsertForceSet(fn(t));
     const o = q.findIndex((c) => c.id === t.id);
     o >= 0 && (q[o] = t), r(`${e}Msg`).textContent = `saved · ${Se(t)} rep${Se(t) === 1 ? "" : "s"} · ${Fe(ge(t))}`, await n();
   };
@@ -1800,7 +1811,7 @@ function Ln(t, e, n) {
     a.key === "Enter" && s();
   };
 }
-function _(t, e, n = "") {
+function R(t, e, n = "") {
   return `<div class="fl-line"><span>${t}</span><span>${e} ${n}</span></div>`;
 }
 function be(t, e) {
@@ -1808,17 +1819,17 @@ function be(t, e) {
   const n = (t - e) / e * 100;
   return `<span class="${n >= 0 ? "fl-d up" : "fl-d down"}">${n >= 0 ? "+" : ""}${n.toFixed(1)}%</span>`;
 }
-function Cn() {
+function $n() {
   const t = N.current(), e = N.recording ? N.elapsed() : Pt?.durationS ?? N.elapsed();
-  if (r("liveKg").textContent = Xe.toFixed(1), r("elapsed").textContent = On(e), W.draw(t, e, Xe), N.recording && t.length > 2) {
+  if (r("liveKg").textContent = Xe.toFixed(1), r("elapsed").textContent = Dn(e), W.draw(t, e, Xe), N.recording && t.length > 2) {
     const n = on(t);
-    r("sPeak").textContent = O(n.peak), r("sAvg").textContent = O(n.avg), r("sOut").textContent = O(n.output), r("sInroad").textContent = `${n.inroad.toFixed(0)}%`;
+    r("sPeak").textContent = D(n.peak), r("sAvg").textContent = D(n.avg), r("sOut").textContent = D(n.output), r("sInroad").textContent = `${n.inroad.toFixed(0)}%`;
     const s = le;
     r("dPeak").innerHTML = n.low < 0 ? `<span class="muted">low ${n.low.toFixed(1)} kg</span> ${be(n.peak, s?.peak)}` : be(n.peak, s?.peak), r("dAvg").innerHTML = be(n.avg, s?.avg), r("dOut").innerHTML = ue ? `<span class="muted">${(n.output / ue * 100).toFixed(0)}% of goal</span>` : "";
     const i = Ct(t);
     W.opts.peaks = i.map((a) => ({ t: a.peakT ?? a.startS, kg: a.peak })), r("sReps").textContent = i.length ? String(i.length) : "–", r("dReps").textContent = i.length ? `last ${i[i.length - 1].peak.toFixed(0)} kg` : "";
   }
-  requestAnimationFrame(Cn);
+  requestAnimationFrame($n);
 }
 let Te = null;
 function ne() {
@@ -1826,18 +1837,18 @@ function ne() {
   r("histBody").innerHTML = e.map((n) => `<tr data-id="${n.id}" class="${Te?.id === n.id ? "sel" : ""}">
       <td>${new Date(ge(n)).toLocaleDateString(void 0, { month: "short", day: "numeric" })}</td>
       <td>${L(Ce(n.exercise, n.side, n.contraction, n.handle, n.links, n.extKg))}</td>
-      <td>${n.mode}</td><td>${Se(n)}</td><td>${On(n.durationS)}</td><td>${O(n.peak)}</td><td>${O(n.avg)}</td><td>${O(n.output)}</td><td>${n.inroad.toFixed(0)}%</td>
+      <td>${n.mode}</td><td>${Se(n)}</td><td>${Dn(n.durationS)}</td><td>${D(n.peak)}</td><td>${D(n.avg)}</td><td>${D(n.output)}</td><td>${n.inroad.toFixed(0)}%</td>
       <td><button data-del="${n.id}">✕</button></td></tr>`).join("") || '<tr><td colspan="10" class="muted">No sets yet.</td></tr>', r("histBody").querySelectorAll("tr[data-id]").forEach((n) => {
     n.onclick = (s) => {
-      s.target.dataset.del || (Te = q.find((i) => i.id === n.dataset.id) ?? null, ne(), Cs());
+      s.target.dataset.del || (Te = q.find((i) => i.id === n.dataset.id) ?? null, ne(), Os());
     };
   }), r("histBody").querySelectorAll("button[data-del]").forEach((n) => {
     n.onclick = async () => {
-      confirm("Delete this set?") && (await I.deleteSet(n.dataset.del), X()?.removeForceSet(`fl-${n.dataset.del}`), q = q.filter((s) => s.id !== n.dataset.del), Te?.id === n.dataset.del && (Te = null), ne(), await M());
+      confirm("Delete this set?") && (await I.deleteSet(n.dataset.del), X()?.removeForceSet(`fl-${n.dataset.del}`), q = q.filter((s) => s.id !== n.dataset.del), Te?.id === n.dataset.del && (Te = null), ne(), await O());
     };
-  }), $s(t ? e.slice().reverse() : []);
+  }), Ds(t ? e.slice().reverse() : []);
 }
-function Cs() {
+function Os() {
   const t = Te, e = r("histDetail");
   if (!t) {
     e.classList.add("hidden");
@@ -1845,19 +1856,19 @@ function Cs() {
   }
   e.classList.remove("hidden"), e.innerHTML = `<h4>${L(Ce(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg))} · ${new Date(t.startedAt).toLocaleString()}</h4>
     <div class="chartwrap small"><canvas id="histCanvas"></canvas></div>
-    ${_("Peak", `${O(t.peak)} kg`)}${_("Intensity", `${O(t.avg)} kg`)}${_("Output", O(t.output))}${_("Inroad", `${t.inroad.toFixed(0)}%`)}
-    ${_("Reps (logged)", String(Se(t)))}
-    ${t.reps?.length ? _("Auto-detected", `${t.reps.length} (${t.reps.map((s) => s.peak.toFixed(0)).join(", ")} kg)`) : ""}
-    ${En(t, "hist")}
-    <div class="actions-inline" style="margin-top:8px"><button class="sm" id="btnUseGhost">Use as ghost trace</button><button class="sm ghost" id="btnSetCsv">Export samples CSV</button></div>`, Ln(t, "hist", async () => {
-    ne(), await M();
+    ${R("Peak", `${D(t.peak)} kg`)}${R("Intensity", `${D(t.avg)} kg`)}${R("Output", D(t.output))}${R("Inroad", `${t.inroad.toFixed(0)}%`)}
+    ${R("Reps (logged)", String(Se(t)))}
+    ${t.reps?.length ? R("Auto-detected", `${t.reps.length} (${t.reps.map((s) => s.peak.toFixed(0)).join(", ")} kg)`) : ""}
+    ${Ln(t, "hist")}
+    <div class="actions-inline" style="margin-top:8px"><button class="sm" id="btnUseGhost">Use as ghost trace</button><button class="sm ghost" id="btnSetCsv">Export samples CSV</button></div>`, Cn(t, "hist", async () => {
+    ne(), await O();
   });
-  const n = new cn(r("histCanvas"));
+  const n = new ln(r("histCanvas"));
   n.opts.windowS = Math.max(10, Math.ceil(t.durationS / 10) * 10), n.opts.peaks = Ct(t.samples).map((s) => ({ t: s.peakT ?? s.startS, kg: s.peak })), n.draw(t.samples, t.durationS, 0), r("btnUseGhost").onclick = () => {
-    _e = !0, localStorage.setItem("ufl.ghostOn", "1"), r("ghostOn").checked = !0, W.opts.ghost = t.samples, $n("train");
-  }, r("btnSetCsv").onclick = () => wt(`set-${t.id}.csv`, us(t), "text/csv");
+    Re = !0, localStorage.setItem("ufl.ghostOn", "1"), r("ghostOn").checked = !0, W.opts.ghost = t.samples, Pn("train");
+  }, r("btnSetCsv").onclick = () => wt(`set-${t.id}.csv`, hs(t), "text/csv");
 }
-function $s(t) {
+function Ds(t) {
   const e = r("progress");
   if (t.length < 2) {
     e.classList.add("hidden");
@@ -1868,29 +1879,29 @@ function $s(t) {
   De.width = s * n, De.height = i * n, De.style.width = `${s}px`, De.style.height = `${i}px`;
   const a = De.getContext("2d");
   a.setTransform(n, 0, 0, n, 0, 0), a.clearRect(0, 0, s, i);
-  const o = getComputedStyle(document.getElementById("view-force") ?? document.documentElement), c = 36, d = 8, l = 10, h = 18, f = s - c - d, m = i - l - h, v = Math.max(10, ...t.map((p) => p.peak)) * 1.1, y = (p) => c + p / Math.max(1, t.length - 1) * f, b = (p) => l + m - p / v * m;
+  const o = getComputedStyle(document.getElementById("view-force") ?? document.documentElement), c = 36, d = 8, u = 10, h = 18, f = s - c - d, g = i - u - h, v = Math.max(10, ...t.map((p) => p.peak)) * 1.1, m = (p) => c + p / Math.max(1, t.length - 1) * f, b = (p) => u + g - p / v * g;
   a.strokeStyle = o.getPropertyValue("--grid"), a.fillStyle = o.getPropertyValue("--muted"), a.font = "10px system-ui", a.textAlign = "right";
   for (let p = 0; p <= 4; p++) {
-    const D = v / 4 * p;
-    a.beginPath(), a.moveTo(c, b(D)), a.lineTo(s - d, b(D)), a.stroke(), a.fillText(D.toFixed(0), c - 4, b(D) + 3);
+    const T = v / 4 * p;
+    a.beginPath(), a.moveTo(c, b(T)), a.lineTo(s - d, b(T)), a.stroke(), a.fillText(T.toFixed(0), c - 4, b(T) + 3);
   }
-  const u = [["peak", o.getPropertyValue("--accent")], ["avg", o.getPropertyValue("--accent2")]];
-  for (const [p, D] of u)
-    a.strokeStyle = D, a.lineWidth = 2, a.beginPath(), t.forEach((P, C) => C ? a.lineTo(y(C), b(P[p])) : a.moveTo(y(C), b(P[p]))), a.stroke(), a.fillStyle = D, t.forEach((P, C) => {
-      a.beginPath(), a.arc(y(C), b(P[p]), 3, 0, Math.PI * 2), a.fill();
+  const l = [["peak", o.getPropertyValue("--accent")], ["avg", o.getPropertyValue("--accent2")]];
+  for (const [p, T] of l)
+    a.strokeStyle = T, a.lineWidth = 2, a.beginPath(), t.forEach((P, C) => C ? a.lineTo(m(C), b(P[p])) : a.moveTo(m(C), b(P[p]))), a.stroke(), a.fillStyle = T, t.forEach((P, C) => {
+      a.beginPath(), a.arc(m(C), b(P[p]), 3, 0, Math.PI * 2), a.fill();
     });
-  a.fillStyle = o.getPropertyValue("--muted"), a.textAlign = "left", a.fillText("peak", c + 4, l + 10), a.fillStyle = o.getPropertyValue("--accent2"), a.fillText("intensity", c + 36, l + 10);
+  a.fillStyle = o.getPropertyValue("--muted"), a.textAlign = "left", a.fillText("peak", c + 4, u + 10), a.fillStyle = o.getPropertyValue("--accent2"), a.fillText("intensity", c + 36, u + 10);
 }
 async function te() {
   const t = await I.maxes(), e = Object.entries(t).map(([n, s]) => {
-    const [i, a, o, c, d, l] = n.split("|");
-    return `<tr><td>${L(Ce(i, "both", o, c, Number((d ?? "").replace("L", "")) || 0, Number((l ?? "").replace("E", "")) || 0))}</td><td>${a}</td><td>${O(s.kg)}</td><td>${new Date(s.at).toLocaleDateString()}</td><td><button data-mdel="${L(n)}">✕</button></td></tr>`;
+    const [i, a, o, c, d, u] = n.split("|");
+    return `<tr><td>${L(Ce(i, "both", o, c, Number((d ?? "").replace("L", "")) || 0, Number((u ?? "").replace("E", "")) || 0))}</td><td>${a}</td><td>${D(s.kg)}</td><td>${new Date(s.at).toLocaleDateString()}</td><td><button data-mdel="${L(n)}">✕</button></td></tr>`;
   });
   r("maxBody").innerHTML = e.join("") || '<tr><td colspan="5" class="muted">No maxes yet.</td></tr>', r("maxBody").querySelectorAll("button[data-mdel]").forEach((n) => n.onclick = async () => {
-    await I.deleteMax(n.dataset.mdel), te(), M();
+    await I.deleteMax(n.dataset.mdel), te(), O();
   }), r("exList").innerHTML = E.map((n) => `<span>${L(n)}<button data-xren="${L(n)}" title="Rename">✎</button><button data-xdel="${L(n)}">✕</button></span>`).join(""), r("exList").querySelectorAll("button[data-xren]").forEach((n) => n.onclick = async () => {
     const s = n.dataset.xren, i = prompt(`Rename "${s}" to:`, s);
-    !i || i.trim() === s || await vs(s, i.trim());
+    !i || i.trim() === s || await bs(s, i.trim());
   }), r("exList").querySelectorAll("button[data-xdel]").forEach((n) => n.onclick = async () => {
     const s = X();
     if (s) {
@@ -1904,45 +1915,45 @@ async function te() {
     de(), te();
   });
 }
-function $n(t) {
+function Pn(t) {
   document.querySelectorAll(".fl-tabs button").forEach((e) => e.classList.toggle("active", e.dataset.tab === t)), document.querySelectorAll(".fl-tab").forEach((e) => e.classList.toggle("active", e.id === `tab-${t}`)), t === "train" && W.resize(), t === "history" && ne();
 }
-function Ps() {
-  document.querySelectorAll(".fl-tabs button").forEach((u) => u.onclick = () => $n(u.dataset.tab)), r("hdrExercise").onclick = () => {
-    N.recording || fs(r("exercise"));
+function Ts() {
+  document.querySelectorAll(".fl-tabs button").forEach((l) => l.onclick = () => Pn(l.dataset.tab)), r("hdrExercise").onclick = () => {
+    N.recording || gs(r("exercise"));
   };
-  for (const u of ["exercise", "side", "protocol", "contraction", "handle", "links", "extKg"]) r(u).addEventListener("change", fe);
+  for (const l of ["exercise", "side", "protocol", "contraction", "handle", "links", "extKg"]) r(l).addEventListener("change", fe);
   fe();
   const t = JSON.parse(localStorage.getItem("ufl.scales") ?? "{}");
-  r("scaleSel").innerHTML = '<option value="">Auto — first scale heard</option>' + Object.entries(t).map(([u, p]) => `<option value="${L(u)}">${L(nt(p))} · ${L(p)} (${L(u.slice(-5))})</option>`).join(""), r("scaleSel").value = localStorage.getItem("ufl.scaleId") ?? "", r("scaleSel").onchange = () => {
-    const u = r("scaleSel").value;
-    u ? localStorage.setItem("ufl.scaleId", u) : localStorage.removeItem("ufl.scaleId"), R instanceof pe && (R.useDevice(u || null), Ie("scanning"));
+  r("scaleSel").innerHTML = '<option value="">Auto — first scale heard</option>' + Object.entries(t).map(([l, p]) => `<option value="${L(l)}">${L(nt(p))} · ${L(p)} (${L(l.slice(-5))})</option>`).join(""), r("scaleSel").value = localStorage.getItem("ufl.scaleId") ?? "", r("scaleSel").onchange = () => {
+    const l = r("scaleSel").value;
+    l ? localStorage.setItem("ufl.scaleId", l) : localStorage.removeItem("ufl.scaleId"), _ instanceof pe && (_.useDevice(l || null), Ie("scanning"));
   }, r("btnConnect").onclick = async () => {
-    if (R instanceof pe && (Y === "live" || Y === "scanning")) {
-      await R.stop(), R = null, Ie("idle"), Et = !0;
+    if (_ instanceof pe && (Y === "live" || Y === "scanning")) {
+      await _.stop(), _ = null, Ie("idle"), Et = !0;
       return;
     }
     Et = !1, r("simPanel").classList.add("hidden"), Q = null;
-    const u = new pe();
-    u.onSeen = () => {
-      Pn(u), Qt(u);
-    }, u.preferredId = localStorage.getItem("ufl.scaleId") || null, u.onDevice = (p, D) => {
-      r("statusText").textContent = nt(D), Qt(u);
-    }, St(u);
+    const l = new pe();
+    l.onSeen = () => {
+      On(l), Qt(l);
+    }, l.preferredId = localStorage.getItem("ufl.scaleId") || null, l.onDevice = (p, T) => {
+      r("statusText").textContent = nt(T), Qt(l);
+    }, St(l);
   }, r("btnSim").onclick = () => {
-    Q = new zn(), Q.exact = r("simExact").checked, r("simPanel").classList.remove("hidden"), St(Q);
-  }, r("simExact").onchange = (u) => {
-    const p = u.target.checked;
+    Q = new Gn(), Q.exact = r("simExact").checked, r("simPanel").classList.remove("hidden"), St(Q);
+  }, r("simExact").onchange = (l) => {
+    const p = l.target.checked;
     Q && (Q.exact = p), r("simHelp").textContent = p ? "Reading tracks the slider exactly." : 'Slide up to "push", back to 0 to rest. Fatigue is simulated.';
-  }, r("btnTare").onclick = () => R?.tare(), r("btnStart").onclick = bs, r("camOn").checked = localStorage.getItem("ufl.camOn") === "1";
+  }, r("btnTare").onclick = () => _?.tare(), r("btnStart").onclick = Ss, r("camOn").checked = localStorage.getItem("ufl.camOn") === "1";
   const e = async () => {
-    const u = r("camOn").checked;
-    if (localStorage.setItem("ufl.camOn", u ? "1" : "0"), u) {
+    const l = r("camOn").checked;
+    if (localStorage.setItem("ufl.camOn", l ? "1" : "0"), l) {
       if (!navigator.mediaDevices?.getUserMedia) {
         alert("Camera not available here."), r("camOn").checked = !1;
         return;
       }
-      Ke ?? (Ke = new ds(r("camVideo")));
+      Ke ?? (Ke = new fs(r("camVideo")));
       try {
         await Ke.start(), r("camPip").classList.remove("hidden"), r("btnCamFlip").classList.remove("hidden");
       } catch (p) {
@@ -1955,135 +1966,142 @@ Allow the Camera permission for UY Force Lab in Android settings.`), r("camOn").
   r("camOn").onchange = e, r("camOn").checked && e(), r("btnCamFlip").onclick = () => Ke?.flip();
   const n = r("camPip"), s = localStorage.getItem("ufl.pipPos");
   if (s) {
-    const [u, p] = s.split(",").map(Number);
-    n.style.left = `${u}px`, n.style.top = `${p}px`;
+    const [l, p] = s.split(",").map(Number);
+    n.style.left = `${l}px`, n.style.top = `${p}px`;
   }
   let i = null;
-  n.onpointerdown = (u) => {
+  n.onpointerdown = (l) => {
     const p = n.getBoundingClientRect();
-    i = { x: u.clientX, y: u.clientY, l: p.left, t: p.top, moved: !1 }, n.setPointerCapture(u.pointerId);
-  }, n.onpointermove = (u) => {
+    i = { x: l.clientX, y: l.clientY, l: p.left, t: p.top, moved: !1 }, n.setPointerCapture(l.pointerId);
+  }, n.onpointermove = (l) => {
     if (!i) return;
-    const p = u.clientX - i.x, D = u.clientY - i.y;
-    if (Math.abs(p) + Math.abs(D) > 6 && (i.moved = !0), !i.moved) return;
-    const P = n.getBoundingClientRect(), C = Math.min(window.innerWidth - P.width, Math.max(0, i.l + p)), T = Math.min(window.innerHeight - P.height, Math.max(0, i.t + D));
-    n.style.left = `${C}px`, n.style.top = `${T}px`;
+    const p = l.clientX - i.x, T = l.clientY - i.y;
+    if (Math.abs(p) + Math.abs(T) > 6 && (i.moved = !0), !i.moved) return;
+    const P = n.getBoundingClientRect(), C = Math.min(window.innerWidth - P.width, Math.max(0, i.l + p)), A = Math.min(window.innerHeight - P.height, Math.max(0, i.t + T));
+    n.style.left = `${C}px`, n.style.top = `${A}px`;
   }, n.onpointerup = () => {
     if (i) {
       if (i.moved) {
-        const u = n.getBoundingClientRect();
-        localStorage.setItem("ufl.pipPos", `${Math.round(u.left)},${Math.round(u.top)}`);
+        const l = n.getBoundingClientRect();
+        localStorage.setItem("ufl.pipPos", `${Math.round(l.left)},${Math.round(l.top)}`);
       } else n.classList.toggle("large");
       i = null;
     }
-  }, r("btnStop").onclick = kn, r("simEffort").oninput = (u) => {
-    const p = Number(u.target.value);
+  }, r("btnStop").onclick = Sn, r("simEffort").oninput = (l) => {
+    const p = Number(l.target.value);
     Q && (Q.effort = p), r("simVal").textContent = String(p);
-  }, r("exercise").onchange = M, ft(r("exercise"), { recent: gt, all: () => E, onCreate: Gt }), ft(r("maxExercise"), { recent: gt, all: () => E, onCreate: Gt }), ft(r("histExercise"), { recent: gt, all: () => E, allOption: { value: "", label: "All exercises" } }), r("btnNewEx").onclick = () => {
+  }, r("exercise").onchange = O, ft(r("exercise"), { recent: gt, all: () => E, onCreate: Gt }), ft(r("maxExercise"), { recent: gt, all: () => E, onCreate: Gt }), ft(r("histExercise"), { recent: gt, all: () => E, allOption: { value: "", label: "All exercises" } }), r("btnNewEx").onclick = () => {
     r("newExBox").classList.remove("hidden"), r("newExName").focus();
   }, r("btnNewExCancel").onclick = () => {
     r("newExBox").classList.add("hidden"), r("newExName").value = "";
   };
   const a = async () => {
-    const u = r("newExName").value.trim();
-    if (u) {
-      if (!E.includes(u)) {
+    const l = r("newExName").value.trim();
+    if (l) {
+      if (!E.includes(l)) {
         const p = X();
-        p ? (p.addExercise(u), E = p.exerciseNames()) : (E.push(u), await I.saveExercises(E));
+        p ? (p.addExercise(l), E = p.exerciseNames()) : (E.push(l), await I.saveExercises(E));
       }
-      de(), r("exercise").value = u, r("newExBox").classList.add("hidden"), r("newExName").value = "", te(), await M();
+      de(), r("exercise").value = l, r("newExBox").classList.add("hidden"), r("newExName").value = "", te(), await O();
     }
   };
-  r("btnNewExSave").onclick = a, r("newExName").onkeydown = (u) => {
-    u.key === "Enter" && a();
-  }, r("side").onchange = M, r("contraction").onchange = M, r("zoneRef").value = localStorage.getItem("ufl.zoneRef") ?? "best", r("zoneRef").onchange = () => {
-    localStorage.setItem("ufl.zoneRef", r("zoneRef").value), M();
+  r("btnNewExSave").onclick = a, r("newExName").onkeydown = (l) => {
+    l.key === "Enter" && a();
+  }, r("side").onchange = O, r("contraction").onchange = O;
+  for (const l of ["repStart", "repEnd", "repMinS"])
+    r(l).value = localStorage.getItem(`ufl.${l}`) ?? "", r(l).oninput = () => {
+      localStorage.setItem(`ufl.${l}`, r(l).value), O();
+    };
+  r("repRef").value = localStorage.getItem("ufl.repRef") ?? "set", r("repRef").onchange = () => {
+    localStorage.setItem("ufl.repRef", r("repRef").value), O();
+  }, r("zoneRef").value = localStorage.getItem("ufl.zoneRef") ?? "best", r("zoneRef").onchange = () => {
+    localStorage.setItem("ufl.zoneRef", r("zoneRef").value), O();
   };
-  const o = (u) => Math.max(1, Number(localStorage.getItem(`ufl.links.${u}`) ?? "1") || 1), c = () => {
+  const o = (l) => Math.max(1, Number(localStorage.getItem(`ufl.links.${l}`) ?? "1") || 1), c = () => {
     r("links").value = String(Math.min(8, o(r("exercise").value)));
   };
   r("exercise").addEventListener("change", () => {
     c(), fe();
   }), r("extKg").oninput = () => {
-    fe(), M();
+    fe(), O();
   };
-  const d = (u) => Number(localStorage.getItem(`ufl.offset.${u}`) ?? "0") || 0, l = () => {
+  const d = (l) => Number(localStorage.getItem(`ufl.offset.${l}`) ?? "0") || 0, u = () => {
     r("offsetKg").value = String(d(r("exercise").value));
   };
-  r("exercise").addEventListener("change", l), setTimeout(l, 0), r("offsetKg").oninput = () => localStorage.setItem(`ufl.offset.${r("exercise").value}`, String(Qe())), r("btnOffsetNow").onclick = () => {
+  r("exercise").addEventListener("change", u), setTimeout(u, 0), r("offsetKg").oninput = () => localStorage.setItem(`ufl.offset.${r("exercise").value}`, String(Qe())), r("btnOffsetNow").onclick = () => {
     if (Y !== "live" && !Q) {
       alert("Connect the scale (or the simulator) first, then hang from it and tap again.");
       return;
     }
-    r("offsetKg").value = (Math.round(gn * 10) / 10).toFixed(1), localStorage.setItem(`ufl.offset.${r("exercise").value}`, String(Qe()));
+    r("offsetKg").value = (Math.round(mn * 10) / 10).toFixed(1), localStorage.setItem(`ufl.offset.${r("exercise").value}`, String(Qe()));
   }, r("links").onchange = () => {
-    localStorage.setItem(`ufl.links.${r("exercise").value}`, String(Ne())), fe(), M();
+    localStorage.setItem(`ufl.links.${r("exercise").value}`, String(Ne())), fe(), O();
   }, setTimeout(c, 0), r("preCount").value = localStorage.getItem("ufl.preCount") ?? "10", r("preCount").onchange = () => localStorage.setItem("ufl.preCount", String(Math.max(0, Number(r("preCount").value) || 0)));
   const h = r("handle"), f = localStorage.getItem("ufl.handle") ?? "";
-  f && ![...h.options].some((u) => u.value === f) && h.insertAdjacentHTML("beforeend", `<option>${L(f)}</option>`), h.value = f;
-  const m = JSON.parse(localStorage.getItem("ufl.handles") ?? "[]");
-  for (const u of m) [...h.options].some((p) => p.value === u) || h.insertAdjacentHTML("beforeend", `<option>${L(u)}</option>`);
+  f && ![...h.options].some((l) => l.value === f) && h.insertAdjacentHTML("beforeend", `<option>${L(f)}</option>`), h.value = f;
+  const g = JSON.parse(localStorage.getItem("ufl.handles") ?? "[]");
+  for (const l of g) [...h.options].some((p) => p.value === l) || h.insertAdjacentHTML("beforeend", `<option>${L(l)}</option>`);
   h.onchange = () => {
     if (h.value === "__custom") {
-      const u = (prompt("Handle / attachment name") ?? "").trim();
-      if (!u) {
+      const l = (prompt("Handle / attachment name") ?? "").trim();
+      if (!l) {
         h.value = localStorage.getItem("ufl.handle") ?? "";
         return;
       }
-      [...h.options].some((p) => p.value === u) || (h.insertAdjacentHTML("beforeend", `<option>${L(u)}</option>`), m.push(u), localStorage.setItem("ufl.handles", JSON.stringify(m))), h.value = u;
+      [...h.options].some((p) => p.value === l) || (h.insertAdjacentHTML("beforeend", `<option>${L(l)}</option>`), g.push(l), localStorage.setItem("ufl.handles", JSON.stringify(g))), h.value = l;
     }
-    localStorage.setItem("ufl.handle", h.value), fe(), M();
-  }, r("protocol").onchange = () => yn(), r("params").oninput = () => r("protocolHelp").textContent = Re(r("protocol").value, ye()).describe;
-  for (const u of ["zoneOn", "zoneLo", "zoneHi"]) r(u).oninput = M;
-  r("ghostOn").checked = _e, r("ghostOn").onchange = (u) => {
-    _e = u.target.checked, localStorage.setItem("ufl.ghostOn", _e ? "1" : "0"), M();
-  }, r("histExercise").onchange = ne, r("btnCsv").onclick = () => wt(`uy-force-lab-${tn()}.csv`, ls(q), "text/csv"), r("btnJson").onclick = () => wt(`uy-force-lab-${tn()}.json`, JSON.stringify(q, null, 1), "application/json"), r("voiceOn").onchange = (u) => k.enabled = u.target.checked, r("keepAwake").checked = wn(), r("keepAwake").onchange = (u) => {
-    localStorage.setItem("ufl.keepAwake", u.target.checked ? "1" : "0"), bn();
-  }, r("autoConnect").checked = xn(), r("autoConnect").onchange = (u) => {
-    localStorage.setItem("ufl.autoConnect", u.target.checked ? "1" : "0"), tt = !1, Lt();
+    localStorage.setItem("ufl.handle", h.value), fe(), O();
+  }, r("protocol").onchange = () => wn(), r("params").oninput = () => r("protocolHelp").textContent = _e(r("protocol").value, ye()).describe;
+  for (const l of ["zoneOn", "zoneLo", "zoneHi"]) r(l).oninput = O;
+  r("ghostOn").checked = Re, r("ghostOn").onchange = (l) => {
+    Re = l.target.checked, localStorage.setItem("ufl.ghostOn", Re ? "1" : "0"), O();
+  }, r("histExercise").onchange = ne, r("btnCsv").onclick = () => wt(`uy-force-lab-${tn()}.csv`, ds(q), "text/csv"), r("btnJson").onclick = () => wt(`uy-force-lab-${tn()}.json`, JSON.stringify(q, null, 1), "application/json"), r("voiceOn").onchange = (l) => k.enabled = l.target.checked, r("keepAwake").checked = bn(), r("keepAwake").onchange = (l) => {
+    localStorage.setItem("ufl.keepAwake", l.target.checked ? "1" : "0"), xn();
+  }, r("autoConnect").checked = kn(), r("autoConnect").onchange = (l) => {
+    localStorage.setItem("ufl.autoConnect", l.target.checked ? "1" : "0"), tt = !1, Lt();
   }, document.addEventListener("visibilitychange", async () => {
     if (document.visibilityState === "hidden") {
-      R instanceof pe && !N.recording && (await R.stop(), R = null, Ie("idle"), mt = !0);
+      _ instanceof pe && !N.recording && (await _.stop(), _ = null, Ie("idle"), mt = !0);
       return;
     }
     (mt || Y === "idle" || Y === "error") && (mt = !1, tt = !1, Lt());
   }), k.rate = Number(Ee("ufl.voiceRate", "1.2")) || 1.2, k.pitch = Number(Ee("ufl.voicePitch", "1")) || 1;
-  const v = (u, p, D, P) => {
-    const C = r(u);
-    C.value = String(P), r(u + "Val").textContent = P.toFixed(1) + "×", C.oninput = () => {
-      const T = Number(C.value);
-      D(T), localStorage.setItem(p, String(T)), r(u + "Val").textContent = T.toFixed(1) + "×";
+  const v = (l, p, T, P) => {
+    const C = r(l);
+    C.value = String(P), r(l + "Val").textContent = P.toFixed(1) + "×", C.oninput = () => {
+      const A = Number(C.value);
+      T(A), localStorage.setItem(p, String(A)), r(l + "Val").textContent = A.toFixed(1) + "×";
     };
   };
-  v("voiceRate", "ufl.voiceRate", (u) => k.rate = u, k.rate), v("voicePitch", "ufl.voicePitch", (u) => k.pitch = u, k.pitch), r("beepOn").onchange = (u) => U = u.target.checked, r("calloutEvery").value = String(ze), r("calloutEvery").onchange = (u) => {
-    ze = Math.max(1, Number(u.target.value) || 1), localStorage.setItem("ufl.calloutEvery", String(ze));
+  v("voiceRate", "ufl.voiceRate", (l) => k.rate = l, k.rate), v("voicePitch", "ufl.voicePitch", (l) => k.pitch = l, k.pitch), r("beepOn").onchange = (l) => U = l.target.checked, r("calloutEvery").value = String(ze), r("calloutEvery").onchange = (l) => {
+    ze = Math.max(1, Number(l.target.value) || 1), localStorage.setItem("ufl.calloutEvery", String(ze));
   };
-  const y = (u, p, D, P) => {
-    const C = r(u);
+  const m = (l, p, T, P) => {
+    const C = r(l);
     C.checked = P, C.onchange = () => {
-      D(C.checked), localStorage.setItem(p, C.checked ? "1" : "0");
+      T(C.checked), localStorage.setItem(p, C.checked ? "1" : "0");
     };
   };
-  y("calloutOn", "ufl.calloutOn", (u) => bt = u, bt), y("secBeep", "ufl.secBeep", (u) => xt = u, xt), y("secCount", "ufl.secCount", (u) => kt = u, kt);
+  m("calloutOn", "ufl.calloutOn", (l) => bt = l, bt), m("secBeep", "ufl.secBeep", (l) => xt = l, xt), m("secCount", "ufl.secCount", (l) => kt = l, kt);
   let b = null;
-  k.onSpeak = (u) => {
+  k.onSpeak = (l) => {
     const p = r("said");
-    p.textContent = `🔊 ${u}`, p.classList.add("on"), b && clearTimeout(b), b = setTimeout(() => p.classList.remove("on"), 900);
+    p.textContent = `🔊 ${l}`, p.classList.add("on"), b && clearTimeout(b), b = setTimeout(() => p.classList.remove("on"), 900);
   }, document.addEventListener("pointerdown", () => k.unlock(), { once: !0 }), document.addEventListener("visibilitychange", () => {
     document.visibilityState === "visible" && k.reset();
   }), r("btnTestVoice").onclick = async () => {
     k.reset();
-    const u = r("voiceStatus");
-    u.textContent = await k.status(), k.say("Force lab voice check, 1, 2, 3", !0);
+    const l = r("voiceStatus");
+    l.textContent = await k.status(), k.say("Force lab voice check, 1, 2, 3", !0);
   }, r("btnSetMax").onclick = async () => {
-    const u = Number(r("maxKg").value);
-    u && (await I.setMax(ke(r("maxExercise").value, r("maxSide").value), u), r("maxKg").value = "", te(), M());
+    const l = Number(r("maxKg").value);
+    l && (await I.setMax(ke(r("maxExercise").value, r("maxSide").value), l), r("maxKg").value = "", te(), O());
   }, r("btnAddEx").onclick = async () => {
-    const u = r("newEx").value.trim();
-    if (!(!u || E.includes(u))) {
+    const l = r("newEx").value.trim();
+    if (!(!l || E.includes(l))) {
       {
         const p = X();
-        p ? (p.addExercise(u), E = p.exerciseNames()) : (E.push(u), await I.saveExercises(E));
+        p ? (p.addExercise(l), E = p.exerciseNames()) : (E.push(l), await I.saveExercises(E));
       }
       r("newEx").value = "", de(), te();
     }
@@ -2102,17 +2120,17 @@ function Qt(t) {
   localStorage.setItem("ufl.scales", JSON.stringify(a)), n.innerHTML = '<option value="">Auto — first scale heard</option>' + Object.entries(a).map(([o, c]) => `<option value="${L(o)}">${L(nt(c))} · ${L(c)} (${L(o.slice(-5))})${t.activeId === o ? " — active" : ""}</option>`).join(""), n.value = s;
 }
 let en = 0;
-function Pn(t) {
+function On(t) {
   const e = Date.now();
   if (e - en < 1e3 || r("tab-settings").classList.contains("active") === !1) return;
   en = e;
   const n = [...t.seen.values()].sort((s, i) => i.t - s.t).slice(0, 12);
   r("seenBody").innerHTML = n.map((s) => `<tr><td>${L(s.name || "(no name)")}<br><small class="muted">${L(s.id)}</small></td><td>${s.rssi}</td><td>${L(s.keys || "–")}</td><td style="white-space:normal;font-family:monospace;font-size:11px">${L(s.hex || "–")}</td><td>${s.kg === null ? "–" : s.kg.toFixed(2)}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">Listening… nothing heard yet.</td></tr>';
 }
-function O(t) {
+function D(t) {
   return t >= 100 ? t.toFixed(0) : t.toFixed(1);
 }
-function On(t) {
+function Dn(t) {
   const e = Math.floor(t / 60), n = Math.floor(t % 60);
   return `${e}:${n.toString().padStart(2, "0")}`;
 }
@@ -2122,19 +2140,19 @@ function tn() {
 function L(t) {
   return t.replace(/[&<>"]/g, (e) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[e]);
 }
-ys();
+xs();
 window.ForceLab = {
   onShow() {
     W.resize(), Lt();
   },
   // called by the host after it renamed an exercise in its own data
   renameExercise(t, e) {
-    mn(t, e).then(async () => {
-      E = X()?.exerciseNames() ?? E, de(), te(), ne(), await M();
+    vn(t, e).then(async () => {
+      E = X()?.exerciseNames() ?? E, de(), te(), ne(), await O();
     });
   }
 };
-async function Os(t, e, n) {
+async function As(t, e, n) {
   let s;
   return Promise.race([
     t,
@@ -2143,7 +2161,7 @@ async function Os(t, e, n) {
     })
   ]).finally(() => clearTimeout(s));
 }
-class Ds extends oe {
+class Ms extends oe {
   constructor() {
     super(...arguments), this.deviceMap = /* @__PURE__ */ new Map(), this.discoveredDevices = /* @__PURE__ */ new Map(), this.scan = null, this.DEFAULT_CONNECTION_TIMEOUT = 1e4, this.onAdvertisementReceivedCallback = this.onAdvertisementReceived.bind(this), this.onDisconnectedCallback = this.onDisconnected.bind(this), this.onCharacteristicValueChangedCallback = this.onCharacteristicValueChanged.bind(this);
   }
@@ -2214,7 +2232,7 @@ class Ds extends oe {
         txPower: e.txPower,
         manufacturerData: qt(e.manufacturerData),
         serviceData: qt(e.serviceData),
-        uuids: (i = e.uuids) === null || i === void 0 ? void 0 : i.map(Un)
+        uuids: (i = e.uuids) === null || i === void 0 ? void 0 : i.map(Vn)
       };
       this.notifyListeners("onScanResult", d);
     }
@@ -2244,7 +2262,7 @@ class Ds extends oe {
       throw new Error("No gatt server available.");
     try {
       const o = (n = e.timeout) !== null && n !== void 0 ? n : this.DEFAULT_CONNECTION_TIMEOUT;
-      await Os(i.gatt.connect(), o, a);
+      await As(i.gatt.connect(), o, a);
     } catch (o) {
       throw await ((s = i.gatt) === null || s === void 0 ? void 0 : s.disconnect()), o === a ? new Error("Connection timeout") : o;
     }
@@ -2268,11 +2286,11 @@ class Ds extends oe {
     const i = (s = await ((n = this.getDeviceFromMap(e.deviceId).gatt) === null || n === void 0 ? void 0 : n.getPrimaryServices())) !== null && s !== void 0 ? s : [], a = [];
     for (const o of i) {
       const c = await o.getCharacteristics(), d = [];
-      for (const l of c)
+      for (const u of c)
         d.push({
-          uuid: l.uuid,
-          properties: this.getProperties(l),
-          descriptors: await this.getDescriptors(l)
+          uuid: u.uuid,
+          properties: this.getProperties(u),
+          descriptors: await this.getDescriptors(u)
         });
       a.push({ uuid: o.uuid, characteristics: d });
     }
@@ -2395,18 +2413,18 @@ class Ds extends oe {
       if (!(o.length < c.byteLength))
         if (i.mask) {
           const d = i.mask;
-          let l = !0;
+          let u = !0;
           for (let h = 0; h < c.byteLength; h++)
             if ((o[h] & d.getUint8(h)) !== (c.getUint8(h) & d.getUint8(h))) {
-              l = !1;
+              u = !1;
               break;
             }
-          if (l)
+          if (u)
             return !0;
         } else {
           let d = !0;
-          for (let l = 0; l < c.byteLength; l++)
-            if (o[l] !== c.getUint8(l)) {
+          for (let u = 0; u < c.byteLength; u++)
+            if (o[u] !== c.getUint8(u)) {
               d = !1;
               break;
             }
@@ -2431,11 +2449,11 @@ class Ds extends oe {
     };
   }
 }
-const Ts = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Rs = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  BluetoothLeWeb: Ds
+  BluetoothLeWeb: Ms
 }, Symbol.toStringTag, { value: "Module" }));
-class As extends oe {
+class Is extends oe {
   constructor() {
     super(), this.speechSynthesis = null, "speechSynthesis" in window && (this.speechSynthesis = window.speechSynthesis, window.addEventListener("beforeunload", () => {
       this.stop();
@@ -2468,8 +2486,8 @@ class As extends oe {
     this.throwUnimplementedError();
   }
   createSpeechSynthesisUtterance(e) {
-    const n = this.getSpeechSynthesisVoices(), s = new SpeechSynthesisUtterance(), { text: i, lang: a, rate: o, pitch: c, volume: d, voice: l } = e;
-    return l !== void 0 && (s.voice = n[l]), d !== void 0 && (s.volume = d >= 0 && d <= 1 ? d : 1), o !== void 0 && (s.rate = o >= 0.1 && o <= 10 ? o : 1), c !== void 0 && (s.pitch = c >= 0 && c <= 2 ? c : 2), a && (s.lang = a), s.text = i, s;
+    const n = this.getSpeechSynthesisVoices(), s = new SpeechSynthesisUtterance(), { text: i, lang: a, rate: o, pitch: c, volume: d, voice: u } = e;
+    return u !== void 0 && (s.voice = n[u]), d !== void 0 && (s.volume = d >= 0 && d <= 1 ? d : 1), o !== void 0 && (s.rate = o >= 0.1 && o <= 10 ? o : 1), c !== void 0 && (s.pitch = c >= 0 && c <= 2 ? c : 2), a && (s.lang = a), s.text = i, s;
   }
   getSpeechSynthesisVoices() {
     return this.speechSynthesis || this.throwUnsupportedError(), (!this.supportedVoices || this.supportedVoices.length < 1) && (this.supportedVoices = this.speechSynthesis.getVoices()), this.supportedVoices;
@@ -2481,11 +2499,11 @@ class As extends oe {
     throw this.unimplemented("Not implemented on web.");
   }
 }
-const Ms = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const _s = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  TextToSpeechWeb: As
+  TextToSpeechWeb: Is
 }, Symbol.toStringTag, { value: "Module" }));
-class _s extends oe {
+class Fs extends oe {
   constructor() {
     super(...arguments), this.wakeLock = null, this._isSupported = typeof navigator < "u" && "wakeLock" in navigator, this.handleVisibilityChange = () => {
       document.visibilityState === "visible" && this.keepAwake();
@@ -2512,11 +2530,11 @@ class _s extends oe {
     throw this.unavailable("Screen Wake Lock API not available in this browser.");
   }
 }
-const Is = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Ns = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  KeepAwakeWeb: _s
+  KeepAwakeWeb: Fs
 }, Symbol.toStringTag, { value: "Module" }));
-class Rs extends oe {
+class Bs extends oe {
   constructor() {
     super(...arguments), this.group = "CapacitorStorage";
   }
@@ -2543,8 +2561,8 @@ class Rs extends oe {
     var e;
     const n = [], s = [], i = "_cap_", a = Object.keys(this.impl).filter((o) => o.indexOf(i) === 0);
     for (const o of a) {
-      const c = o.substring(i.length), d = (e = this.impl.getItem(o)) !== null && e !== void 0 ? e : "", { value: l } = await this.get({ key: c });
-      typeof l == "string" ? s.push(c) : (await this.set({ key: c, value: d }), n.push(c));
+      const c = o.substring(i.length), d = (e = this.impl.getItem(o)) !== null && e !== void 0 ? e : "", { value: u } = await this.get({ key: c });
+      typeof u == "string" ? s.push(c) : (await this.set({ key: c, value: d }), n.push(c));
     }
     return { migrated: n, existing: s };
   }
@@ -2566,9 +2584,9 @@ class Rs extends oe {
     return this.prefix + e;
   }
 }
-const Fs = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const qs = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  PreferencesWeb: Rs
+  PreferencesWeb: Bs
 }, Symbol.toStringTag, { value: "Module" }));
 function nn(t) {
   const e = t.split("/").filter((s) => s !== "."), n = [];
@@ -2576,7 +2594,7 @@ function nn(t) {
     s === ".." && n.length > 0 && n[n.length - 1] !== ".." ? n.pop() : n.push(s);
   }), n.join("/");
 }
-function Ns(t, e) {
+function js(t, e) {
   t = nn(t), e = nn(e);
   const n = t.split("/"), s = e.split("/");
   return t !== e && n.every((i, a) => i === s[a]);
@@ -2593,24 +2611,24 @@ class st extends oe {
         o = new Blob();
       else {
         const d = a.body.getReader();
-        let l = 0;
-        const h = [], f = a.headers.get("content-type"), m = parseInt(a.headers.get("content-length") || "0", 10);
+        let u = 0;
+        const h = [], f = a.headers.get("content-type"), g = parseInt(a.headers.get("content-length") || "0", 10);
         for (; ; ) {
-          const { done: b, value: u } = await d.read();
+          const { done: b, value: l } = await d.read();
           if (b)
             break;
-          h.push(u), l += u?.length || 0;
+          h.push(l), u += l?.length || 0;
           const p = {
             url: e.url,
-            bytes: l,
-            contentLength: m
+            bytes: u,
+            contentLength: g
           };
           this.notifyListeners("progress", p);
         }
-        const v = new Uint8Array(l);
-        let y = 0;
+        const v = new Uint8Array(u);
+        let m = 0;
         for (const b of h)
-          typeof b > "u" || (v.set(b, y), y += b.length);
+          typeof b > "u" || (v.set(b, m), m += b.length);
         o = new Blob([v.buffer], { type: f || void 0 });
       }
       return { path: (await this.writeFile({
@@ -2650,8 +2668,8 @@ class st extends oe {
   async dbRequest(e, n) {
     const s = this._writeCmds.indexOf(e) !== -1 ? "readwrite" : "readonly";
     return this.initDb().then((i) => new Promise((a, o) => {
-      const l = i.transaction(["FileStorage"], s).objectStore("FileStorage")[e](...n);
-      l.onsuccess = () => a(l.result), l.onerror = () => o(l.error);
+      const u = i.transaction(["FileStorage"], s).objectStore("FileStorage")[e](...n);
+      u.onsuccess = () => a(u.result), u.onerror = () => o(u.error);
     }));
   }
   async dbIndexRequest(e, n, s) {
@@ -2695,9 +2713,9 @@ class st extends oe {
     if (await this.dbRequest("get", [c]) === void 0) {
       const f = c.indexOf("/", 1);
       if (f !== -1) {
-        const m = c.substr(f);
+        const g = c.substr(f);
         await this.mkdir({
-          path: m,
+          path: g,
           directory: e.directory,
           recursive: a
         });
@@ -2705,13 +2723,13 @@ class st extends oe {
     }
     if (!i && !(s instanceof Blob) && (s = s.indexOf(",") >= 0 ? s.split(",")[1] : s, !this.isBase64String(s)))
       throw Error("The supplied data is not valid base64 content.");
-    const l = Date.now(), h = {
+    const u = Date.now(), h = {
       path: n,
       folder: c,
       type: "file",
       size: s instanceof Blob ? s.size : s.length,
-      ctime: l,
-      mtime: l,
+      ctime: u,
+      mtime: u,
       content: s
     };
     return await this.dbRequest("put", [h]), {
@@ -2734,9 +2752,9 @@ class st extends oe {
     if (await this.dbRequest("get", [a]) === void 0) {
       const f = a.indexOf("/", 1);
       if (f !== -1) {
-        const m = a.substr(f);
+        const g = a.substr(f);
         await this.mkdir({
-          path: m,
+          path: g,
           directory: e.directory,
           recursive: !0
         });
@@ -2794,7 +2812,7 @@ class st extends oe {
         recursive: s
       });
     }
-    const d = Date.now(), l = {
+    const d = Date.now(), u = {
       path: n,
       folder: i,
       type: "directory",
@@ -2802,7 +2820,7 @@ class st extends oe {
       ctime: d,
       mtime: d
     };
-    await this.dbRequest("put", [l]);
+    await this.dbRequest("put", [u]);
   }
   /**
    * Remove a directory
@@ -2818,8 +2836,8 @@ class st extends oe {
     if (c.files.length !== 0 && !i)
       throw Error("Folder is not empty");
     for (const d of c.files) {
-      const l = `${n}/${d.name}`;
-      (await this.stat({ path: l, directory: s })).type === "file" ? await this.deleteFile({ path: l, directory: s }) : await this.rmdir({ path: l, directory: s, recursive: i });
+      const u = `${n}/${d.name}`;
+      (await this.stat({ path: u, directory: s })).type === "file" ? await this.deleteFile({ path: u, directory: s }) : await this.rmdir({ path: u, directory: s, recursive: i });
     }
     await this.dbRequest("delete", [a]);
   }
@@ -2915,33 +2933,33 @@ class st extends oe {
       return {
         uri: d
       };
-    if (Ns(c, d))
+    if (js(c, d))
       throw Error("To path cannot contain the from path");
-    let l;
+    let u;
     try {
-      l = await this.stat({
+      u = await this.stat({
         path: i,
         directory: s
       });
     } catch {
-      const y = i.split("/");
-      y.pop();
-      const b = y.join("/");
-      if (y.length > 0 && (await this.stat({
+      const m = i.split("/");
+      m.pop();
+      const b = m.join("/");
+      if (m.length > 0 && (await this.stat({
         path: b,
         directory: s
       })).type !== "directory")
         throw new Error("Parent directory of the to path is a file");
     }
-    if (l && l.type === "directory")
+    if (u && u.type === "directory")
       throw new Error("Cannot overwrite a directory with a file");
     const h = await this.stat({
       path: a,
       directory: o
-    }), f = async (v, y, b) => {
-      const u = this.getPath(s, v), p = await this.dbRequest("get", [u]);
-      p.ctime = y, p.mtime = b, await this.dbRequest("put", [p]);
-    }, m = h.ctime ? h.ctime : Date.now();
+    }), f = async (v, m, b) => {
+      const l = this.getPath(s, v), p = await this.dbRequest("get", [l]);
+      p.ctime = m, p.mtime = b, await this.dbRequest("put", [p]);
+    }, g = h.ctime ? h.ctime : Date.now();
     switch (h.type) {
       case "file": {
         const v = await this.readFile({
@@ -2952,35 +2970,35 @@ class st extends oe {
           path: a,
           directory: o
         });
-        let y;
-        !(v.data instanceof Blob) && !this.isBase64String(v.data) && (y = Je.UTF8);
+        let m;
+        !(v.data instanceof Blob) && !this.isBase64String(v.data) && (m = Je.UTF8);
         const b = await this.writeFile({
           path: i,
           directory: s,
           data: v.data,
-          encoding: y
+          encoding: m
         });
-        return n && await f(i, m, h.mtime), b;
+        return n && await f(i, g, h.mtime), b;
       }
       case "directory": {
-        if (l)
+        if (u)
           throw Error("Cannot move a directory over an existing object");
         try {
           await this.mkdir({
             path: i,
             directory: s,
             recursive: !1
-          }), n && await f(i, m, h.mtime);
+          }), n && await f(i, g, h.mtime);
         } catch {
         }
         const v = (await this.readdir({
           path: a,
           directory: o
         })).files;
-        for (const y of v)
+        for (const m of v)
           await this._copy({
-            from: `${a}/${y.name}`,
-            to: `${i}/${y.name}`,
+            from: `${a}/${m.name}`,
+            to: `${i}/${m.name}`,
             directory: o,
             toDirectory: s
           }, n);
@@ -3003,11 +3021,11 @@ class st extends oe {
   }
 }
 st._debug = !0;
-const Bs = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Us = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   FilesystemWeb: st
 }, Symbol.toStringTag, { value: "Module" }));
-class qs extends oe {
+class Vs extends oe {
   async canShare() {
     return typeof navigator > "u" || !navigator.share ? { value: !1 } : { value: !0 };
   }
@@ -3021,7 +3039,7 @@ class qs extends oe {
     }), {};
   }
 }
-const js = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Hs = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  ShareWeb: qs
+  ShareWeb: Vs
 }, Symbol.toStringTag, { value: "Module" }));
