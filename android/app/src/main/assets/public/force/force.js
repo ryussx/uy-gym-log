@@ -1,21 +1,21 @@
-var vt;
+var wt;
 (function(t) {
   t[t.SCAN_MODE_LOW_POWER = 0] = "SCAN_MODE_LOW_POWER", t[t.SCAN_MODE_BALANCED = 1] = "SCAN_MODE_BALANCED", t[t.SCAN_MODE_LOW_LATENCY = 2] = "SCAN_MODE_LOW_LATENCY";
-})(vt || (vt = {}));
-var Rt;
-(function(t) {
-  t[t.PHY_LE_1M = 1] = "PHY_LE_1M", t[t.PHY_LE_2M = 2] = "PHY_LE_2M", t[t.PHY_LE_CODED = 3] = "PHY_LE_CODED", t[t.PHY_LE_ALL_SUPPORTED = 255] = "PHY_LE_ALL_SUPPORTED";
-})(Rt || (Rt = {}));
+})(wt || (wt = {}));
 var It;
 (function(t) {
-  t[t.CONNECTION_PRIORITY_BALANCED = 0] = "CONNECTION_PRIORITY_BALANCED", t[t.CONNECTION_PRIORITY_HIGH = 1] = "CONNECTION_PRIORITY_HIGH", t[t.CONNECTION_PRIORITY_LOW_POWER = 2] = "CONNECTION_PRIORITY_LOW_POWER";
+  t[t.PHY_LE_1M = 1] = "PHY_LE_1M", t[t.PHY_LE_2M = 2] = "PHY_LE_2M", t[t.PHY_LE_CODED = 3] = "PHY_LE_CODED", t[t.PHY_LE_ALL_SUPPORTED = 255] = "PHY_LE_ALL_SUPPORTED";
 })(It || (It = {}));
+var Ft;
+(function(t) {
+  t[t.CONNECTION_PRIORITY_BALANCED = 0] = "CONNECTION_PRIORITY_BALANCED", t[t.CONNECTION_PRIORITY_HIGH = 1] = "CONNECTION_PRIORITY_HIGH", t[t.CONNECTION_PRIORITY_LOW_POWER = 2] = "CONNECTION_PRIORITY_LOW_POWER";
+})(Ft || (Ft = {}));
 /*! Capacitor: https://capacitorjs.com/ - MIT License */
-var Se;
+var ke;
 (function(t) {
   t.Unimplemented = "UNIMPLEMENTED", t.Unavailable = "UNAVAILABLE";
-})(Se || (Se = {}));
-class it extends Error {
+})(ke || (ke = {}));
+class at extends Error {
   constructor(e, n, s) {
     super(e), this.message = e, this.code = n, this.data = s;
   }
@@ -23,85 +23,85 @@ class it extends Error {
 const An = (t) => {
   var e, n;
   return t?.androidBridge ? "android" : !((n = (e = t?.webkit) === null || e === void 0 ? void 0 : e.messageHandlers) === null || n === void 0) && n.bridge ? "ios" : "web";
-}, Mn = (t) => {
+}, _n = (t) => {
   const e = t.CapacitorCustomPlatform || null, n = t.Capacitor || {}, s = n.Plugins = n.Plugins || {}, i = () => e !== null ? e.name : An(t), a = () => i() !== "web", o = (f) => {
-    const m = u.get(f);
-    return !!(m?.platforms.has(i()) || c(f));
+    const g = d.get(f);
+    return !!(g?.platforms.has(i()) || c(f));
   }, c = (f) => {
-    var m;
-    return (m = n.PluginHeaders) === null || m === void 0 ? void 0 : m.find((p) => p.name === f);
-  }, d = (f) => t.console.error(f), u = /* @__PURE__ */ new Map(), h = (f, m = {}) => {
-    const p = u.get(f);
+    var g;
+    return (g = n.PluginHeaders) === null || g === void 0 ? void 0 : g.find((p) => p.name === f);
+  }, u = (f) => t.console.error(f), d = /* @__PURE__ */ new Map(), h = (f, g = {}) => {
+    const p = d.get(f);
     if (p)
       return console.warn(`Capacitor plugin "${f}" already registered. Cannot register plugins twice.`), p.proxy;
-    const g = i(), x = c(f);
-    let E;
-    const C = async () => (!E && g in m ? E = typeof m[g] == "function" ? E = await m[g]() : E = m[g] : e !== null && !E && "web" in m && (E = typeof m.web == "function" ? E = await m.web() : E = m.web), E), q = (b, S) => {
-      var G, H;
-      if (x) {
-        const Q = x?.methods.find((y) => S === y.name);
+    const y = i(), b = c(f);
+    let S;
+    const E = async () => (!S && y in g ? S = typeof g[y] == "function" ? S = await g[y]() : S = g[y] : e !== null && !S && "web" in g && (S = typeof g.web == "function" ? S = await g.web() : S = g.web), S), x = (k, L) => {
+      var G, K;
+      if (b) {
+        const Q = b?.methods.find((v) => L === v.name);
         if (Q)
-          return Q.rtype === "promise" ? (y) => n.nativePromise(f, S.toString(), y) : (y, P) => n.nativeCallback(f, S.toString(), y, P);
-        if (b)
-          return (G = b[S]) === null || G === void 0 ? void 0 : G.bind(b);
+          return Q.rtype === "promise" ? (v) => n.nativePromise(f, L.toString(), v) : (v, D) => n.nativeCallback(f, L.toString(), v, D);
+        if (k)
+          return (G = k[L]) === null || G === void 0 ? void 0 : G.bind(k);
       } else {
-        if (b)
-          return (H = b[S]) === null || H === void 0 ? void 0 : H.bind(b);
-        throw new it(`"${f}" plugin is not implemented on ${g}`, Se.Unimplemented);
+        if (k)
+          return (K = k[L]) === null || K === void 0 ? void 0 : K.bind(k);
+        throw new at(`"${f}" plugin is not implemented on ${y}`, ke.Unimplemented);
       }
-    }, l = (b) => {
-      let S;
-      const G = (...H) => {
-        const Q = C().then((y) => {
-          const P = q(y, b);
-          if (P) {
-            const K = P(...H);
-            return S = K?.remove, K;
+    }, l = (k) => {
+      let L;
+      const G = (...K) => {
+        const Q = E().then((v) => {
+          const D = x(v, k);
+          if (D) {
+            const H = D(...K);
+            return L = H?.remove, H;
           } else
-            throw new it(`"${f}.${b}()" is not implemented on ${g}`, Se.Unimplemented);
+            throw new at(`"${f}.${k}()" is not implemented on ${y}`, ke.Unimplemented);
         });
-        return b === "addListener" && (Q.remove = async () => S()), Q;
+        return k === "addListener" && (Q.remove = async () => L()), Q;
       };
-      return G.toString = () => `${b.toString()}() { [capacitor code] }`, Object.defineProperty(G, "name", {
-        value: b,
+      return G.toString = () => `${k.toString()}() { [capacitor code] }`, Object.defineProperty(G, "name", {
+        value: k,
         writable: !1,
         configurable: !1
       }), G;
-    }, v = l("addListener"), O = l("removeListener"), D = (b, S) => {
-      const G = v({ eventName: b }, S), H = async () => {
-        const y = await G;
-        O({
-          eventName: b,
-          callbackId: y
-        }, S);
-      }, Q = new Promise((y) => G.then(() => y({ remove: H })));
+    }, m = l("addListener"), T = l("removeListener"), M = (k, L) => {
+      const G = m({ eventName: k }, L), K = async () => {
+        const v = await G;
+        T({
+          eventName: k,
+          callbackId: v
+        }, L);
+      }, Q = new Promise((v) => G.then(() => v({ remove: K })));
       return Q.remove = async () => {
-        console.warn("Using addListener() without 'await' is deprecated."), await H();
+        console.warn("Using addListener() without 'await' is deprecated."), await K();
       }, Q;
-    }, F = new Proxy({}, {
-      get(b, S) {
-        switch (S) {
+    }, N = new Proxy({}, {
+      get(k, L) {
+        switch (L) {
           case "$$typeof":
             return;
           case "toJSON":
             return () => ({});
           case "addListener":
-            return x ? D : v;
+            return b ? M : m;
           case "removeListener":
-            return O;
+            return T;
           default:
-            return l(S);
+            return l(L);
         }
       }
     });
-    return s[f] = F, u.set(f, {
+    return s[f] = N, d.set(f, {
       name: f,
-      proxy: F,
-      platforms: /* @__PURE__ */ new Set([...Object.keys(m), ...x ? [g] : []])
-    }), F;
+      proxy: N,
+      platforms: /* @__PURE__ */ new Set([...Object.keys(g), ...b ? [y] : []])
+    }), N;
   };
-  return n.convertFileSrc || (n.convertFileSrc = (f) => f), n.getPlatform = i, n.handleError = d, n.isNativePlatform = a, n.isPluginAvailable = o, n.registerPlugin = h, n.Exception = it, n.DEBUG = !!n.DEBUG, n.isLoggingEnabled = !!n.isLoggingEnabled, n;
-}, Rn = (t) => t.Capacitor = Mn(t), j = /* @__PURE__ */ Rn(typeof globalThis < "u" ? globalThis : typeof self < "u" ? self : typeof window < "u" ? window : typeof global < "u" ? global : {}), oe = j.registerPlugin;
+  return n.convertFileSrc || (n.convertFileSrc = (f) => f), n.getPlatform = i, n.handleError = u, n.isNativePlatform = a, n.isPluginAvailable = o, n.registerPlugin = h, n.Exception = at, n.DEBUG = !!n.DEBUG, n.isLoggingEnabled = !!n.isLoggingEnabled, n;
+}, In = (t) => t.Capacitor = _n(t), j = /* @__PURE__ */ In(typeof globalThis < "u" ? globalThis : typeof self < "u" ? self : typeof window < "u" ? window : typeof global < "u" ? global : {}), oe = j.registerPlugin;
 class ce {
   constructor() {
     this.listeners = {}, this.retainedEventArguments = {}, this.windowListeners = {};
@@ -146,10 +146,10 @@ class ce {
     };
   }
   unimplemented(e = "not implemented") {
-    return new j.Exception(e, Se.Unimplemented);
+    return new j.Exception(e, ke.Unimplemented);
   }
   unavailable(e = "not available") {
-    return new j.Exception(e, Se.Unavailable);
+    return new j.Exception(e, ke.Unavailable);
   }
   async removeListener(e, n) {
     const s = this.listeners[e];
@@ -171,20 +171,20 @@ class ce {
     }));
   }
 }
-const _t = (t) => encodeURIComponent(t).replace(/%(2[346B]|5E|60|7C)/g, decodeURIComponent).replace(/[()]/g, escape), Ft = (t) => t.replace(/(%[\dA-F]{2})+/gi, decodeURIComponent);
-class In extends ce {
+const Nt = (t) => encodeURIComponent(t).replace(/%(2[346B]|5E|60|7C)/g, decodeURIComponent).replace(/[()]/g, escape), Bt = (t) => t.replace(/(%[\dA-F]{2})+/gi, decodeURIComponent);
+class Fn extends ce {
   async getCookies() {
     const e = document.cookie, n = {};
     return e.split(";").forEach((s) => {
       if (s.length <= 0)
         return;
       let [i, a] = s.replace(/=/, "CAP_COOKIE").split("CAP_COOKIE");
-      i = Ft(i).trim(), a = Ft(a).trim(), n[i] = a;
+      i = Bt(i).trim(), a = Bt(a).trim(), n[i] = a;
     }), n;
   }
   async setCookie(e) {
     try {
-      const n = _t(e.key), s = _t(e.value), i = e.expires ? `; expires=${e.expires.replace("expires=", "")}` : "", a = (e.path || "/").replace("path=", ""), o = e.url != null && e.url.length > 0 ? `domain=${e.url}` : "";
+      const n = Nt(e.key), s = Nt(e.value), i = e.expires ? `; expires=${e.expires.replace("expires=", "")}` : "", a = (e.path || "/").replace("path=", ""), o = e.url != null && e.url.length > 0 ? `domain=${e.url}` : "";
       document.cookie = `${n}=${s || ""}${i}; path=${a}; ${o};`;
     } catch (n) {
       return Promise.reject(n);
@@ -215,25 +215,25 @@ class In extends ce {
   }
 }
 oe("CapacitorCookies", {
-  web: () => new In()
+  web: () => new Fn()
 });
-const _n = async (t) => new Promise((e, n) => {
+const Nn = async (t) => new Promise((e, n) => {
   const s = new FileReader();
   s.onload = () => {
     const i = s.result;
     e(i.indexOf(",") >= 0 ? i.split(",")[1] : i);
   }, s.onerror = (i) => n(i), s.readAsDataURL(t);
-}), Fn = (t = {}) => {
+}), Bn = (t = {}) => {
   const e = Object.keys(t);
   return Object.keys(t).map((i) => i.toLocaleLowerCase()).reduce((i, a, o) => (i[a] = t[e[o]], i), {});
-}, Nn = (t, e = !0) => t ? Object.entries(t).reduce((s, i) => {
+}, qn = (t, e = !0) => t ? Object.entries(t).reduce((s, i) => {
   const [a, o] = i;
-  let c, d;
-  return Array.isArray(o) ? (d = "", o.forEach((u) => {
-    c = e ? encodeURIComponent(u) : u, d += `${a}=${c}&`;
-  }), d.slice(0, -1)) : (c = e ? encodeURIComponent(o) : o, d = `${a}=${c}`), `${s}&${d}`;
-}, "").substr(1) : null, an = (t, e = {}) => {
-  const n = Object.assign({ method: t.method || "GET", headers: t.headers }, e), i = Fn(t.headers)["content-type"] || "";
+  let c, u;
+  return Array.isArray(o) ? (u = "", o.forEach((d) => {
+    c = e ? encodeURIComponent(d) : d, u += `${a}=${c}&`;
+  }), u.slice(0, -1)) : (c = e ? encodeURIComponent(o) : o, u = `${a}=${c}`), `${s}&${u}`;
+}, "").substr(1) : null, on = (t, e = {}) => {
+  const n = Object.assign({ method: t.method || "GET", headers: t.headers }, e), i = Bn(t.headers)["content-type"] || "";
   if (typeof t.data == "string")
     n.body = t.data;
   else if (i.includes("application/x-www-form-urlencoded")) {
@@ -244,8 +244,8 @@ const _n = async (t) => new Promise((e, n) => {
   } else if (i.includes("multipart/form-data") || t.data instanceof FormData) {
     const a = new FormData();
     if (t.data instanceof FormData)
-      t.data.forEach((c, d) => {
-        a.append(d, c);
+      t.data.forEach((c, u) => {
+        a.append(u, c);
       });
     else
       for (const c of Object.keys(t.data))
@@ -256,34 +256,34 @@ const _n = async (t) => new Promise((e, n) => {
   } else (i.includes("application/json") || typeof t.data == "object") && (n.body = JSON.stringify(t.data));
   return n;
 };
-class Bn extends ce {
+class jn extends ce {
   /**
    * Perform an Http request given a set of options
    * @param options Options to build the HTTP request
    */
   async request(e) {
-    const n = an(e, e.webFetchExtra), s = Nn(e.params, e.shouldEncodeUrlParams), i = s ? `${e.url}?${s}` : e.url, a = await fetch(i, n), o = a.headers.get("content-type") || "";
+    const n = on(e, e.webFetchExtra), s = qn(e.params, e.shouldEncodeUrlParams), i = s ? `${e.url}?${s}` : e.url, a = await fetch(i, n), o = a.headers.get("content-type") || "";
     let { responseType: c = "text" } = a.ok ? e : {};
     o.includes("application/json") && (c = "json");
-    let d, u;
+    let u, d;
     switch (c) {
       case "arraybuffer":
       case "blob":
-        u = await a.blob(), d = await _n(u);
+        d = await a.blob(), u = await Nn(d);
         break;
       case "json":
-        d = await a.json();
+        u = await a.json();
         break;
       case "document":
       case "text":
       default:
-        d = await a.text();
+        u = await a.text();
     }
     const h = {};
-    return a.headers.forEach((f, m) => {
-      h[m] = f;
+    return a.headers.forEach((f, g) => {
+      h[g] = f;
     }), {
-      data: d,
+      data: u,
       headers: h,
       status: a.status,
       url: a.url
@@ -326,17 +326,17 @@ class Bn extends ce {
   }
 }
 oe("CapacitorHttp", {
-  web: () => new Bn()
+  web: () => new jn()
 });
-var Nt;
+var qt;
 (function(t) {
   t.Dark = "DARK", t.Light = "LIGHT", t.Default = "DEFAULT";
-})(Nt || (Nt = {}));
-var Bt;
+})(qt || (qt = {}));
+var jt;
 (function(t) {
   t.StatusBar = "StatusBar", t.NavigationBar = "NavigationBar";
-})(Bt || (Bt = {}));
-class qn extends ce {
+})(jt || (jt = {}));
+class Un extends ce {
   async setStyle() {
     this.unavailable("not available for web");
   }
@@ -351,58 +351,58 @@ class qn extends ce {
   }
 }
 oe("SystemBars", {
-  web: () => new qn()
+  web: () => new Un()
 });
-function jn(t) {
+function Vn(t) {
   return new DataView(Uint8Array.from(t).buffer);
 }
-function Un(t) {
+function Kn(t) {
   return Array.from(new Uint8Array(t.buffer, t.byteOffset, t.byteLength));
 }
-function Vn(t) {
+function Hn(t) {
   return `0000${t.toString(16).padStart(4, "0")}-0000-1000-8000-00805f9b34fb`;
 }
-function Ae(t) {
+function Me(t) {
   const e = [];
   let n, s, i = 1, a = 0;
   for (n = 0; n < t.length; n++)
     s = t.charCodeAt(n), (s > 47 && s < 58 || s > 64 && s < 71 || s > 96 && s < 103) && (a = a << 4 ^ (s > 64 ? s + 9 : s) & 15, (i ^= 1) && e.push(a & 255));
-  return jn(e);
+  return Vn(e);
 }
-function Me(t) {
-  return Un(t).map((e) => {
+function Re(t) {
+  return Kn(t).map((e) => {
     let n = e.toString(16);
     return n.length == 1 && (n = "0" + n), n;
   }).join("");
 }
-function Hn(t) {
+function Wn(t) {
   if (typeof t == "string")
     return t;
   if (typeof t == "number")
-    return Vn(t);
+    return Hn(t);
   throw new Error("Invalid UUID");
 }
-function qt(t) {
+function Ut(t) {
   const e = {};
   if (t)
     return t.forEach((n, s) => {
       e[s.toString()] = n;
     }), e;
 }
-function jt(t) {
+function Vt(t) {
   if (t !== void 0) {
     if (typeof t == "string") {
-      const e = Ae(t);
+      const e = Me(t);
       return new Uint8Array(e.buffer, e.byteOffset, e.byteLength);
     }
     return t instanceof DataView ? new Uint8Array(t.buffer, t.byteOffset, t.byteLength) : t;
   }
 }
-function je(t) {
+function Ue(t) {
   if (t !== void 0)
-    return t instanceof DataView ? Me(t) : Me(new DataView(t.buffer, t.byteOffset, t.byteLength));
+    return t instanceof DataView ? Re(t) : Re(new DataView(t.buffer, t.byteOffset, t.byteLength));
 }
-function at(t) {
+function rt(t) {
   if (typeof SharedArrayBuffer < "u" && t.buffer instanceof SharedArrayBuffer) {
     const n = new Uint8Array(t.buffer, t.byteOffset, t.byteLength).slice().buffer;
     return new DataView(n);
@@ -410,32 +410,32 @@ function at(t) {
   return t;
 }
 const w = oe("BluetoothLe", {
-  web: () => Promise.resolve().then(() => Is).then((t) => new t.BluetoothLeWeb())
-}), Kn = () => {
+  web: () => Promise.resolve().then(() => Ns).then((t) => new t.BluetoothLeWeb())
+}), zn = () => {
   let t = Promise.resolve();
   return (e) => new Promise((n, s) => {
     t = t.then(() => e()).then(n).catch(s);
   });
 };
-function rt(t) {
-  return t ? Kn() : (e) => e();
+function ot(t) {
+  return t ? zn() : (e) => e();
 }
-function M(t) {
+function A(t) {
   if (typeof t != "string")
     throw new Error(`Invalid UUID type ${typeof t}. Expected string.`);
   if (t = t.toLowerCase(), !(t.search(/^[0-9a-f]{8}\b-[0-9a-f]{4}\b-[0-9a-f]{4}\b-[0-9a-f]{4}\b-[0-9a-f]{12}$/) >= 0))
     throw new Error(`Invalid UUID format ${t}. Expected 128 bit string (e.g. "0000180d-0000-1000-8000-00805f9b34fb").`);
   return t;
 }
-class Wn {
+class Gn {
   constructor() {
-    this.scanListener = null, this.eventListeners = /* @__PURE__ */ new Map(), this.queue = rt(!0);
+    this.scanListener = null, this.eventListeners = /* @__PURE__ */ new Map(), this.queue = ot(!0);
   }
   enableQueue() {
-    this.queue = rt(!0);
+    this.queue = ot(!0);
   }
   disableQueue() {
-    this.queue = rt(!1);
+    this.queue = ot(!1);
   }
   async initialize(e) {
     await this.queue(async () => {
@@ -527,7 +527,7 @@ class Wn {
   async getConnectedDevices(e) {
     if (!Array.isArray(e))
       throw new Error("services must be an array");
-    return e = e.map(M), this.queue(async () => (await w.getConnectedDevices({ services: e })).devices);
+    return e = e.map(A), this.queue(async () => (await w.getConnectedDevices({ services: e })).devices);
   }
   async getBondedDevices() {
     return this.queue(async () => (await w.getBondedDevices()).devices);
@@ -582,7 +582,7 @@ class Wn {
     });
   }
   async read(e, n, s, i) {
-    return n = M(n), s = M(s), await this.queue(async () => {
+    return n = A(n), s = A(s), await this.queue(async () => {
       const o = await w.read(Object.assign({
         deviceId: e,
         service: n,
@@ -592,11 +592,11 @@ class Wn {
     });
   }
   async write(e, n, s, i, a) {
-    return n = M(n), s = M(s), this.queue(async () => {
+    return n = A(n), s = A(s), this.queue(async () => {
       if (!i?.buffer)
         throw new Error("Invalid data.");
       let o = i;
-      j.getPlatform() !== "web" && (o = Me(i)), await w.write(Object.assign({
+      j.getPlatform() !== "web" && (o = Re(i)), await w.write(Object.assign({
         deviceId: e,
         service: n,
         characteristic: s,
@@ -605,11 +605,11 @@ class Wn {
     });
   }
   async writeWithoutResponse(e, n, s, i, a) {
-    n = M(n), s = M(s), await this.queue(async () => {
+    n = A(n), s = A(s), await this.queue(async () => {
       if (!i?.buffer)
         throw new Error("Invalid data.");
       let o = i;
-      j.getPlatform() !== "web" && (o = Me(i)), await w.writeWithoutResponse(Object.assign({
+      j.getPlatform() !== "web" && (o = Re(i)), await w.writeWithoutResponse(Object.assign({
         deviceId: e,
         service: n,
         characteristic: s,
@@ -618,7 +618,7 @@ class Wn {
     });
   }
   async readDescriptor(e, n, s, i, a) {
-    return n = M(n), s = M(s), i = M(i), await this.queue(async () => {
+    return n = A(n), s = A(s), i = A(i), await this.queue(async () => {
       const c = await w.readDescriptor(Object.assign({
         deviceId: e,
         service: n,
@@ -629,11 +629,11 @@ class Wn {
     });
   }
   async writeDescriptor(e, n, s, i, a, o) {
-    return n = M(n), s = M(s), i = M(i), this.queue(async () => {
+    return n = A(n), s = A(s), i = A(i), this.queue(async () => {
       if (!a?.buffer)
         throw new Error("Invalid data.");
       let c = a;
-      j.getPlatform() !== "web" && (c = Me(a)), await w.writeDescriptor(Object.assign({
+      j.getPlatform() !== "web" && (c = Re(a)), await w.writeDescriptor(Object.assign({
         deviceId: e,
         service: n,
         characteristic: s,
@@ -643,14 +643,14 @@ class Wn {
     });
   }
   async startNotifications(e, n, s, i, a) {
-    n = M(n), s = M(s), await this.queue(async () => {
+    n = A(n), s = A(s), await this.queue(async () => {
       var o;
       const c = `notification|${e}|${n}|${s}`;
       await ((o = this.eventListeners.get(c)) === null || o === void 0 ? void 0 : o.remove());
-      const d = await w.addListener(c, (u) => {
-        i(this.convertValue(u?.value));
+      const u = await w.addListener(c, (d) => {
+        i(this.convertValue(d?.value));
       });
-      this.eventListeners.set(c, d), await w.startNotifications(Object.assign({
+      this.eventListeners.set(c, u), await w.startNotifications(Object.assign({
         deviceId: e,
         service: n,
         characteristic: s
@@ -658,7 +658,7 @@ class Wn {
     });
   }
   async stopNotifications(e, n, s) {
-    n = M(n), s = M(s), await this.queue(async () => {
+    n = A(n), s = A(s), await this.queue(async () => {
       var i;
       const a = `notification|${e}|${n}|${s}`;
       await ((i = this.eventListeners.get(a)) === null || i === void 0 ? void 0 : i.remove()), this.eventListeners.delete(a), await w.stopNotifications({
@@ -669,10 +669,10 @@ class Wn {
     });
   }
   validateRequestBleDeviceOptions(e) {
-    return e = Object.assign({}, e), e.services && (e.services = e.services.map(M)), e.optionalServices && (e.optionalServices = e.optionalServices.map(M)), e.serviceData && j.getPlatform() !== "web" && (e.serviceData = e.serviceData.map((n) => Object.assign(Object.assign({}, n), { serviceUuid: M(n.serviceUuid), dataPrefix: je(n.dataPrefix), mask: je(n.mask) }))), e.manufacturerData && (j.getPlatform() !== "web" ? e.manufacturerData = e.manufacturerData.map((n) => Object.assign(Object.assign({}, n), { dataPrefix: je(n.dataPrefix), mask: je(n.mask) })) : e.manufacturerData = e.manufacturerData.map((n) => Object.assign(Object.assign({}, n), { dataPrefix: jt(n.dataPrefix), mask: jt(n.mask) }))), e;
+    return e = Object.assign({}, e), e.services && (e.services = e.services.map(A)), e.optionalServices && (e.optionalServices = e.optionalServices.map(A)), e.serviceData && j.getPlatform() !== "web" && (e.serviceData = e.serviceData.map((n) => Object.assign(Object.assign({}, n), { serviceUuid: A(n.serviceUuid), dataPrefix: Ue(n.dataPrefix), mask: Ue(n.mask) }))), e.manufacturerData && (j.getPlatform() !== "web" ? e.manufacturerData = e.manufacturerData.map((n) => Object.assign(Object.assign({}, n), { dataPrefix: Ue(n.dataPrefix), mask: Ue(n.mask) })) : e.manufacturerData = e.manufacturerData.map((n) => Object.assign(Object.assign({}, n), { dataPrefix: Vt(n.dataPrefix), mask: Vt(n.mask) }))), e;
   }
   convertValue(e) {
-    return typeof e == "string" ? Ae(e) : e === void 0 ? new DataView(new ArrayBuffer(0)) : e;
+    return typeof e == "string" ? Me(e) : e === void 0 ? new DataView(new ArrayBuffer(0)) : e;
   }
   convertObject(e) {
     if (e === void 0)
@@ -683,8 +683,8 @@ class Wn {
     return n;
   }
 }
-const ve = new Wn(), ot = 256, ct = 10, zn = 4e3;
-class rn {
+const ve = new Gn(), ct = 256, lt = 10, Yn = 4e3;
+class cn {
   constructor() {
     this.sampleFns = [], this.statusFns = [], this.tareKg = 0, this.lastRaw = 0, this.lostTimer = null, this.status = "idle";
   }
@@ -703,18 +703,18 @@ class rn {
   emitRaw(e) {
     this.lastRaw = e;
     const n = { t: Date.now(), kg: e - this.tareKg };
-    this.setStatus("live"), this.sampleFns.forEach((s) => s(n)), this.lostTimer && clearTimeout(this.lostTimer), this.lostTimer = setTimeout(() => this.setStatus("lost"), zn);
+    this.setStatus("live"), this.sampleFns.forEach((s) => s(n)), this.lostTimer && clearTimeout(this.lostTimer), this.lostTimer = setTimeout(() => this.setStatus("lost"), Yn);
   }
   clearLost() {
     this.lostTimer && clearTimeout(this.lostTimer), this.lostTimer = null;
   }
 }
-function Ut(t) {
+function Kt(t) {
   let e = "";
   for (let n = 0; n < t.byteLength; n++) e += t.getUint8(n).toString(16).padStart(2, "0") + " ";
   return e.trim();
 }
-function Vt(t, e) {
+function Ht(t, e) {
   let n = 0;
   for (; n < t.byteLength; ) {
     const s = t.getUint8(n);
@@ -726,10 +726,10 @@ function Vt(t, e) {
     n += s + 1;
   }
 }
-function Gn(t) {
-  return t.byteLength < ct + 2 ? null : (t.getUint8(ct) << 8 | t.getUint8(ct + 1)) / 100;
+function Jn(t) {
+  return t.byteLength < lt + 2 ? null : (t.getUint8(lt) << 8 | t.getUint8(lt + 1)) / 100;
 }
-class ge extends rn {
+class ge extends cn {
   constructor() {
     super(...arguments), this.name = "WeiHeng scale", this.preferredId = null, this.activeId = null, this.activeName = "", this.onDevice = () => {
     }, this.scanning = !1, this.seen = /* @__PURE__ */ new Map(), this.onSeen = () => {
@@ -763,12 +763,12 @@ class ge extends rn {
       await new Promise((e) => setTimeout(e, 300)), this.restarts++;
     }
     this.setStatus("scanning"), this.scanning = !0, this.lastScanStart = Date.now(), await ve.requestLEScan(
-      { allowDuplicates: !0, scanMode: vt.SCAN_MODE_LOW_LATENCY },
+      { allowDuplicates: !0, scanMode: wt.SCAN_MODE_LOW_LATENCY },
       (e) => {
         const n = e.localName ?? e.device.name ?? "", s = e.manufacturerData ?? {}, i = Object.keys(s);
-        let a = s[String(ot)] ?? s[ot.toString(16)];
-        !a && /^(IF_|WH-|WEIHENG)/i.test(n) && i.length && (a = s[i[0]]), !a && e.rawAdvertisement && (a = Vt(e.rawAdvertisement, ot) ?? (/^IF_/i.test(n) ? Vt(e.rawAdvertisement) : void 0));
-        const o = a ? Gn(a) : null, c = { id: e.device.deviceId, name: n, rssi: e.rssi ?? 0, keys: i.join(","), hex: a ? Ut(a) : e.rawAdvertisement ? Ut(e.rawAdvertisement).slice(0, 60) : "", kg: o, t: Date.now() };
+        let a = s[String(ct)] ?? s[ct.toString(16)];
+        !a && /^(IF_|WH-|WEIHENG)/i.test(n) && i.length && (a = s[i[0]]), !a && e.rawAdvertisement && (a = Ht(e.rawAdvertisement, ct) ?? (/^IF_/i.test(n) ? Ht(e.rawAdvertisement) : void 0));
+        const o = a ? Jn(a) : null, c = { id: e.device.deviceId, name: n, rssi: e.rssi ?? 0, keys: i.join(","), hex: a ? Kt(a) : e.rawAdvertisement ? Kt(e.rawAdvertisement).slice(0, 60) : "", kg: o, t: Date.now() };
         if (this.seen.set(c.id, c), this.onSeen(c), o !== null) {
           if (this.preferredId) {
             if (c.id !== this.preferredId) return;
@@ -787,7 +787,7 @@ class ge extends rn {
     this.scanning = !1, this.clearLost(), this.setStatus("idle");
   }
 }
-class Yn extends rn {
+class Xn extends cn {
   constructor() {
     super(...arguments), this.name = "Simulator", this.timer = null, this.effort = 0, this.exact = !1, this.current = 0, this.fatigue = 0;
   }
@@ -808,17 +808,17 @@ class Yn extends rn {
     this.emitRaw(s);
   }
 }
-const Jn = { both: "", left: "Left", right: "Right", altLR: "Alt L→R", altRL: "Alt R→L" }, Xn = { complete: "", concentric: "Concentric", eccentric: "Eccentric" };
-function $e(t, e, n, s, i, a) {
-  const o = [s?.trim() ?? "", Jn[e] ?? "", Xn[n ?? "complete"] ?? "", (i ?? 0) > 1 ? `${i} links` : "", a ? `+${a} kg` : ""].filter(Boolean);
+const Zn = { both: "", left: "Left", right: "Right", altLR: "Alt L→R", altRL: "Alt R→L" }, Qn = { complete: "", concentric: "Concentric", eccentric: "Eccentric" };
+function Ce(t, e, n, s, i, a) {
+  const o = [s?.trim() ?? "", Zn[e] ?? "", Qn[n ?? "complete"] ?? "", (i ?? 0) > 1 ? `${i} links` : "", a ? `+${a} kg` : ""].filter(Boolean);
   return o.length ? `${t} — ${o.join(", ")}` : t;
 }
-function ke(t, e, n, s, i, a) {
-  const o = n ?? "complete", c = s?.trim() ?? "", d = (i ?? 0) > 1 ? i : 0, u = a ?? 0;
-  let h = o === "complete" && !c && !d && !u ? `${t}|${e}` : `${t}|${e}|${o}`;
-  return (c || d || u) && (h += `|${c}`), (d || u) && (h += `|${d}L`), u && (h += `|${u}E`), h;
+function Se(t, e, n, s, i, a) {
+  const o = n ?? "complete", c = s?.trim() ?? "", u = (i ?? 0) > 1 ? i : 0, d = a ?? 0;
+  let h = o === "complete" && !c && !u && !d ? `${t}|${e}` : `${t}|${e}|${o}`;
+  return (c || u || d) && (h += `|${c}`), (u || d) && (h += `|${u}L`), d && (h += `|${d}E`), h;
 }
-function on(t, e, n, s, i, a, o) {
+function ln(t, e, n, s, i, a, o) {
   return t.exercise === e && t.side === n && (t.contraction ?? "complete") === (s ?? "complete") && (t.handle ?? "") === (i?.trim() ?? "") && Math.max(1, t.links ?? 1) === Math.max(1, a ?? 1) && (t.extKg ?? 0) === (o ?? 0);
 }
 function Ee(t) {
@@ -827,8 +827,27 @@ function Ee(t) {
 function me(t) {
   return t.performedAt ?? t.startedAt;
 }
-const We = 2;
-class Zn {
+function bt(t, e) {
+  if (e !== "altLR" && e !== "altRL") return t;
+  const n = e === "altLR" ? "left" : "right", s = n === "left" ? "right" : "left";
+  if (t.some((a) => a.sign === -1)) {
+    const a = t[0]?.sign ?? 1;
+    return t.map((o) => ({ ...o, side: (o.sign ?? 1) === a ? n : s }));
+  }
+  return t.map((a, o) => ({ ...a, side: o % 2 === 0 ? n : s }));
+}
+function es(t) {
+  const e = {};
+  for (const n of ["left", "right"]) {
+    const s = t.filter((o) => o.side === n);
+    if (!s.length) continue;
+    const i = s.reduce((o, c) => o + (c.output ?? 0), 0), a = s.reduce((o, c) => o + c.durationS, 0);
+    e[n] = { reps: s.length, peak: q(Math.max(...s.map((o) => o.peak))), avg: q(a > 0 ? i / a : 0), output: q(i) };
+  }
+  return e;
+}
+const ze = 2;
+class ts {
   constructor() {
     this.samples = [], this.t0 = 0, this.recording = !1;
   }
@@ -853,7 +872,7 @@ class Zn {
     this.recording = !1;
     const n = this.samples;
     if (n.length < 3) return null;
-    const s = cn(n);
+    const s = un(n);
     return {
       id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
       exercise: e.exercise,
@@ -868,52 +887,60 @@ class Zn {
       durationS: n[n.length - 1].t,
       samples: n,
       ...s,
-      reps: Ct(n)
+      sides: e.side === "altLR" || e.side === "altRL" ? es(bt(Xe(n, void 0, { bipolar: !!e.offsetKg }), e.side)) : void 0,
+      reps: bt(Xe(n, void 0, { bipolar: !!e.offsetKg && (e.side === "altLR" || e.side === "altRL") }), e.side)
     };
   }
 }
-function cn(t) {
+function un(t) {
   let e = 0, n = 0, s = 0, i = 0;
-  for (let d = 0; d < t.length; d++) {
-    i = Math.min(i, t[d].kg);
-    const u = Math.max(0, t[d].kg);
-    e = Math.max(e, u), n += u, d > 0 && (s += u * (t[d].t - t[d - 1].t));
+  for (let u = 0; u < t.length; u++) {
+    i = Math.min(i, t[u].kg);
+    const d = Math.max(0, t[u].kg);
+    e = Math.max(e, d), n += d, u > 0 && (s += d * (t[u].t - t[u - 1].t));
   }
-  const a = n / t.length, o = t.filter((d) => d.kg > We);
+  const a = n / t.length, o = t.filter((u) => u.kg > ze);
   let c = 0;
   if (o.length >= 10) {
-    const d = Math.max(3, Math.floor(o.length * 0.2)), u = Math.max(...o.slice(0, d).map((f) => f.kg)), h = Math.max(...o.slice(-d).map((f) => f.kg));
-    c = u > 0 ? Math.max(0, (u - h) / u * 100) : 0;
+    const u = Math.max(3, Math.floor(o.length * 0.2)), d = Math.max(...o.slice(0, u).map((f) => f.kg)), h = Math.max(...o.slice(-u).map((f) => f.kg));
+    c = d > 0 ? Math.max(0, (d - h) / d * 100) : 0;
   }
-  return { peak: N(e), avg: N(a), output: N(s), inroad: N(c), low: N(i) };
+  return { peak: q(e), avg: q(a), output: q(s), inroad: q(c), low: q(i) };
 }
-let ln = {};
-function Qn(t) {
-  ln = t;
+let dn = {};
+function ns(t) {
+  dn = t;
 }
-function Ct(t, e = ln) {
+function Xe(t, e = dn, n = {}) {
   if (t.length < 5) return [];
-  const n = Math.max(...t.map((g) => g.kg));
-  if (n < We * 2) return [];
-  const s = e.refKg && e.refKg > 0 ? e.refKg : n, i = (e.startPct ?? 35) / 100, a = Math.min((e.endPct ?? 20) / 100, i * 0.95), o = e.minS ?? 0.6, c = Math.max(We, s * i), d = Math.max(We * 0.5, s * a), u = [];
-  let h = !1, f = 0, m = 0, p = 0;
-  for (const g of t)
-    !h && g.kg >= c ? (h = !0, f = g.t, m = g.kg, p = g.t) : h && (g.kg > m && (m = g.kg, p = g.t), g.kg <= d && (g.t - f >= o && u.push({ index: u.length + 1, peak: N(m), peakT: N(p), startS: N(f), endS: N(g.t), durationS: N(g.t - f) }), h = !1));
-  if (h) {
-    const g = t[t.length - 1].t;
-    g - f >= o && u.push({ index: u.length + 1, peak: N(m), peakT: N(p), startS: N(f), endS: N(g), durationS: N(g - f) });
+  if (n.bipolar) {
+    const i = ut(t, e, 1), a = ut(t.map((c) => ({ t: c.t, kg: -c.kg })), e, -1), o = [...i, ...a].sort((c, u) => c.startS - u.startS).map((c, u) => ({ ...c, index: u + 1 }));
+    return o.length >= 2 ? o : [];
   }
-  return u.length >= 2 ? u : [];
+  const s = ut(t, e, 1);
+  return s.length >= 2 ? s : [];
 }
-function es(t) {
+function ut(t, e, n) {
+  const s = Math.max(...t.map((x) => x.kg));
+  if (s < ze * 2) return [];
+  const i = e.refKg && e.refKg > 0 ? e.refKg : s, a = (e.startPct ?? 35) / 100, o = Math.min((e.endPct ?? 20) / 100, a * 0.95), c = e.minS ?? 0.6, u = Math.max(ze, i * a), d = Math.max(ze * 0.5, i * o), h = [];
+  let f = !1, g = 0, p = 0, y = 0, b = 0, S = 0;
+  const E = (x) => {
+    x - g >= c && h.push({ index: h.length + 1, peak: q(p), peakT: q(y), startS: q(g), endS: q(x), durationS: q(x - g), output: q(b), sign: n });
+  };
+  for (const x of t)
+    !f && x.kg >= u ? (f = !0, g = x.t, p = x.kg, y = x.t, b = 0, S = x.t) : f && (x.kg > p && (p = x.kg, y = x.t), b += Math.max(0, x.kg) * (x.t - S), S = x.t, x.kg <= d && (E(x.t), f = !1));
+  return f && E(t[t.length - 1].t), h;
+}
+function ss(t) {
   if (t.length < 6) return null;
   const e = t.slice(-Math.max(3, Math.floor(t.length / 3)));
-  return N(e.reduce((n, s) => n + s.peak, 0) / e.length);
+  return q(e.reduce((n, s) => n + s.peak, 0) / e.length);
 }
-function N(t) {
+function q(t) {
   return Math.round(t * 100) / 100;
 }
-class un {
+class hn {
   constructor(e) {
     this.canvas = e, this.dpr = Math.max(1, window.devicePixelRatio || 1), this.opts = { windowS: 60, zone: null, ghost: null, marks: [] }, this.last = null, this.ctx = e.getContext("2d"), this.resize(), new ResizeObserver(() => this.resize()).observe(e.parentElement ?? e);
   }
@@ -925,75 +952,75 @@ class un {
     this.last = [e, n, s], this.render(e, n, s);
   }
   render(e, n, s) {
-    const { ctx: i } = this, a = this.canvas.width / this.dpr, o = this.canvas.height / this.dpr, c = 42, d = 12, u = 12, h = 24, f = a - c - d, m = o - u - h, p = getComputedStyle(document.getElementById("view-force") ?? document.documentElement), g = p.getPropertyValue("--muted").trim() || "#888", x = p.getPropertyValue("--grid").trim() || "#333", E = p.getPropertyValue("--accent").trim() || "#e8552f", C = p.getPropertyValue("--ghost").trim() || "#7a7a7a", q = p.getPropertyValue("--zone").trim() || "rgba(60,180,90,0.18)";
+    const { ctx: i } = this, a = this.canvas.width / this.dpr, o = this.canvas.height / this.dpr, c = 42, u = 12, d = 12, h = 24, f = a - c - u, g = o - d - h, p = getComputedStyle(document.getElementById("view-force") ?? document.documentElement), y = p.getPropertyValue("--muted").trim() || "#888", b = p.getPropertyValue("--grid").trim() || "#333", S = p.getPropertyValue("--accent").trim() || "#e8552f", E = p.getPropertyValue("--ghost").trim() || "#7a7a7a", x = p.getPropertyValue("--zone").trim() || "rgba(60,180,90,0.18)";
     i.clearRect(0, 0, a, o);
-    const l = Math.max(this.opts.windowS, Math.ceil(n / 10) * 10 || 10), v = this.opts.ghost ?? [];
-    let O = 10;
-    for (const y of e) O = Math.max(O, y.kg);
-    for (const y of v) O = Math.max(O, y.kg);
-    this.opts.zone && (O = Math.max(O, this.opts.zone.hi)), O = Ht(O * 1.1);
-    let D = 0;
-    for (const y of e) D = Math.min(D, y.kg);
-    for (const y of v) D = Math.min(D, y.kg);
-    D < 0 && (D = -Ht(-D * 1.1));
-    const F = O - D, b = (y) => c + y / l * f, S = (y) => u + m - (y - D) / F * m;
+    const l = Math.max(this.opts.windowS, Math.ceil(n / 10) * 10 || 10), m = this.opts.ghost ?? [];
+    let T = 10;
+    for (const v of e) T = Math.max(T, v.kg);
+    for (const v of m) T = Math.max(T, v.kg);
+    this.opts.zone && (T = Math.max(T, this.opts.zone.hi)), T = Wt(T * 1.1);
+    let M = 0;
+    for (const v of e) M = Math.min(M, v.kg);
+    for (const v of m) M = Math.min(M, v.kg);
+    M < 0 && (M = -Wt(-M * 1.1));
+    const N = T - M, k = (v) => c + v / l * f, L = (v) => d + g - (v - M) / N * g;
     if (this.opts.zone) {
-      i.fillStyle = q;
-      const y = S(this.opts.zone.hi), P = S(this.opts.zone.lo);
-      i.fillRect(c, y, f, P - y);
+      i.fillStyle = x;
+      const v = L(this.opts.zone.hi), D = L(this.opts.zone.lo);
+      i.fillRect(c, v, f, D - v);
     }
-    i.strokeStyle = x, i.lineWidth = 1, i.fillStyle = g, i.font = "11px system-ui, sans-serif", i.textAlign = "right", i.textBaseline = "middle";
-    const H = O / 5;
-    for (let y = 0; y <= O + 1e-6; y += H) {
-      const P = S(y);
-      i.beginPath(), i.moveTo(c, P), i.lineTo(a - d, P), i.stroke(), i.fillText(y.toFixed(0), c - 6, P);
+    i.strokeStyle = b, i.lineWidth = 1, i.fillStyle = y, i.font = "11px system-ui, sans-serif", i.textAlign = "right", i.textBaseline = "middle";
+    const K = T / 5;
+    for (let v = 0; v <= T + 1e-6; v += K) {
+      const D = L(v);
+      i.beginPath(), i.moveTo(c, D), i.lineTo(a - u, D), i.stroke(), i.fillText(v.toFixed(0), c - 6, D);
     }
-    for (let y = -H; y >= D - 1e-6; y -= H) {
-      const P = S(y);
-      i.beginPath(), i.moveTo(c, P), i.lineTo(a - d, P), i.stroke(), i.fillText(y.toFixed(0), c - 6, P);
+    for (let v = -K; v >= M - 1e-6; v -= K) {
+      const D = L(v);
+      i.beginPath(), i.moveTo(c, D), i.lineTo(a - u, D), i.stroke(), i.fillText(v.toFixed(0), c - 6, D);
     }
-    D < 0 && (i.save(), i.strokeStyle = g, i.lineWidth = 1.5, i.beginPath(), i.moveTo(c, S(0)), i.lineTo(a - d, S(0)), i.stroke(), i.restore()), i.textAlign = "center", i.textBaseline = "top";
+    M < 0 && (i.save(), i.strokeStyle = y, i.lineWidth = 1.5, i.beginPath(), i.moveTo(c, L(0)), i.lineTo(a - u, L(0)), i.stroke(), i.restore()), i.textAlign = "center", i.textBaseline = "top";
     const Q = l <= 30 ? 5 : l <= 90 ? 10 : 30;
-    for (let y = 0; y <= l; y += Q) {
-      const P = b(y);
-      i.beginPath(), i.moveTo(P, u), i.lineTo(P, u + m), i.stroke(), i.fillText(ts(y), P, u + m + 6);
+    for (let v = 0; v <= l; v += Q) {
+      const D = k(v);
+      i.beginPath(), i.moveTo(D, d), i.lineTo(D, d + g), i.stroke(), i.fillText(is(v), D, d + g + 6);
     }
     if (this.opts.marks?.length) {
-      i.strokeStyle = C, i.setLineDash([3, 4]);
-      for (const y of this.opts.marks)
-        i.beginPath(), i.moveTo(b(y), u), i.lineTo(b(y), u + m), i.stroke();
+      i.strokeStyle = E, i.setLineDash([3, 4]);
+      for (const v of this.opts.marks)
+        i.beginPath(), i.moveTo(k(v), d), i.lineTo(k(v), d + g), i.stroke();
       i.setLineDash([]);
     }
-    if (v.length > 1 && (i.strokeStyle = C, i.lineWidth = 1.5, i.globalAlpha = 0.55, i.beginPath(), v.forEach((y, P) => P ? i.lineTo(b(y.t), S(y.kg)) : i.moveTo(b(y.t), S(y.kg))), i.stroke(), i.globalAlpha = 1), e.length > 1) {
-      i.strokeStyle = E, i.lineWidth = 2.5, i.lineJoin = "round", i.beginPath(), e.forEach((K, ie) => ie ? i.lineTo(b(K.t), S(K.kg)) : i.moveTo(b(K.t), S(K.kg))), i.stroke();
-      const y = e[e.length - 1];
-      i.lineTo(b(y.t), S(0)), i.lineTo(b(e[0].t), S(0)), i.closePath(), i.fillStyle = E, i.globalAlpha = 0.12, i.fill(), i.globalAlpha = 1;
-      const P = this.opts.peaks ?? [];
-      if (P.length) {
-        const K = Math.max(...P.map((ie) => ie.kg));
+    if (m.length > 1 && (i.strokeStyle = E, i.lineWidth = 1.5, i.globalAlpha = 0.55, i.beginPath(), m.forEach((v, D) => D ? i.lineTo(k(v.t), L(v.kg)) : i.moveTo(k(v.t), L(v.kg))), i.stroke(), i.globalAlpha = 1), e.length > 1) {
+      i.strokeStyle = S, i.lineWidth = 2.5, i.lineJoin = "round", i.beginPath(), e.forEach((H, ie) => ie ? i.lineTo(k(H.t), L(H.kg)) : i.moveTo(k(H.t), L(H.kg))), i.stroke();
+      const v = e[e.length - 1];
+      i.lineTo(k(v.t), L(0)), i.lineTo(k(e[0].t), L(0)), i.closePath(), i.fillStyle = S, i.globalAlpha = 0.12, i.fill(), i.globalAlpha = 1;
+      const D = this.opts.peaks ?? [];
+      if (D.length) {
+        const H = Math.max(...D.map((ie) => ie.kg));
         i.font = "bold 11px system-ui, sans-serif", i.textAlign = "center", i.textBaseline = "bottom";
-        for (const ie of P) {
-          const Ot = b(ie.t), Dt = S(ie.kg);
-          i.fillStyle = ie.kg === K ? E : "#ecebe6", i.beginPath(), i.arc(Ot, Dt, 3.5, 0, Math.PI * 2), i.fill();
-          const Tt = ie.kg.toFixed(0), qe = i.measureText(Tt).width + 8, At = Math.min(Math.max(Ot, c + qe / 2), c + f - qe / 2), Mt = Math.max(u + 14, Dt - 6);
-          i.fillStyle = ie.kg === K ? E : "rgba(40,42,48,0.92)", i.fillRect(At - qe / 2, Mt - 14, qe, 14), i.fillStyle = "#fff", i.fillText(Tt, At, Mt - 1);
+        for (const ie of D) {
+          const Tt = k(ie.t), Mt = L(ie.kg);
+          i.fillStyle = ie.kg === H ? S : "#ecebe6", i.beginPath(), i.arc(Tt, Mt, 3.5, 0, Math.PI * 2), i.fill();
+          const Rt = ie.kg.toFixed(0), je = i.measureText(Rt).width + 8, At = Math.min(Math.max(Tt, c + je / 2), c + f - je / 2), _t = Math.max(d + 14, Mt - 6);
+          i.fillStyle = ie.kg === H ? S : "rgba(40,42,48,0.92)", i.fillRect(At - je / 2, _t - 14, je, 14), i.fillStyle = "#fff", i.fillText(Rt, At, _t - 1);
         }
         i.textAlign = "left", i.textBaseline = "alphabetic";
       }
-      i.fillStyle = E, i.beginPath(), i.arc(b(y.t), S(y.kg), 4, 0, Math.PI * 2), i.fill();
-    } else s > 0 && (i.fillStyle = E, i.beginPath(), i.arc(b(0), S(s), 4, 0, Math.PI * 2), i.fill());
+      i.fillStyle = S, i.beginPath(), i.arc(k(v.t), L(v.kg), 4, 0, Math.PI * 2), i.fill();
+    } else s > 0 && (i.fillStyle = S, i.beginPath(), i.arc(k(0), L(s), 4, 0, Math.PI * 2), i.fill());
   }
 }
-function Ht(t) {
+function Wt(t) {
   const e = [10, 20, 25, 50, 75, 100, 150, 200, 250, 300, 400, 500];
   for (const n of e) if (t <= n) return n;
   return Math.ceil(t / 100) * 100;
 }
-function ts(t) {
+function is(t) {
   const e = Math.floor(t / 60), n = t % 60;
   return `${e}:${n.toString().padStart(2, "0")}`;
 }
-function _e(t, e = {}) {
+function Ie(t, e = {}) {
   const n = e.hold ?? 10, s = e.rest ?? 20, i = e.reps ?? 6, a = e.ramp ?? 5, o = e.total ?? 60;
   switch (t) {
     case "free":
@@ -1044,10 +1071,10 @@ function _e(t, e = {}) {
         repeat: 24
       };
     default:
-      return _e("free");
+      return Ie("free");
   }
 }
-function dn(t) {
+function fn(t) {
   if (!t.repeat || t.phases.length < 2) return t.phases;
   const [e, ...n] = t.phases, s = [e];
   for (let i = 0; i < t.repeat; i++)
@@ -1055,7 +1082,7 @@ function dn(t) {
       i === t.repeat - 1 && a === n[n.length - 1] && a.cue === "rest" || s.push({ ...a, name: n.length > 1 && a.cue !== "rest" ? `${a.name} ${i + 1}/${t.repeat}` : a.name });
   return s;
 }
-class ns {
+class as {
   constructor() {
     this.timeline = [], this.idx = -1, this.phaseStart = 0, this.timer = null, this.running = !1, this.onPhase = () => {
     }, this.onTick = () => {
@@ -1063,7 +1090,7 @@ class ns {
     };
   }
   start(e) {
-    this.timeline = dn(e), this.idx = -1, this.running = !0, this.next(), this.timer = setInterval(() => this.tick(), 100);
+    this.timeline = fn(e), this.idx = -1, this.running = !0, this.next(), this.timer = setInterval(() => this.tick(), 100);
   }
   stop() {
     this.timer && clearInterval(this.timer), this.timer = null, this.running = !1;
@@ -1085,20 +1112,20 @@ class ns {
     n <= 0 ? this.next() : this.onTick(n, e);
   }
 }
-var Kt;
+var zt;
 (function(t) {
   t[t.Flush = 0] = "Flush", t[t.Add = 1] = "Add";
-})(Kt || (Kt = {}));
-const Ue = oe("TextToSpeech", {
-  web: () => Promise.resolve().then(() => Fs).then((t) => new t.TextToSpeechWeb())
-}), Ve = j.isNativePlatform();
-let lt = null;
-function ss() {
-  return lt || (lt = new (window.AudioContext || window.webkitAudioContext)()), lt;
+})(zt || (zt = {}));
+const Ve = oe("TextToSpeech", {
+  web: () => Promise.resolve().then(() => qs).then((t) => new t.TextToSpeechWeb())
+}), Ke = j.isNativePlatform();
+let dt = null;
+function rs() {
+  return dt || (dt = new (window.AudioContext || window.webkitAudioContext)()), dt;
 }
 function le(t = 880, e = 120, n = 0.25) {
   try {
-    const s = ss(), i = s.createOscillator(), a = s.createGain();
+    const s = rs(), i = s.createOscillator(), a = s.createGain();
     i.frequency.value = t, i.type = "sine", a.gain.value = n, i.connect(a), a.connect(s.destination), i.start(), a.gain.exponentialRampToValueAtTime(1e-4, s.currentTime + e / 1e3), i.stop(s.currentTime + e / 1e3);
   } catch {
   }
@@ -1113,7 +1140,7 @@ const W = {
   inZone: () => le(1e3, 50, 0.1),
   outZone: () => le(300, 120, 0.2)
 };
-class is {
+class os {
   constructor() {
     if (this.enabled = !0, this.onSpeak = () => {
     }, this.lastSpoke = 0, this.lastText = "", this.keep = [], this.voice = null, this.busySince = 0, this.nativeBusy = !1, this.rate = 1.2, this.pitch = 1, "speechSynthesis" in window) {
@@ -1130,7 +1157,7 @@ class is {
   }
   /** True while the engine reports speaking; auto-resets if it's been "speaking" > 4 s (Chrome wedge). */
   speaking() {
-    if (Ve) return this.nativeBusy;
+    if (Ke) return this.nativeBusy;
     try {
       return speechSynthesis.speaking || speechSynthesis.pending ? (this.busySince || (this.busySince = Date.now()), Date.now() - this.busySince > 4e3 ? (this.reset(), !1) : !0) : (this.busySince = 0, !1);
     } catch {
@@ -1139,8 +1166,8 @@ class is {
   }
   /** Hard reset of the engine. */
   reset() {
-    if (Ve) {
-      Ue.stop().catch(() => {
+    if (Ke) {
+      Ve.stop().catch(() => {
       }), this.nativeBusy = !1;
       return;
     }
@@ -1152,9 +1179,9 @@ class is {
   }
   /** Human-readable availability for the Settings test button. */
   async status() {
-    if (Ve)
+    if (Ke)
       try {
-        return `${(await Ue.getSupportedVoices()).voices.length} native voices`;
+        return `${(await Ve.getSupportedVoices()).voices.length} native voices`;
       } catch {
         return "native TTS unavailable";
       }
@@ -1164,10 +1191,10 @@ class is {
   }
   say(e, n = !1, s = !1) {
     if (!this.enabled) return;
-    if (this.onSpeak(e), Ve) {
+    if (this.onSpeak(e), Ke) {
       if (this.nativeBusy && !n) return;
-      this.nativeBusy = !0, (n ? Ue.stop().catch(() => {
-      }) : Promise.resolve()).then(() => Ue.speak({ text: e, lang: "en-US", rate: this.rate, pitch: this.pitch, volume: 1, category: "ambient" })).catch(() => {
+      this.nativeBusy = !0, (n ? Ve.stop().catch(() => {
+      }) : Promise.resolve()).then(() => Ve.speak({ text: e, lang: "en-US", rate: this.rate, pitch: this.pitch, volume: 1, category: "ambient" })).catch(() => {
       }).finally(() => {
         this.nativeBusy = !1;
       });
@@ -1187,15 +1214,15 @@ class is {
       }
   }
 }
-function as(t) {
+function cs(t) {
   const e = Math.floor(t / 60), n = t % 60;
   return n === 0 && e > 0 ? e === 1 ? "1 minute" : `${e} minutes` : String(n);
 }
-const Wt = oe("KeepAwake", {
-  web: () => Promise.resolve().then(() => Bs).then((t) => new t.KeepAwakeWeb())
-}), hn = oe("Preferences", {
-  web: () => Promise.resolve().then(() => js).then((t) => new t.PreferencesWeb())
-}), Pe = "ufl.sets.v1", He = "ufl.max.v1", ut = "ufl.exercises.v1", fn = [
+const Gt = oe("KeepAwake", {
+  web: () => Promise.resolve().then(() => Us).then((t) => new t.KeepAwakeWeb())
+}), pn = oe("Preferences", {
+  web: () => Promise.resolve().then(() => Ks).then((t) => new t.PreferencesWeb())
+}), Pe = "ufl.sets.v1", He = "ufl.max.v1", ht = "ufl.exercises.v1", gn = [
   // Isometric
   "Isometric Row",
   "Isometric Deadlift Pull",
@@ -1213,12 +1240,12 @@ const Wt = oe("KeepAwake", {
   "SR One-Arm Chest Press",
   "SR Curl / Pushdown"
 ];
-function rs(t) {
+function ls(t) {
   return /^SR\b|self.?resisted/i.test(t) ? "self-resisted" : "iso";
 }
-async function dt(t, e) {
+async function ft(t, e) {
   try {
-    const n = j.isNativePlatform() ? (await hn.get({ key: t })).value : localStorage.getItem(t);
+    const n = j.isNativePlatform() ? (await pn.get({ key: t })).value : localStorage.getItem(t);
     return n ? JSON.parse(n) : e;
   } catch {
     return e;
@@ -1226,11 +1253,11 @@ async function dt(t, e) {
 }
 async function ae(t, e) {
   const n = JSON.stringify(e);
-  j.isNativePlatform() ? await hn.set({ key: t, value: n }) : localStorage.setItem(t, n);
+  j.isNativePlatform() ? await pn.set({ key: t, value: n }) : localStorage.setItem(t, n);
 }
 const I = {
   async sets() {
-    return dt(Pe, []);
+    return ft(Pe, []);
   },
   async saveSet(t) {
     const e = await this.sets();
@@ -1245,7 +1272,7 @@ const I = {
     await ae(Pe, e.filter((n) => n.id !== t));
   },
   async maxes() {
-    return dt(He, {});
+    return ft(He, {});
   },
   async setMax(t, e) {
     const n = await this.maxes();
@@ -1256,7 +1283,7 @@ const I = {
     delete e[t], await ae(He, e);
   },
   async exercises() {
-    return dt(ut, fn);
+    return ft(ht, gn);
   },
   /** Rename an exercise in every stored set and max (and the local list). */
   async renameExercise(t, e) {
@@ -1265,21 +1292,21 @@ const I = {
     await ae(Pe, n);
     const s = await this.maxes(), i = {};
     for (const [o, c] of Object.entries(s)) {
-      const [d, ...u] = o.split("|"), h = [d === t ? e : d, ...u].join("|");
+      const [u, ...d] = o.split("|"), h = [u === t ? e : u, ...d].join("|");
       (!i[h] || i[h].kg < c.kg) && (i[h] = c);
     }
     await ae(He, i);
     const a = await this.exercises();
     if (a.includes(t)) {
       const o = a.map((c) => c === t ? e : c);
-      await ae(ut, [...new Set(o)]);
+      await ae(ht, [...new Set(o)]);
     }
   },
   async saveExercises(t) {
-    await ae(ut, t);
+    await ae(ht, t);
   }
 };
-function os(t) {
+function us(t) {
   t.CapacitorUtils.Synapse = new Proxy(
     {},
     {
@@ -1287,21 +1314,21 @@ function os(t) {
         return new Proxy({}, {
           get(s, i) {
             return (a, o, c) => {
-              const d = t.Capacitor.Plugins[n];
-              if (d === void 0) {
+              const u = t.Capacitor.Plugins[n];
+              if (u === void 0) {
                 c(new Error(`Capacitor plugin ${n} not found`));
                 return;
               }
-              if (typeof d[i] != "function") {
+              if (typeof u[i] != "function") {
                 c(new Error(`Method ${i} not found in Capacitor plugin ${n}`));
                 return;
               }
               (async () => {
                 try {
-                  const u = await d[i](a);
-                  o(u);
-                } catch (u) {
-                  c(u);
+                  const d = await u[i](a);
+                  o(d);
+                } catch (d) {
+                  c(d);
                 }
               })();
             };
@@ -1311,7 +1338,7 @@ function os(t) {
     }
   );
 }
-function cs(t) {
+function ds(t) {
   t.CapacitorUtils.Synapse = new Proxy(
     {},
     {
@@ -1321,37 +1348,41 @@ function cs(t) {
     }
   );
 }
-function ls(t = !1) {
-  typeof window > "u" || (window.CapacitorUtils = window.CapacitorUtils || {}, window.Capacitor !== void 0 && !t ? os(window) : window.cordova !== void 0 && cs(window));
+function hs(t = !1) {
+  typeof window > "u" || (window.CapacitorUtils = window.CapacitorUtils || {}, window.Capacitor !== void 0 && !t ? us(window) : window.cordova !== void 0 && ds(window));
 }
-var yt;
+var xt;
 (function(t) {
   t.Documents = "DOCUMENTS", t.Data = "DATA", t.Library = "LIBRARY", t.Cache = "CACHE", t.External = "EXTERNAL", t.ExternalStorage = "EXTERNAL_STORAGE", t.ExternalCache = "EXTERNAL_CACHE", t.LibraryNoCloud = "LIBRARY_NO_CLOUD", t.Temporary = "TEMPORARY";
-})(yt || (yt = {}));
-var Je;
+})(xt || (xt = {}));
+var Ze;
 (function(t) {
   t.UTF8 = "utf8", t.ASCII = "ascii", t.UTF16 = "utf16";
-})(Je || (Je = {}));
-const us = oe("Filesystem", {
-  web: () => Promise.resolve().then(() => Vs).then((t) => new t.FilesystemWeb())
+})(Ze || (Ze = {}));
+const fs = oe("Filesystem", {
+  web: () => Promise.resolve().then(() => Ws).then((t) => new t.FilesystemWeb())
 });
-ls();
-const ds = oe("Share", {
-  web: () => Promise.resolve().then(() => Ks).then((t) => new t.ShareWeb())
+hs();
+const ps = oe("Share", {
+  web: () => Promise.resolve().then(() => Gs).then((t) => new t.ShareWeb())
 });
-function hs(t) {
-  const e = ["id", "date_performed", "recorded_at", "exercise", "side", "contraction", "handle", "links", "external_kg", "offset_kg", "lowest_kg", "mode", "duration_s", "peak_kg", "avg_kg", "output_kgs", "inroad_pct", "reps", "auto_reps", "rep_peaks"], n = t.map((s) => [
+function gs(t) {
+  const e = ["id", "date_performed", "recorded_at", "exercise", "side", "contraction", "handle", "links", "external_kg", "offset_kg", "lowest_kg", "left_peak", "right_peak", "left_reps", "right_reps", "mode", "duration_s", "peak_kg", "avg_kg", "output_kgs", "inroad_pct", "reps", "auto_reps", "rep_peaks"], n = t.map((s) => [
     s.id,
     Fe(me(s)),
     new Date(s.startedAt).toISOString(),
-    ht(s.exercise),
+    pt(s.exercise),
     s.side,
     s.contraction ?? "complete",
-    ht(s.handle ?? ""),
+    pt(s.handle ?? ""),
     s.links ?? 0,
     s.extKg ?? 0,
     s.offsetKg ?? 0,
     s.low ?? 0,
+    s.sides?.left?.peak ?? "",
+    s.sides?.right?.peak ?? "",
+    s.sides?.left?.reps ?? "",
+    s.sides?.right?.reps ?? "",
     s.mode,
     s.durationS.toFixed(1),
     s.peak,
@@ -1360,22 +1391,22 @@ function hs(t) {
     s.inroad,
     Ee(s),
     s.reps?.length ?? 0,
-    ht((s.reps ?? []).map((i) => i.peak).join(" "))
+    pt((s.reps ?? []).map((i) => i.peak).join(" "))
   ].join(","));
   return [e.join(","), ...n].join(`
 `);
 }
-function fs(t) {
+function ms(t) {
   return ["t_s,kg", ...t.samples.map((e) => `${e.t.toFixed(2)},${e.kg.toFixed(2)}`)].join(`
 `);
 }
-function ht(t) {
+function pt(t) {
   return `"${t.replace(/"/g, '""')}"`;
 }
-async function wt(t, e, n) {
+async function kt(t, e, n) {
   if (j.isNativePlatform()) {
-    const o = await us.writeFile({ path: t, data: e, directory: yt.Cache, encoding: Je.UTF8 });
-    await ds.share({ title: t, files: [o.uri] });
+    const o = await fs.writeFile({ path: t, data: e, directory: xt.Cache, encoding: Ze.UTF8 });
+    await ps.share({ title: t, files: [o.uri] });
     return;
   }
   const s = new Blob([e], { type: n }), i = URL.createObjectURL(s), a = document.createElement("a");
@@ -1387,7 +1418,7 @@ function Fe(t) {
   const e = new Date(t);
   return `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}`;
 }
-class ps {
+class vs {
   constructor(e) {
     this.video = e, this.stream = null, this.facing = "user";
   }
@@ -1411,33 +1442,33 @@ class ps {
 function Z() {
   return window.GymLog ?? null;
 }
-function pn(t) {
+function mn(t) {
   return {
     id: `fl-${t.id}`,
     date: Fe(me(t)),
-    exercise: $e(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg),
+    exercise: Ce(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg),
     kg: t.peak,
     reps: Ee(t),
-    variation: rs(t.exercise),
+    variation: ls(t.exercise),
     at: t.startedAt,
     dur: t.durationS,
-    note: [t.extKg ? `external load ${t.extKg} kg` : "", t.offsetKg ? `offset ${t.offsetKg} kg` : "", t.mode, t.note].filter(Boolean).join(" · ")
+    note: [t.sides ? [t.sides.left ? `L peak ${t.sides.left.peak}` : "", t.sides.right ? `R peak ${t.sides.right.peak}` : ""].filter(Boolean).join(" · ") : "", t.extKg ? `external load ${t.extKg} kg` : "", t.offsetKg ? `offset ${t.offsetKg} kg` : "", t.mode, t.note].filter(Boolean).join(" · ")
   };
 }
-function gs() {
+function ys() {
   const t = Z();
   if (t)
-    for (const e of fn) t.addExercise(e);
+    for (const e of gn) t.addExercise(e);
 }
 let Y = null;
-const gn = /* @__PURE__ */ new Map();
-function ms(t) {
-  gn.get(t)?.();
+const vn = /* @__PURE__ */ new Map();
+function ws(t) {
+  vn.get(t)?.();
 }
 function fe(t) {
   return t.replace(/[&<>"']/g, (e) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[e]);
 }
-function ft(t, e) {
+function gt(t, e) {
   t.classList.add("picker-hidden");
   const n = document.createElement("button");
   n.type = "button", n.className = "picker-btn", t.insertAdjacentElement("afterend", n);
@@ -1445,138 +1476,138 @@ function ft(t, e) {
     const i = t.value;
     n.textContent = i || (e.allOption?.label ?? "Choose…"), n.disabled = t.disabled;
   };
-  return s(), new MutationObserver(s).observe(t, { attributes: !0, childList: !0 }), t.addEventListener("change", s), n.onclick = () => zt(t, e, s), gn.set(t, () => zt(t, e, s)), s;
+  return s(), new MutationObserver(s).observe(t, { attributes: !0, childList: !0 }), t.addEventListener("change", s), n.onclick = () => Yt(t, e, s), vn.set(t, () => Yt(t, e, s)), s;
 }
-function zt(t, e, n) {
+function Yt(t, e, n) {
   Oe();
   const s = document.getElementById("view-force") ?? document.body;
   Y = document.createElement("div"), Y.className = "picker-overlay", Y.innerHTML = `<div class="picker-panel">
     <div class="picker-head"><input type="text" class="picker-search" placeholder="Search exercises…" autocomplete="off" /><button type="button" class="sm ghost picker-close">✕</button></div>
     <div class="picker-list"></div>
   </div>`, s.appendChild(Y);
-  const i = Y.querySelector(".picker-search"), a = Y.querySelector(".picker-list"), o = (d) => {
-    t.value = d, t.dispatchEvent(new Event("change", { bubbles: !0 })), n(), Oe();
+  const i = Y.querySelector(".picker-search"), a = Y.querySelector(".picker-list"), o = (u) => {
+    t.value = u, t.dispatchEvent(new Event("change", { bubbles: !0 })), n(), Oe();
   }, c = () => {
-    const d = i.value.trim().toLowerCase(), u = e.recent().filter((p) => !d || p.toLowerCase().includes(d)), h = e.all().filter((p) => !u.includes(p) && (!d || p.toLowerCase().includes(d))).sort((p, g) => p.localeCompare(g));
+    const u = i.value.trim().toLowerCase(), d = e.recent().filter((p) => !u || p.toLowerCase().includes(u)), h = e.all().filter((p) => !d.includes(p) && (!u || p.toLowerCase().includes(u))).sort((p, y) => p.localeCompare(y));
     let f = "";
-    e.allOption && (!d || e.allOption.label.toLowerCase().includes(d)) && (f += `<button type="button" class="picker-item" data-v="${fe(e.allOption.value)}">${fe(e.allOption.label)}</button>`), u.length && (f += '<div class="picker-group">Recent in Force Lab</div>' + u.map((p) => `<button type="button" class="picker-item" data-v="${fe(p)}">${fe(p)}</button>`).join("")), h.length && (f += `<div class="picker-group">${u.length ? "All exercises" : "Exercises"}</div>` + h.map((p) => `<button type="button" class="picker-item" data-v="${fe(p)}">${fe(p)}</button>`).join(""));
-    const m = i.value.trim();
-    m && e.onCreate && !e.all().some((p) => p.toLowerCase() === m.toLowerCase()) && (f += `<button type="button" class="picker-item picker-create" data-create="1">+ Create "${fe(m)}"</button>`), f || (f = '<div class="picker-group">No match</div>'), a.innerHTML = f, a.querySelectorAll(".picker-item").forEach((p) => {
+    e.allOption && (!u || e.allOption.label.toLowerCase().includes(u)) && (f += `<button type="button" class="picker-item" data-v="${fe(e.allOption.value)}">${fe(e.allOption.label)}</button>`), d.length && (f += '<div class="picker-group">Recent in Force Lab</div>' + d.map((p) => `<button type="button" class="picker-item" data-v="${fe(p)}">${fe(p)}</button>`).join("")), h.length && (f += `<div class="picker-group">${d.length ? "All exercises" : "Exercises"}</div>` + h.map((p) => `<button type="button" class="picker-item" data-v="${fe(p)}">${fe(p)}</button>`).join(""));
+    const g = i.value.trim();
+    g && e.onCreate && !e.all().some((p) => p.toLowerCase() === g.toLowerCase()) && (f += `<button type="button" class="picker-item picker-create" data-create="1">+ Create "${fe(g)}"</button>`), f || (f = '<div class="picker-group">No match</div>'), a.innerHTML = f, a.querySelectorAll(".picker-item").forEach((p) => {
       p.onclick = async () => {
         if (p.dataset.create) {
-          const g = i.value.trim();
-          await e.onCreate(g) && o(g);
+          const y = i.value.trim();
+          await e.onCreate(y) && o(y);
           return;
         }
         o(p.dataset.v);
       };
     });
   };
-  i.oninput = c, i.onkeydown = (d) => {
-    d.key === "Escape" && Oe(), d.key === "Enter" && a.querySelector(".picker-item")?.click();
-  }, Y.querySelector(".picker-close").onclick = Oe, Y.onclick = (d) => {
-    d.target === Y && Oe();
+  i.oninput = c, i.onkeydown = (u) => {
+    u.key === "Escape" && Oe(), u.key === "Enter" && a.querySelector(".picker-item")?.click();
+  }, Y.querySelector(".picker-close").onclick = Oe, Y.onclick = (u) => {
+    u.target === Y && Oe();
   }, c(), setTimeout(() => i.focus(), 50);
 }
 function Oe() {
   Y?.remove(), Y = null;
 }
 const r = (t) => document.getElementById(t);
-let _ = null, ee = null, Xe = 0, L = [], U = [], ue = null, de = 0, te = 0, ye = null, V = !0, Re = localStorage.getItem("ufl.ghostOn") !== "0", Ke = null;
+let F = null, ee = null, Qe = 0, C = [], U = [], ue = null, de = 0, te = 0, ye = null, V = !0, Ae = localStorage.getItem("ufl.ghostOn") !== "0", We = null;
 const Le = (t, e) => localStorage.getItem(t) ?? e;
-let ze = Math.max(1, Number(Le("ufl.calloutEvery", "5"))), bt = Le("ufl.calloutOn", "1") === "1", xt = Le("ufl.secBeep", "0") === "1", St = Le("ufl.secCount", "0") === "1", Ge = null, pt = -1;
-const k = new is(), B = new Zn(), re = new ns(), z = new un(r("chart")), De = r("progressChart"), vs = {
+let Ge = Math.max(1, Number(Le("ufl.calloutEvery", "5"))), St = Le("ufl.calloutOn", "1") === "1", Et = Le("ufl.secBeep", "0") === "1", Lt = Le("ufl.secCount", "0") === "1", Ye = null, mt = -1;
+const $ = new os(), B = new ts(), re = new as(), z = new hn(r("chart")), De = r("progressChart"), bs = {
   countdown: [{ key: "total", label: "seconds", def: 60 }],
   ramp: [{ key: "ramp", label: "ramp s", def: 5 }, { key: "hold", label: "hold s", def: 10 }],
   repeaters: [{ key: "reps", label: "reps", def: 6 }, { key: "hold", label: "on s", def: 10 }, { key: "rest", label: "off s", def: 20 }],
   offset: [{ key: "steady", label: "steady for s", def: 5 }, { key: "tol", label: "± kg", def: 0.5 }]
 };
-let Be = null;
-function ys(t, e) {
-  Be = { active: !0, t0: 0, lo: 0, hi: 0, sum: 0, n: 0, steady: t, tol: e, spoken: -1 }, X("rest", "Hang still…", ""), k.say("Hang from the scale and stay still", !0);
+let qe = null;
+function xs(t, e) {
+  qe = { active: !0, t0: 0, lo: 0, hi: 0, sum: 0, n: 0, steady: t, tol: e, spoken: -1 }, X("rest", "Hang still…", ""), $.say("Hang from the scale and stay still", !0);
 }
-function ws(t) {
-  const e = Be;
+function ks(t) {
+  const e = qe;
   if (!e || !e.active) return;
   const n = Date.now();
   if (e.n === 0 || t < e.lo - e.tol || t > e.hi + e.tol || t < 1) {
     const o = e.n > 0 && (n - e.t0) / 1e3 >= 1;
-    e.t0 = n, e.lo = t, e.hi = t, e.sum = t, e.n = t >= 1 ? 1 : 0, e.spoken = -1, X("rest", t < 1 ? "Hang from the scale…" : "Moved — hold still", ""), o && k.say("Moved. Hold still", !0);
+    e.t0 = n, e.lo = t, e.hi = t, e.sum = t, e.n = t >= 1 ? 1 : 0, e.spoken = -1, X("rest", t < 1 ? "Hang from the scale…" : "Moved — hold still", ""), o && $.say("Moved. Hold still", !0);
     return;
   }
   e.lo = Math.min(e.lo, t), e.hi = Math.max(e.hi, t), e.sum += t, e.n++;
   const s = (n - e.t0) / 1e3, i = Math.max(0, e.steady - s);
   X("rest", `Steady ${t.toFixed(1)} kg`, `${i.toFixed(1)}`);
   const a = Math.ceil(i);
-  if (a !== e.spoken && a > 0 && (e.spoken = a, k.say(String(a), !0), V && W.tick()), s >= e.steady) {
+  if (a !== e.spoken && a > 0 && (e.spoken = a, $.say(String(a), !0), V && W.tick()), s >= e.steady) {
     e.active = !1;
     const o = Math.round(e.sum / e.n * 10) / 10;
-    V && W.go(), k.say(`Offset ${o.toFixed(1)} kilograms?`, !0), confirm(`Steady for ${e.steady}s at ${o.toFixed(1)} kg.
-Use ${o.toFixed(1)} kg as the offset for ${r("exercise").value}?`) ? (r("offsetKg").value = o.toFixed(1), localStorage.setItem(`ufl.offset.${r("exercise").value}`, String(o)), X("rest", `Offset set: ${o.toFixed(1)} kg`, "")) : X("rest", "Offset not changed", ""), mn();
+    V && W.go(), $.say(`Offset ${o.toFixed(1)} kilograms?`, !0), confirm(`Steady for ${e.steady}s at ${o.toFixed(1)} kg.
+Use ${o.toFixed(1)} kg as the offset for ${r("exercise").value}?`) ? (r("offsetKg").value = o.toFixed(1), localStorage.setItem(`ufl.offset.${r("exercise").value}`, String(o)), X("rest", `Offset set: ${o.toFixed(1)} kg`, "")) : X("rest", "Offset not changed", ""), yn();
   }
 }
-function mn() {
-  Be = null, r("btnStop").classList.add("hidden"), r("btnStart").classList.remove("hidden"), Ce(!1);
+function yn() {
+  qe = null, r("btnStop").classList.add("hidden"), r("btnStart").classList.remove("hidden"), $e(!1);
 }
-function Gt() {
+function Jt() {
   const t = r("repStart").value || "35", e = r("repEnd").value || "20", n = r("repMinS").value || "0.6", s = r("repRef").value, i = r("repStart").value || r("repEnd").value || r("repMinS").value || s !== "set";
   r("repDetSummary").textContent = `${t} % / ${e} % / ${n} s · of ${s === "best" ? "best" : s === "last" ? "last set" : "set peak"}${i ? "" : " (default)"}`;
 }
-function bs(t) {
+function Ss(t) {
   const e = (o) => {
     const c = Number(r(o).value);
     return c > 0 ? c : void 0;
   }, n = r("repRef").value, s = t.reduce((o, c) => Math.max(o, c.peak), 0), i = t.length ? t[t.length - 1] : null, a = n === "best" ? s : n === "last" ? i?.peak ?? 0 : 0;
-  Qn({ startPct: e("repStart"), endPct: e("repEnd"), minS: e("repMinS"), refKg: a > 0 ? a : void 0 });
+  ns({ startPct: e("repStart"), endPct: e("repEnd"), minS: e("repMinS"), refKg: a > 0 ? a : void 0 });
 }
-function Ze() {
+function et() {
   const t = r("handle").value;
   return t === "__custom" ? "" : t;
 }
 function Ne() {
   return Math.max(1, Math.floor(Number(r("links").value) || 1));
 }
-let vn = 0;
-function Qe() {
+let wn = 0;
+function Be() {
   return Math.max(0, Math.round((Number(r("offsetKg").value) || 0) * 10) / 10);
 }
-function et() {
+function tt() {
   return Math.max(0, Math.round((Number(r("extKg").value) || 0) * 2) / 2);
 }
 function pe() {
   const t = r("exercise").value || "Choose exercise", e = r("side").value, n = r("protocol").value, s = r("contraction").value;
-  r("hdrExName").textContent = r("exercise").value ? $e(t, e, s, Ze(), Ne(), et()) : t, r("hdrExMeta").textContent = n;
+  r("hdrExName").textContent = r("exercise").value ? Ce(t, e, s, et(), Ne(), tt()) : t, r("hdrExMeta").textContent = n;
 }
-async function xs(t, e) {
+async function Es(t, e) {
   const n = Z();
   if (n) {
     if (!n.renameExercise(t, e)) return;
-    L = n.exerciseNames();
+    C = n.exerciseNames();
   } else
-    await yn(t, e), L = await I.exercises();
-  he(), ne(), se(), await T();
+    await bn(t, e), C = await I.exercises();
+  he(), ne(), se(), await R();
 }
-async function yn(t, e) {
+async function bn(t, e) {
   await I.renameExercise(t, e), U = await I.sets(), r("exercise").value === t && (he(), r("exercise").value = e);
 }
-async function Ss() {
-  gs(), L = Z()?.exerciseNames() ?? await I.exercises(), U = await I.sets(), he(), bn(), await T(), se(), ne(), As(), Pn(), k.enabled = r("voiceOn").checked;
+async function Ls() {
+  ys(), C = Z()?.exerciseNames() ?? await I.exercises(), U = await I.sets(), he(), kn(), await R(), se(), ne(), _s(), Dn(), $.enabled = r("voiceOn").checked;
 }
-function gt() {
+function vt() {
   const t = /* @__PURE__ */ new Map();
   for (const e of U) t.set(e.exercise, Math.max(t.get(e.exercise) ?? 0, e.startedAt));
-  for (const e of Object.keys(wn)) {
+  for (const e of Object.keys(xn)) {
     const n = e.split("|")[0];
     t.has(n) || t.set(n, 0);
   }
-  return [...t.entries()].filter(([e]) => L.includes(e)).sort((e, n) => n[1] - e[1]).map(([e]) => e);
+  return [...t.entries()].filter(([e]) => C.includes(e)).sort((e, n) => n[1] - e[1]).map(([e]) => e);
 }
-let wn = {};
-async function Yt(t) {
+let xn = {};
+async function Xt(t) {
   if (t = t.trim(), !t) return !1;
-  if (!L.includes(t)) {
+  if (!C.includes(t)) {
     const e = Z();
-    e ? (e.addExercise(t), L = e.exerciseNames()) : (L.push(t), await I.saveExercises(L));
+    e ? (e.addExercise(t), C = e.exerciseNames()) : (C.push(t), await I.saveExercises(C));
   }
   return he(), ne(), !0;
 }
@@ -1584,70 +1615,70 @@ function he() {
   setTimeout(pe, 0);
   for (const n of ["exercise", "maxExercise"]) {
     const s = r(n), i = s.value;
-    s.innerHTML = L.map((a) => `<option>${$(a)}</option>`).join(""), i && L.includes(i) && (s.value = i);
+    s.innerHTML = C.map((a) => `<option>${O(a)}</option>`).join(""), i && C.includes(i) && (s.value = i);
   }
   const t = r("histExercise"), e = t.value;
-  t.innerHTML = '<option value="">All</option>' + L.map((n) => `<option>${$(n)}</option>`).join(""), t.value = e;
+  t.innerHTML = '<option value="">All</option>' + C.map((n) => `<option>${O(n)}</option>`).join(""), t.value = e;
 }
-function bn() {
+function kn() {
   const t = r("protocol").value, e = r("params"), n = JSON.parse(localStorage.getItem(`ufl.params.${t}`) ?? "{}");
-  e.innerHTML = (vs[t] ?? []).map((s) => `<label>${s.label}<input type="number" data-k="${s.key}" value="${n[s.key] ?? s.def}" min="${s.key === "tol" ? 0.1 : 1}" step="${s.key === "tol" ? 0.1 : 1}" /></label>`).join(""), e.querySelectorAll("input").forEach((s) => s.oninput = () => {
-    localStorage.setItem(`ufl.params.${t}`, JSON.stringify(we())), r("protocolHelp").textContent = _e(t, we()).describe;
-  }), r("protocolHelp").textContent = _e(t, we()).describe;
+  e.innerHTML = (bs[t] ?? []).map((s) => `<label>${s.label}<input type="number" data-k="${s.key}" value="${n[s.key] ?? s.def}" min="${s.key === "tol" ? 0.1 : 1}" step="${s.key === "tol" ? 0.1 : 1}" /></label>`).join(""), e.querySelectorAll("input").forEach((s) => s.oninput = () => {
+    localStorage.setItem(`ufl.params.${t}`, JSON.stringify(we())), r("protocolHelp").textContent = Ie(t, we()).describe;
+  }), r("protocolHelp").textContent = Ie(t, we()).describe;
 }
 function we() {
   const t = {};
   return r("params").querySelectorAll("input").forEach((e) => t[e.dataset.k] = Number(e.value) || (e.dataset.k === "tol" ? 0.5 : 1)), t;
 }
-async function T() {
-  const t = r("exercise").value, e = r("side").value, n = r("contraction").value, s = Ze(), i = Ne(), a = et(), o = U.filter((h) => on(h, t, e, n, s, i, a));
+async function R() {
+  const t = r("exercise").value, e = r("side").value, n = r("contraction").value, s = et(), i = Ne(), a = tt(), o = U.filter((h) => ln(h, t, e, n, s, i, a));
   ue = o.length ? o[o.length - 1] : null, de = o.reduce((h, f) => Math.max(h, f.output), 0);
   const c = await I.maxes();
-  wn = c;
-  const d = o.reduce((h, f) => Math.max(h, f.peak), 0), u = r("zoneRef").value;
-  if (te = u === "last" ? ue?.peak ?? 0 : u === "maxtest" ? c[ke(t, e, n, s, i, a)]?.kg ?? 0 : Math.max(c[ke(t, e, n, s, i, a)]?.kg ?? 0, d), bs(o), !B.recording) {
-    const h = o.reduce((f, m) => Math.max(f, m.peak), 0);
-    r("sPeak").textContent = ue ? A(ue.peak) : "–", r("dPeak").innerHTML = ue ? `<span class="muted">last · best ${A(h)} kg</span>` : '<span class="muted">no previous set</span>';
+  xn = c;
+  const u = o.reduce((h, f) => Math.max(h, f.peak), 0), d = r("zoneRef").value;
+  if (te = d === "last" ? ue?.peak ?? 0 : d === "maxtest" ? c[Se(t, e, n, s, i, a)]?.kg ?? 0 : Math.max(c[Se(t, e, n, s, i, a)]?.kg ?? 0, u), Ss(o), !B.recording) {
+    const h = o.reduce((f, g) => Math.max(f, g.peak), 0);
+    r("sPeak").textContent = ue ? P(ue.peak) : "–", r("dPeak").innerHTML = ue ? `<span class="muted">last · best ${P(h)} kg</span>` : '<span class="muted">no previous set</span>';
   }
-  r("zoneMax").textContent = te ? `(${u === "last" ? "last" : u === "maxtest" ? "max test" : "best"} ${te.toFixed(1)} kg → ${Ye().lo.toFixed(1)}–${Ye().hi.toFixed(1)} kg)` : u === "maxtest" ? "(no Max test for this exercise yet)" : "(no previous set for this exercise yet)", r("sGoal").textContent = de ? A(de) : "–", z.opts.ghost = Re ? ue?.samples ?? null : null, z.opts.zone = $t() ? Ye() : null, B.recording || (z.opts.marks = []);
+  r("zoneMax").textContent = te ? `(${d === "last" ? "last" : d === "maxtest" ? "max test" : "best"} ${te.toFixed(1)} kg → ${Je().lo.toFixed(1)}–${Je().hi.toFixed(1)} kg)` : d === "maxtest" ? "(no Max test for this exercise yet)" : "(no previous set for this exercise yet)", r("sGoal").textContent = de ? P(de) : "–", z.opts.ghost = Ae ? ue?.samples ?? null : null, z.opts.zone = Ot() ? Je() : null, B.recording || (z.opts.marks = []);
 }
-function $t() {
+function Ot() {
   return r("zoneOn").checked && te > 0;
 }
-function Ye() {
+function Je() {
   const t = Number(r("zoneLo").value) / 100 * te, e = Number(r("zoneHi").value) / 100 * te;
   return { lo: Math.min(t, e), hi: Math.max(t, e) };
 }
-async function kt(t) {
-  _ && await _.stop(), _ = t, t.onStatus(Ie), t.onSample((e) => {
-    if (vn = e.kg, Be?.active) {
-      ws(e.kg);
+async function $t(t) {
+  F && await F.stop(), F = t, t.onStatus(_e), t.onSample((e) => {
+    if (wn = e.kg, qe?.active) {
+      ks(e.kg);
       return;
     }
-    const n = Qe(), s = e.kg - n, i = n ? { ...e, kg: s } : e;
-    Xe = i.kg, J === "live" && (r("statusKg").textContent = n ? `${s.toFixed(1)} kg (raw ${e.kg.toFixed(1)})` : `${i.kg.toFixed(1)} kg`), B.push(i), ks(Math.max(0, i.kg));
+    const n = Be(), s = e.kg - n, i = n ? { ...e, kg: s } : e;
+    Qe = i.kg, J === "live" && (r("statusKg").textContent = n ? `${s.toFixed(1)} kg (raw ${e.kg.toFixed(1)})` : `${i.kg.toFixed(1)} kg`), B.push(i), $s(Math.max(0, i.kg));
   });
   try {
     await t.start(), r("btnTare").disabled = !1, r("btnStart").disabled = !1;
   } catch (e) {
-    Ie("error"), r("statusText").textContent = e.message, alert("Connect failed: " + e.message);
+    _e("error"), r("statusText").textContent = e.message, alert("Connect failed: " + e.message);
   }
 }
 let J = "idle";
-function xn() {
+function Sn() {
   return localStorage.getItem("ufl.keepAwake") !== "0";
 }
-function Sn() {
+function En() {
   if (!j.isNativePlatform()) return;
-  (xn() && (J === "live" || J === "scanning" || J === "lost") ? Wt.keepAwake() : Wt.allowSleep()).catch(() => {
+  (Sn() && (J === "live" || J === "scanning" || J === "lost") ? Gt.keepAwake() : Gt.allowSleep()).catch(() => {
   });
 }
-function Ie(t) {
-  J = t, Sn(), r("statusDot").className = `dot ${t}`, r("statusPill").className = `pill ${t}`;
+function _e(t) {
+  J = t, En(), r("statusDot").className = `dot ${t}`, r("statusPill").className = `pill ${t}`;
   const e = {
     idle: "Not connected",
     scanning: "Listening…",
-    live: _ instanceof ge && _.activeName ? nt(_.activeName) : "",
+    live: F instanceof ge && F.activeName ? st(F.activeName) : "",
     lost: "Lost — retrying…",
     error: "Error"
   };
@@ -1655,19 +1686,19 @@ function Ie(t) {
   const n = r("btnConnect");
   n.textContent = t === "live" || t === "scanning" ? "Disconnect" : "Connect scale";
 }
-function kn() {
+function Ln() {
   return localStorage.getItem("ufl.autoConnect") !== "0";
 }
-let tt = !1, Et = !1, mt = !1;
-function Lt() {
-  if (!kn() || !j.isNativePlatform() || _ instanceof ge || ee || Et || tt && J === "error") return;
-  tt = !0;
+let nt = !1, Ct = !1, yt = !1;
+function Pt() {
+  if (!Ln() || !j.isNativePlatform() || F instanceof ge || ee || Ct || nt && J === "error") return;
+  nt = !0;
   const t = new ge();
-  t.onSeen = () => Dn(t), r("simPanel").classList.add("hidden"), kt(t);
+  t.onSeen = () => Mn(t), r("simPanel").classList.add("hidden"), $t(t);
 }
-let Jt = 0;
-function ks(t) {
-  if (!B.recording || !$t()) {
+let Zt = 0;
+function $s(t) {
+  if (!B.recording || !Ot()) {
     ye = null;
     return;
   }
@@ -1676,137 +1707,143 @@ function ks(t) {
     ye = null;
     return;
   }
-  const n = Ye(), s = t >= n.lo && t <= n.hi, i = r("phaseBanner");
-  s && ye !== "in" && (ye = "in", i.classList.add("inzone"), i.classList.remove("outzone"), k.say("in zone")), !s && ye !== "out" && (ye = "out", i.classList.add("outzone"), i.classList.remove("inzone"), t > 2 && k.say(t < n.lo ? "more" : "ease off"), V && t > 2 && Date.now() - Jt > 1500 && (W.outZone(), Jt = Date.now()));
+  const n = Je(), s = t >= n.lo && t <= n.hi, i = r("phaseBanner");
+  s && ye !== "in" && (ye = "in", i.classList.add("inzone"), i.classList.remove("outzone"), $.say("in zone")), !s && ye !== "out" && (ye = "out", i.classList.add("outzone"), i.classList.remove("inzone"), t > 2 && $.say(t < n.lo ? "more" : "ease off"), V && t > 2 && Date.now() - Zt > 1500 && (W.outZone(), Zt = Date.now()));
 }
-let Pt = null, be = null;
-function Es() {
+let Dt = null, be = null;
+function Cs() {
   const t = Math.max(0, Math.floor(Number(r("preCount").value) || 0));
   if (!t || r("protocol").value === "offset") {
-    Xt();
+    Qt();
     return;
   }
-  k.unlock(), r("btnStart").classList.add("hidden"), r("btnStop").classList.remove("hidden"), r("btnStop").textContent = "Cancel", Ce(!0);
+  $.unlock(), r("btnStart").classList.add("hidden"), r("btnStop").classList.remove("hidden"), r("btnStop").textContent = "Cancel", $e(!0);
   let e = t;
   const n = () => {
-    X("rest", "Get ready", String(e)), e > 0 && (k.say(String(e), !0), V && W.tick());
+    X("rest", "Get ready", String(e)), e > 0 && ($.say(String(e), !0), V && W.tick());
   };
   n(), be = setInterval(() => {
     if (e--, e <= 0) {
-      clearInterval(be), be = null, r("btnStop").textContent = "Stop", Xt();
+      clearInterval(be), be = null, r("btnStop").textContent = "Stop", Qt();
       return;
     }
     n();
   }, 1e3);
 }
-function Ls() {
-  return be ? (clearInterval(be), be = null, r("btnStop").textContent = "Stop", r("btnStop").classList.add("hidden"), r("btnStart").classList.remove("hidden"), Ce(!1), X("rest", "Ready", ""), !0) : !1;
+function Ps() {
+  return be ? (clearInterval(be), be = null, r("btnStop").textContent = "Stop", r("btnStop").classList.add("hidden"), r("btnStart").classList.remove("hidden"), $e(!1), X("rest", "Ready", ""), !0) : !1;
 }
-function Xt() {
-  Pt = null;
+function Qt() {
+  Dt = null;
   const t = r("protocol").value;
   if (t === "offset") {
-    if (!_) {
+    if (!F) {
       alert("Connect the scale (or the simulator) first.");
       return;
     }
     const s = we();
-    r("summary").classList.add("hidden"), r("btnStart").classList.add("hidden"), r("btnStop").classList.remove("hidden"), Ce(!0), ys(Math.max(1, s.steady || 5), Math.max(0.1, s.tol || 1));
+    r("summary").classList.add("hidden"), r("btnStart").classList.add("hidden"), r("btnStop").classList.remove("hidden"), $e(!0), xs(Math.max(1, s.steady || 5), Math.max(0.1, s.tol || 1));
     return;
   }
-  const e = _e(t, we());
-  r("summary").classList.add("hidden"), B.start(), k.unlock(), Ps(), z.opts.marks = [], z.opts.peaks = [];
-  const n = e.phases.length ? dn(e).reduce((s, i) => s + i.seconds, 0) : 60;
-  z.opts.windowS = Math.max(10, Math.ceil(n / 10) * 10), r("btnStart").classList.add("hidden"), r("btnStop").classList.remove("hidden"), Ce(!0), e.phases.length ? (re.onPhase = Cs, re.onTick = $s, re.onDone = () => En(), re.start(e)) : (X("work", "Free set — go", ""), k.say("Go", !0), V && W.go());
+  const e = Ie(t, we());
+  r("summary").classList.add("hidden"), B.start(), $.unlock(), Ts(), z.opts.marks = [], z.opts.peaks = [];
+  const n = e.phases.length ? fn(e).reduce((s, i) => s + i.seconds, 0) : 60;
+  z.opts.windowS = Math.max(10, Math.ceil(n / 10) * 10), r("btnStart").classList.add("hidden"), r("btnStop").classList.remove("hidden"), $e(!0), e.phases.length ? (re.onPhase = Os, re.onTick = Ds, re.onDone = () => $n(), re.start(e)) : (X("work", "Free set — go", ""), $.say("Go", !0), V && W.go());
 }
-function Cs(t, e, n) {
-  X(t.cue, t.name, t.seconds.toFixed(0)), t.cue === "work" ? (V && W.go(), k.say(t.name.replace(/\d+\/\d+/, ""), !0), z.opts.marks.push(B.elapsed())) : t.cue === "ramp" ? (V && W.go(), k.say("Build up", !0)) : (e > 0 && V && W.rest(), e > 0 && k.say(e === n - 1 ? "Done" : "Rest", !0));
+function Os(t, e, n) {
+  X(t.cue, t.name, t.seconds.toFixed(0)), t.cue === "work" ? (V && W.go(), $.say(t.name.replace(/\d+\/\d+/, ""), !0), z.opts.marks.push(B.elapsed())) : t.cue === "ramp" ? (V && W.go(), $.say("Build up", !0)) : (e > 0 && V && W.rest(), e > 0 && $.say(e === n - 1 ? "Done" : "Rest", !0));
 }
-let Zt = -1;
-function $s(t, e) {
+let en = -1;
+function Ds(t, e) {
   r("phaseTime").textContent = t.toFixed(t < 10 ? 1 : 0);
   const n = Math.ceil(t);
-  n !== Zt && (Zt = n, n <= 3 && n > 0 && V && W.tick());
+  n !== en && (en = n, n <= 3 && n > 0 && V && W.tick());
 }
-async function En() {
-  if (Ls()) return;
-  if (Be) {
-    mn(), X("rest", "Offset capture cancelled", "");
+async function $n() {
+  if (Ps()) return;
+  if (qe) {
+    yn(), X("rest", "Offset capture cancelled", "");
     return;
   }
-  re.stop(), Ln();
-  const t = r("exercise").value, e = r("side").value, n = r("protocol").value, s = r("contraction").value, i = B.finish({ exercise: t, side: e, mode: n, contraction: s, handle: Ze(), links: Ne(), extKg: et(), offsetKg: Qe() });
-  i && i.manualReps === void 0 && (i.reps?.length ?? 0) >= 2 && (i.manualReps = i.reps.length), Pt = i, r("btnStop").classList.add("hidden"), r("btnStart").classList.remove("hidden"), Ce(!1), X("idle", "Done", "—"), V && W.done(), i && (n === "maxtest" && i.peak > 0 && (await I.setMax(ke(t, e, s, Ze(), Ne(), et()), i.peak), k.say(`New max ${i.peak.toFixed(0)} kilos`, !0)), await I.saveSet(i), U.push(i), Z()?.upsertForceSet(pn(i)), await Os(i), await T(), se(), ne());
+  re.stop(), Cn();
+  const t = r("exercise").value, e = r("side").value, n = r("protocol").value, s = r("contraction").value, i = B.finish({ exercise: t, side: e, mode: n, contraction: s, handle: et(), links: Ne(), extKg: tt(), offsetKg: Be() });
+  i && i.manualReps === void 0 && (i.reps?.length ?? 0) >= 2 && (i.manualReps = i.reps.length), Dt = i, r("btnStop").classList.add("hidden"), r("btnStart").classList.remove("hidden"), $e(!1), X("idle", "Done", "—"), V && W.done(), i && (n === "maxtest" && i.peak > 0 && (await I.setMax(Se(t, e, s, et(), Ne(), tt()), i.peak), $.say(`New max ${i.peak.toFixed(0)} kilos`, !0)), await I.saveSet(i), U.push(i), Z()?.upsertForceSet(mn(i)), await Ms(i), await R(), se(), ne());
 }
-function Ps() {
-  Ln(), pt = -1, Ge = setInterval(() => {
+function Ts() {
+  Cn(), mt = -1, Ye = setInterval(() => {
     if (!B.recording) return;
     const t = Math.floor(B.elapsed());
-    if (t === pt || t === 0) return;
-    pt = t;
+    if (t === mt || t === 0) return;
+    mt = t;
     const e = re.running ? re.current() : null;
     if (e && e.cue !== "work") return;
-    const n = bt && !$t() && t % ze === 0;
-    (xt && V || n && V) && W.tick();
+    const n = St && !Ot() && t % Ge === 0;
+    (Et && V || n && V) && W.tick();
     const s = [];
-    St && s.push(as(t)), n && s.push(Xe.toFixed(0)), s.length && (!n && k.speaking() || k.say(s.join(", "), n, !0));
+    Lt && s.push(cs(t)), n && s.push(Qe.toFixed(0)), s.length && (!n && $.speaking() || $.say(s.join(", "), n, !0));
   }, 100);
 }
-function Ln() {
-  Ge && clearInterval(Ge), Ge = null;
+function Cn() {
+  Ye && clearInterval(Ye), Ye = null;
 }
-function Ce(t) {
+function $e(t) {
   for (const e of ["exercise", "side", "protocol", "contraction", "handle", "links", "extKg", "offsetKg", "preCount"]) r(e).disabled = t;
 }
 function X(t, e, n) {
   const s = r("phaseBanner");
   s.className = `banner ${t}`, r("phaseName").textContent = e, r("phaseTime").textContent = n;
 }
-async function Os(t) {
+async function Ms(t) {
   const e = ue, n = await I.maxes(), s = t.side === "left" ? "right" : t.side === "right" ? "left" : null, i = [];
-  t.extKg && i.push(R("External load", `+${t.extKg} kg (not measured by the scale)`)), t.offsetKg && i.push(R("Offset", `−${t.offsetKg} kg subtracted from every reading`)), t.low !== void 0 && t.low < 0 && i.push(R("Lowest reading", `${t.low.toFixed(1)} kg — the other arm carried ${(-t.low).toFixed(1)} kg more than the offset`)), i.push(R("Duration", `${t.durationS.toFixed(1)} s`)), i.push(R("Peak force", `${A(t.peak)} kg`, xe(t.peak, e?.peak))), i.push(R("Intensity (avg)", `${A(t.avg)} kg`, xe(t.avg, e?.avg))), i.push(R("Output (kg·s)", A(t.output), xe(t.output, e?.output))), i.push(R("Inroad", `${t.inroad.toFixed(0)}%`, t.inroad >= 30 ? '<span class="badge good">deep fatigue</span>' : t.inroad >= 15 ? '<span class="badge">moderate</span>' : '<span class="badge warn">shallow — stopped early?</span>')), de && i.push(R("vs. best output", `${(t.output / de * 100).toFixed(0)}%`, t.output > de ? '<span class="badge good">new best</span>' : "")), te && i.push(R("Peak as % of max", `${(t.peak / te * 100).toFixed(0)}%`));
+  t.extKg && i.push(_("External load", `+${t.extKg} kg (not measured by the scale)`)), t.offsetKg && i.push(_("Offset", `−${t.offsetKg} kg subtracted from every reading`)), t.low !== void 0 && t.low < 0 && i.push(_("Lowest reading", `${t.low.toFixed(1)} kg — the other arm carried ${(-t.low).toFixed(1)} kg more than the offset`)), i.push(_("Duration", `${t.durationS.toFixed(1)} s`)), i.push(_("Peak force", `${P(t.peak)} kg`, xe(t.peak, e?.peak))), i.push(_("Intensity (avg)", `${P(t.avg)} kg`, xe(t.avg, e?.avg))), i.push(_("Output (kg·s)", P(t.output), xe(t.output, e?.output))), i.push(_("Inroad", `${t.inroad.toFixed(0)}%`, t.inroad >= 30 ? '<span class="badge good">deep fatigue</span>' : t.inroad >= 15 ? '<span class="badge">moderate</span>' : '<span class="badge warn">shallow — stopped early?</span>')), de && i.push(_("vs. best output", `${(t.output / de * 100).toFixed(0)}%`, t.output > de ? '<span class="badge good">new best</span>' : "")), te && i.push(_("Peak as % of max", `${(t.peak / te * 100).toFixed(0)}%`));
   let a = "";
   if (t.reps && t.reps.length) {
-    const d = Math.max(...t.reps.map((h) => h.peak));
-    a = `<div class="muted" style="margin-top:8px">Reps: ${t.reps.length} · first ${A(t.reps[0].peak)} → last ${A(t.reps[t.reps.length - 1].peak)} kg · avg rep ${(t.reps.reduce((h, f) => h + f.durationS, 0) / t.reps.length).toFixed(1)} s</div>
-      <div class="repbars">${t.reps.map((h) => `<div style="height:${Math.max(4, h.peak / d * 100)}%"><span>${h.peak.toFixed(0)}</span></div>`).join("")}</div>`;
-    const u = t.mode === "critical" ? es(t.reps) : null;
-    u && (a += R("Critical force", `${A(u)} kg${te ? ` (${(u / te * 100).toFixed(0)}% of max)` : ""}`));
+    const u = Math.max(...t.reps.map((h) => h.peak));
+    if (a = `<div class="muted" style="margin-top:8px">Reps: ${t.reps.length} · first ${P(t.reps[0].peak)} → last ${P(t.reps[t.reps.length - 1].peak)} kg · avg rep ${(t.reps.reduce((h, f) => h + f.durationS, 0) / t.reps.length).toFixed(1)} s</div>
+      <div class="repbars">${t.reps.map((h) => `<div style="height:${Math.max(4, h.peak / u * 100)}%${h.side === "left" ? ";opacity:.75" : ""}"><span>${h.side ? h.side[0].toUpperCase() + " " : ""}${h.peak.toFixed(0)}</span></div>`).join("")}</div>`, t.sides && (t.sides.left || t.sides.right)) {
+      const h = (f, g) => g ? _(f, `${g.reps} rep${g.reps === 1 ? "" : "s"} · peak <b>${P(g.peak)}</b> kg · avg ${P(g.avg)} · output ${P(g.output)}`) : "";
+      if (a += '<div class="muted" style="margin-top:8px">Per side</div>' + h("Left", t.sides.left) + h("Right", t.sides.right), t.sides.left && t.sides.right) {
+        const f = t.sides.left.peak, g = t.sides.right.peak, p = (Math.abs(f - g) / Math.max(f, g) * 100).toFixed(0);
+        a += _("Left/right gap (this set)", `${p}% (L ${P(f)} / R ${P(g)})`, Number(p) > 10 ? '<span class="badge warn">asymmetry</span>' : '<span class="badge good">balanced</span>');
+      }
+    }
+    const d = t.mode === "critical" ? ss(t.reps) : null;
+    d && (a += _("Critical force", `${P(d)} kg${te ? ` (${(d / te * 100).toFixed(0)}% of max)` : ""}`));
   }
   let o = "";
   if (s) {
-    const d = (f) => U.filter((m) => on(m, t.exercise, f, t.contraction, t.handle, t.links, t.extKg)).reduce((m, p) => Math.max(m, p.peak), 0), u = Math.max(n[ke(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg)]?.kg ?? 0, d(t.side)) || void 0, h = Math.max(n[ke(t.exercise, s, t.contraction, t.handle, t.links, t.extKg)]?.kg ?? 0, d(s)) || void 0;
-    if (u && h) {
-      const f = (Math.abs(u - h) / Math.max(u, h) * 100).toFixed(0);
-      o = R("Left/right gap", `${f}% (L ${A(t.side === "left" ? u : h)} / R ${A(t.side === "left" ? h : u)})`, Number(f) > 10 ? '<span class="badge warn">asymmetry</span>' : '<span class="badge good">balanced</span>');
+    const u = (f) => U.filter((g) => ln(g, t.exercise, f, t.contraction, t.handle, t.links, t.extKg)).reduce((g, p) => Math.max(g, p.peak), 0), d = Math.max(n[Se(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg)]?.kg ?? 0, u(t.side)) || void 0, h = Math.max(n[Se(t.exercise, s, t.contraction, t.handle, t.links, t.extKg)]?.kg ?? 0, u(s)) || void 0;
+    if (d && h) {
+      const f = (Math.abs(d - h) / Math.max(d, h) * 100).toFixed(0);
+      o = _("Left/right gap", `${f}% (L ${P(t.side === "left" ? d : h)} / R ${P(t.side === "left" ? h : d)})`, Number(f) > 10 ? '<span class="badge warn">asymmetry</span>' : '<span class="badge good">balanced</span>');
     }
   }
   const c = r("summary");
-  c.innerHTML = `<h4>${$($e(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg))} · ${t.mode}</h4>${i.join("")}${o}${a}
-    ${Cn(t, "sum")}`, c.classList.remove("hidden"), $n(t, "sum", async () => {
-    await T(), se();
+  c.innerHTML = `<h4>${O(Ce(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg))} · ${t.mode}</h4>${i.join("")}${o}${a}
+    ${Pn(t, "sum")}`, c.classList.remove("hidden"), On(t, "sum", async () => {
+    await R(), se();
   });
 }
-function Cn(t, e) {
+function Pn(t, e) {
   const n = Fe(me(t));
   return `<div class="editor">
       <label>Reps <input type="number" id="${e}Reps" min="1" step="1" inputmode="numeric" placeholder="1" value="${t.manualReps ?? ""}" /></label>
       <label>Date performed <input type="date" id="${e}Date" value="${n}" max="${Fe(Date.now())}" /></label>
-      <label class="grow">Note <input type="text" id="${e}Note" placeholder="optional" value="${$(t.note ?? "")}" /></label>
+      <label class="grow">Note <input type="text" id="${e}Note" placeholder="optional" value="${O(t.note ?? "")}" /></label>
       <button class="sm primary" id="${e}Save" type="button">Save</button>
       <span class="muted" id="${e}Msg">${t.reps?.length ? `auto-detected ${t.reps.length} — change it if that's wrong` : "blank reps = 1"}</span>
     </div>`;
 }
-function $n(t, e, n) {
+function On(t, e, n) {
   const s = async () => {
     const i = Number(r(`${e}Reps`).value);
     t.manualReps = i > 0 ? Math.round(i) : void 0;
     const a = r(`${e}Date`).value;
     if (a) {
-      const [c, d, u] = a.split("-").map(Number), h = new Date(t.startedAt);
-      t.performedAt = new Date(c, d - 1, u, h.getHours(), h.getMinutes(), h.getSeconds()).getTime();
+      const [c, u, d] = a.split("-").map(Number), h = new Date(t.startedAt);
+      t.performedAt = new Date(c, u - 1, d, h.getHours(), h.getMinutes(), h.getSeconds()).getTime();
     }
-    t.note = r(`${e}Note`).value.trim() || void 0, await I.updateSet(t), Z()?.upsertForceSet(pn(t));
+    t.note = r(`${e}Note`).value.trim() || void 0, await I.updateSet(t), Z()?.upsertForceSet(mn(t));
     const o = U.findIndex((c) => c.id === t.id);
     o >= 0 && (U[o] = t), r(`${e}Msg`).textContent = `saved · ${Ee(t)} rep${Ee(t) === 1 ? "" : "s"} · ${Fe(me(t))}`, await n();
   };
@@ -1815,7 +1852,7 @@ function $n(t, e, n) {
     a.key === "Enter" && s();
   };
 }
-function R(t, e, n = "") {
+function _(t, e, n = "") {
   return `<div class="fl-line"><span>${t}</span><span>${e} ${n}</span></div>`;
 }
 function xe(t, e) {
@@ -1823,56 +1860,56 @@ function xe(t, e) {
   const n = (t - e) / e * 100;
   return `<span class="${n >= 0 ? "fl-d up" : "fl-d down"}">${n >= 0 ? "+" : ""}${n.toFixed(1)}%</span>`;
 }
-function Pn() {
-  const t = B.current(), e = B.recording ? B.elapsed() : Pt?.durationS ?? B.elapsed();
-  if (r("liveKg").textContent = Xe.toFixed(1), r("elapsed").textContent = Tn(e), z.draw(t, e, Xe), B.recording && t.length > 2) {
-    const n = cn(t);
-    r("sPeak").textContent = A(n.peak), r("sAvg").textContent = A(n.avg), r("sOut").textContent = A(n.output), r("sInroad").textContent = `${n.inroad.toFixed(0)}%`;
+function Dn() {
+  const t = B.current(), e = B.recording ? B.elapsed() : Dt?.durationS ?? B.elapsed();
+  if (r("liveKg").textContent = Qe.toFixed(1), r("elapsed").textContent = Rn(e), z.draw(t, e, Qe), B.recording && t.length > 2) {
+    const n = un(t);
+    r("sPeak").textContent = P(n.peak), r("sAvg").textContent = P(n.avg), r("sOut").textContent = P(n.output), r("sInroad").textContent = `${n.inroad.toFixed(0)}%`;
     const s = ue;
     r("dPeak").innerHTML = n.low < 0 ? `<span class="muted">low ${n.low.toFixed(1)} kg</span> ${xe(n.peak, s?.peak)}` : xe(n.peak, s?.peak), r("dAvg").innerHTML = xe(n.avg, s?.avg), r("dOut").innerHTML = de ? `<span class="muted">${(n.output / de * 100).toFixed(0)}% of goal</span>` : "";
-    const i = Ct(t);
-    z.opts.peaks = i.map((a) => ({ t: a.peakT ?? a.startS, kg: a.peak })), r("sReps").textContent = i.length ? String(i.length) : "–", r("dReps").textContent = i.length ? `last ${i[i.length - 1].peak.toFixed(0)} kg` : "";
+    const i = r("side").value, o = bt(Xe(t, void 0, { bipolar: (i === "altLR" || i === "altRL") && Be() > 0 }), i);
+    z.opts.peaks = o.map((c) => ({ t: c.peakT ?? c.startS, kg: c.peak * (c.sign ?? 1) })), r("sReps").textContent = o.length ? String(o.length) : "–", r("dReps").textContent = o.length ? `last ${o[o.length - 1].peak.toFixed(0)} kg` : "";
   }
-  requestAnimationFrame(Pn);
+  requestAnimationFrame(Dn);
 }
 let Te = null;
 function se() {
   const t = r("histExercise").value, e = U.filter((n) => !t || n.exercise === t).slice().sort((n, s) => me(s) - me(n) || s.startedAt - n.startedAt);
   r("histBody").innerHTML = e.map((n) => `<tr data-id="${n.id}" class="${Te?.id === n.id ? "sel" : ""}">
       <td>${new Date(me(n)).toLocaleDateString(void 0, { month: "short", day: "numeric" })}</td>
-      <td>${$($e(n.exercise, n.side, n.contraction, n.handle, n.links, n.extKg))}</td>
-      <td>${n.mode}</td><td>${Ee(n)}</td><td>${Tn(n.durationS)}</td><td>${A(n.peak)}</td><td>${A(n.avg)}</td><td>${A(n.output)}</td><td>${n.inroad.toFixed(0)}%</td>
+      <td>${O(Ce(n.exercise, n.side, n.contraction, n.handle, n.links, n.extKg))}</td>
+      <td>${n.mode}</td><td>${Ee(n)}</td><td>${Rn(n.durationS)}</td><td>${P(n.peak)}</td><td>${P(n.avg)}</td><td>${P(n.output)}</td><td>${n.inroad.toFixed(0)}%</td>
       <td><button data-del="${n.id}">✕</button></td></tr>`).join("") || '<tr><td colspan="10" class="muted">No sets yet.</td></tr>', r("histBody").querySelectorAll("tr[data-id]").forEach((n) => {
     n.onclick = (s) => {
-      s.target.dataset.del || (Te = U.find((i) => i.id === n.dataset.id) ?? null, se(), Ds());
+      s.target.dataset.del || (Te = U.find((i) => i.id === n.dataset.id) ?? null, se(), Rs());
     };
   }), r("histBody").querySelectorAll("button[data-del]").forEach((n) => {
     n.onclick = async () => {
-      confirm("Delete this set?") && (await I.deleteSet(n.dataset.del), Z()?.removeForceSet(`fl-${n.dataset.del}`), U = U.filter((s) => s.id !== n.dataset.del), Te?.id === n.dataset.del && (Te = null), se(), await T());
+      confirm("Delete this set?") && (await I.deleteSet(n.dataset.del), Z()?.removeForceSet(`fl-${n.dataset.del}`), U = U.filter((s) => s.id !== n.dataset.del), Te?.id === n.dataset.del && (Te = null), se(), await R());
     };
-  }), Ts(t ? e.slice().reverse() : []);
+  }), As(t ? e.slice().reverse() : []);
 }
-function Ds() {
+function Rs() {
   const t = Te, e = r("histDetail");
   if (!t) {
     e.classList.add("hidden");
     return;
   }
-  e.classList.remove("hidden"), e.innerHTML = `<h4>${$($e(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg))} · ${new Date(t.startedAt).toLocaleString()}</h4>
+  e.classList.remove("hidden"), e.innerHTML = `<h4>${O(Ce(t.exercise, t.side, t.contraction, t.handle, t.links, t.extKg))} · ${new Date(t.startedAt).toLocaleString()}</h4>
     <div class="chartwrap small"><canvas id="histCanvas"></canvas></div>
-    ${R("Peak", `${A(t.peak)} kg`)}${R("Intensity", `${A(t.avg)} kg`)}${R("Output", A(t.output))}${R("Inroad", `${t.inroad.toFixed(0)}%`)}
-    ${R("Reps (logged)", String(Ee(t)))}
-    ${t.reps?.length ? R("Auto-detected", `${t.reps.length} (${t.reps.map((s) => s.peak.toFixed(0)).join(", ")} kg)`) : ""}
-    ${Cn(t, "hist")}
-    <div class="actions-inline" style="margin-top:8px"><button class="sm" id="btnUseGhost">Use as ghost trace</button><button class="sm ghost" id="btnSetCsv">Export samples CSV</button></div>`, $n(t, "hist", async () => {
-    se(), await T();
+    ${_("Peak", `${P(t.peak)} kg`)}${_("Intensity", `${P(t.avg)} kg`)}${_("Output", P(t.output))}${_("Inroad", `${t.inroad.toFixed(0)}%`)}
+    ${_("Reps (logged)", String(Ee(t)))}
+    ${t.reps?.length ? _("Auto-detected", `${t.reps.length} (${t.reps.map((s) => s.peak.toFixed(0)).join(", ")} kg)`) : ""}
+    ${Pn(t, "hist")}
+    <div class="actions-inline" style="margin-top:8px"><button class="sm" id="btnUseGhost">Use as ghost trace</button><button class="sm ghost" id="btnSetCsv">Export samples CSV</button></div>`, On(t, "hist", async () => {
+    se(), await R();
   });
-  const n = new un(r("histCanvas"));
-  n.opts.windowS = Math.max(10, Math.ceil(t.durationS / 10) * 10), n.opts.peaks = Ct(t.samples).map((s) => ({ t: s.peakT ?? s.startS, kg: s.peak })), n.draw(t.samples, t.durationS, 0), r("btnUseGhost").onclick = () => {
-    Re = !0, localStorage.setItem("ufl.ghostOn", "1"), r("ghostOn").checked = !0, z.opts.ghost = t.samples, On("train");
-  }, r("btnSetCsv").onclick = () => wt(`set-${t.id}.csv`, fs(t), "text/csv");
+  const n = new hn(r("histCanvas"));
+  n.opts.windowS = Math.max(10, Math.ceil(t.durationS / 10) * 10), n.opts.peaks = Xe(t.samples).map((s) => ({ t: s.peakT ?? s.startS, kg: s.peak })), n.draw(t.samples, t.durationS, 0), r("btnUseGhost").onclick = () => {
+    Ae = !0, localStorage.setItem("ufl.ghostOn", "1"), r("ghostOn").checked = !0, z.opts.ghost = t.samples, Tn("train");
+  }, r("btnSetCsv").onclick = () => kt(`set-${t.id}.csv`, ms(t), "text/csv");
 }
-function Ts(t) {
+function As(t) {
   const e = r("progress");
   if (t.length < 2) {
     e.classList.add("hidden");
@@ -1883,29 +1920,29 @@ function Ts(t) {
   De.width = s * n, De.height = i * n, De.style.width = `${s}px`, De.style.height = `${i}px`;
   const a = De.getContext("2d");
   a.setTransform(n, 0, 0, n, 0, 0), a.clearRect(0, 0, s, i);
-  const o = getComputedStyle(document.getElementById("view-force") ?? document.documentElement), c = 36, d = 8, u = 10, h = 18, f = s - c - d, m = i - u - h, p = Math.max(10, ...t.map((C) => C.peak)) * 1.1, g = (C) => c + C / Math.max(1, t.length - 1) * f, x = (C) => u + m - C / p * m;
+  const o = getComputedStyle(document.getElementById("view-force") ?? document.documentElement), c = 36, u = 8, d = 10, h = 18, f = s - c - u, g = i - d - h, p = Math.max(10, ...t.map((E) => E.peak)) * 1.1, y = (E) => c + E / Math.max(1, t.length - 1) * f, b = (E) => d + g - E / p * g;
   a.strokeStyle = o.getPropertyValue("--grid"), a.fillStyle = o.getPropertyValue("--muted"), a.font = "10px system-ui", a.textAlign = "right";
-  for (let C = 0; C <= 4; C++) {
-    const q = p / 4 * C;
-    a.beginPath(), a.moveTo(c, x(q)), a.lineTo(s - d, x(q)), a.stroke(), a.fillText(q.toFixed(0), c - 4, x(q) + 3);
+  for (let E = 0; E <= 4; E++) {
+    const x = p / 4 * E;
+    a.beginPath(), a.moveTo(c, b(x)), a.lineTo(s - u, b(x)), a.stroke(), a.fillText(x.toFixed(0), c - 4, b(x) + 3);
   }
-  const E = [["peak", o.getPropertyValue("--accent")], ["avg", o.getPropertyValue("--accent2")]];
-  for (const [C, q] of E)
-    a.strokeStyle = q, a.lineWidth = 2, a.beginPath(), t.forEach((l, v) => v ? a.lineTo(g(v), x(l[C])) : a.moveTo(g(v), x(l[C]))), a.stroke(), a.fillStyle = q, t.forEach((l, v) => {
-      a.beginPath(), a.arc(g(v), x(l[C]), 3, 0, Math.PI * 2), a.fill();
+  const S = [["peak", o.getPropertyValue("--accent")], ["avg", o.getPropertyValue("--accent2")]];
+  for (const [E, x] of S)
+    a.strokeStyle = x, a.lineWidth = 2, a.beginPath(), t.forEach((l, m) => m ? a.lineTo(y(m), b(l[E])) : a.moveTo(y(m), b(l[E]))), a.stroke(), a.fillStyle = x, t.forEach((l, m) => {
+      a.beginPath(), a.arc(y(m), b(l[E]), 3, 0, Math.PI * 2), a.fill();
     });
-  a.fillStyle = o.getPropertyValue("--muted"), a.textAlign = "left", a.fillText("peak", c + 4, u + 10), a.fillStyle = o.getPropertyValue("--accent2"), a.fillText("intensity", c + 36, u + 10);
+  a.fillStyle = o.getPropertyValue("--muted"), a.textAlign = "left", a.fillText("peak", c + 4, d + 10), a.fillStyle = o.getPropertyValue("--accent2"), a.fillText("intensity", c + 36, d + 10);
 }
 async function ne() {
   const t = await I.maxes(), e = Object.entries(t).map(([n, s]) => {
-    const [i, a, o, c, d, u] = n.split("|");
-    return `<tr><td>${$($e(i, "both", o, c, Number((d ?? "").replace("L", "")) || 0, Number((u ?? "").replace("E", "")) || 0))}</td><td>${a}</td><td>${A(s.kg)}</td><td>${new Date(s.at).toLocaleDateString()}</td><td><button data-mdel="${$(n)}">✕</button></td></tr>`;
+    const [i, a, o, c, u, d] = n.split("|");
+    return `<tr><td>${O(Ce(i, "both", o, c, Number((u ?? "").replace("L", "")) || 0, Number((d ?? "").replace("E", "")) || 0))}</td><td>${a}</td><td>${P(s.kg)}</td><td>${new Date(s.at).toLocaleDateString()}</td><td><button data-mdel="${O(n)}">✕</button></td></tr>`;
   });
   r("maxBody").innerHTML = e.join("") || '<tr><td colspan="5" class="muted">No maxes yet.</td></tr>', r("maxBody").querySelectorAll("button[data-mdel]").forEach((n) => n.onclick = async () => {
-    await I.deleteMax(n.dataset.mdel), ne(), T();
-  }), r("exList").innerHTML = L.map((n) => `<span>${$(n)}<button data-xren="${$(n)}" title="Rename">✎</button><button data-xdel="${$(n)}">✕</button></span>`).join(""), r("exList").querySelectorAll("button[data-xren]").forEach((n) => n.onclick = async () => {
+    await I.deleteMax(n.dataset.mdel), ne(), R();
+  }), r("exList").innerHTML = C.map((n) => `<span>${O(n)}<button data-xren="${O(n)}" title="Rename">✎</button><button data-xdel="${O(n)}">✕</button></span>`).join(""), r("exList").querySelectorAll("button[data-xren]").forEach((n) => n.onclick = async () => {
     const s = n.dataset.xren, i = prompt(`Rename "${s}" to:`, s);
-    !i || i.trim() === s || await xs(s, i.trim());
+    !i || i.trim() === s || await Es(s, i.trim());
   }), r("exList").querySelectorAll("button[data-xdel]").forEach((n) => n.onclick = async () => {
     const s = Z();
     if (s) {
@@ -1913,43 +1950,43 @@ async function ne() {
         alert("Built-in Gym Log exercises can't be removed here.");
         return;
       }
-      L = s.exerciseNames();
+      C = s.exerciseNames();
     } else
-      L = L.filter((i) => i !== n.dataset.xdel), await I.saveExercises(L);
+      C = C.filter((i) => i !== n.dataset.xdel), await I.saveExercises(C);
     he(), ne();
   });
 }
-function On(t) {
+function Tn(t) {
   document.querySelectorAll(".fl-tabs button").forEach((e) => e.classList.toggle("active", e.dataset.tab === t)), document.querySelectorAll(".fl-tab").forEach((e) => e.classList.toggle("active", e.id === `tab-${t}`)), t === "train" && z.resize(), t === "history" && se();
 }
-function As() {
-  document.querySelectorAll(".fl-tabs button").forEach((l) => l.onclick = () => On(l.dataset.tab)), r("hdrExercise").onclick = () => {
-    B.recording || ms(r("exercise"));
+function _s() {
+  document.querySelectorAll(".fl-tabs button").forEach((l) => l.onclick = () => Tn(l.dataset.tab)), r("hdrExercise").onclick = () => {
+    B.recording || ws(r("exercise"));
   };
   for (const l of ["exercise", "side", "protocol", "contraction", "handle", "links", "extKg"]) r(l).addEventListener("change", pe);
   pe();
   const t = JSON.parse(localStorage.getItem("ufl.scales") ?? "{}");
-  r("scaleSel").innerHTML = '<option value="">Auto — first scale heard</option>' + Object.entries(t).map(([l, v]) => `<option value="${$(l)}">${$(nt(v))} · ${$(v)} (${$(l.slice(-5))})</option>`).join(""), r("scaleSel").value = localStorage.getItem("ufl.scaleId") ?? "", r("scaleSel").onchange = () => {
+  r("scaleSel").innerHTML = '<option value="">Auto — first scale heard</option>' + Object.entries(t).map(([l, m]) => `<option value="${O(l)}">${O(st(m))} · ${O(m)} (${O(l.slice(-5))})</option>`).join(""), r("scaleSel").value = localStorage.getItem("ufl.scaleId") ?? "", r("scaleSel").onchange = () => {
     const l = r("scaleSel").value;
-    l ? localStorage.setItem("ufl.scaleId", l) : localStorage.removeItem("ufl.scaleId"), _ instanceof ge && (_.useDevice(l || null), Ie("scanning"));
+    l ? localStorage.setItem("ufl.scaleId", l) : localStorage.removeItem("ufl.scaleId"), F instanceof ge && (F.useDevice(l || null), _e("scanning"));
   }, r("btnConnect").onclick = async () => {
-    if (_ instanceof ge && (J === "live" || J === "scanning")) {
-      await _.stop(), _ = null, Ie("idle"), Et = !0;
+    if (F instanceof ge && (J === "live" || J === "scanning")) {
+      await F.stop(), F = null, _e("idle"), Ct = !0;
       return;
     }
-    Et = !1, r("simPanel").classList.add("hidden"), ee = null;
+    Ct = !1, r("simPanel").classList.add("hidden"), ee = null;
     const l = new ge();
     l.onSeen = () => {
-      Dn(l), en(l);
-    }, l.preferredId = localStorage.getItem("ufl.scaleId") || null, l.onDevice = (v, O) => {
-      r("statusText").textContent = nt(O), en(l);
-    }, kt(l);
+      Mn(l), nn(l);
+    }, l.preferredId = localStorage.getItem("ufl.scaleId") || null, l.onDevice = (m, T) => {
+      r("statusText").textContent = st(T), nn(l);
+    }, $t(l);
   }, r("btnSim").onclick = () => {
-    ee = new Yn(), ee.exact = r("simExact").checked, r("simPanel").classList.remove("hidden"), kt(ee);
+    ee = new Xn(), ee.exact = r("simExact").checked, r("simPanel").classList.remove("hidden"), $t(ee);
   }, r("simExact").onchange = (l) => {
-    const v = l.target.checked;
-    ee && (ee.exact = v), r("simHelp").textContent = v ? "Reading tracks the slider exactly." : 'Slide up to "push", back to 0 to rest. Fatigue is simulated.';
-  }, r("btnTare").onclick = () => _?.tare(), r("btnStart").onclick = Es, r("camOn").checked = localStorage.getItem("ufl.camOn") === "1";
+    const m = l.target.checked;
+    ee && (ee.exact = m), r("simHelp").textContent = m ? "Reading tracks the slider exactly." : 'Slide up to "push", back to 0 to rest. Fatigue is simulated.';
+  }, r("btnTare").onclick = () => F?.tare(), r("btnStart").onclick = Cs, r("camOn").checked = localStorage.getItem("ufl.camOn") === "1";
   const e = async () => {
     const l = r("camOn").checked;
     if (localStorage.setItem("ufl.camOn", l ? "1" : "0"), l) {
@@ -1957,32 +1994,32 @@ function As() {
         alert("Camera not available here."), r("camOn").checked = !1;
         return;
       }
-      Ke ?? (Ke = new ps(r("camVideo")));
+      We ?? (We = new vs(r("camVideo")));
       try {
-        await Ke.start(), r("camPip").classList.remove("hidden"), r("btnCamFlip").classList.remove("hidden");
-      } catch (v) {
-        alert("Camera failed: " + v.message + `
+        await We.start(), r("camPip").classList.remove("hidden"), r("btnCamFlip").classList.remove("hidden");
+      } catch (m) {
+        alert("Camera failed: " + m.message + `
 Allow the Camera permission for UY Force Lab in Android settings.`), r("camOn").checked = !1;
       }
     } else
-      Ke?.stop(), r("camPip").classList.add("hidden"), r("btnCamFlip").classList.add("hidden");
+      We?.stop(), r("camPip").classList.add("hidden"), r("btnCamFlip").classList.add("hidden");
   };
-  r("camOn").onchange = e, r("camOn").checked && e(), r("btnCamFlip").onclick = () => Ke?.flip();
+  r("camOn").onchange = e, r("camOn").checked && e(), r("btnCamFlip").onclick = () => We?.flip();
   const n = r("camPip"), s = localStorage.getItem("ufl.pipPos");
   if (s) {
-    const [l, v] = s.split(",").map(Number);
-    n.style.left = `${l}px`, n.style.top = `${v}px`;
+    const [l, m] = s.split(",").map(Number);
+    n.style.left = `${l}px`, n.style.top = `${m}px`;
   }
   let i = null;
   n.onpointerdown = (l) => {
-    const v = n.getBoundingClientRect();
-    i = { x: l.clientX, y: l.clientY, l: v.left, t: v.top, moved: !1 }, n.setPointerCapture(l.pointerId);
+    const m = n.getBoundingClientRect();
+    i = { x: l.clientX, y: l.clientY, l: m.left, t: m.top, moved: !1 }, n.setPointerCapture(l.pointerId);
   }, n.onpointermove = (l) => {
     if (!i) return;
-    const v = l.clientX - i.x, O = l.clientY - i.y;
-    if (Math.abs(v) + Math.abs(O) > 6 && (i.moved = !0), !i.moved) return;
-    const D = n.getBoundingClientRect(), F = Math.min(window.innerWidth - D.width, Math.max(0, i.l + v)), b = Math.min(window.innerHeight - D.height, Math.max(0, i.t + O));
-    n.style.left = `${F}px`, n.style.top = `${b}px`;
+    const m = l.clientX - i.x, T = l.clientY - i.y;
+    if (Math.abs(m) + Math.abs(T) > 6 && (i.moved = !0), !i.moved) return;
+    const M = n.getBoundingClientRect(), N = Math.min(window.innerWidth - M.width, Math.max(0, i.l + m)), k = Math.min(window.innerHeight - M.height, Math.max(0, i.t + T));
+    n.style.left = `${N}px`, n.style.top = `${k}px`;
   }, n.onpointerup = () => {
     if (i) {
       if (i.moved) {
@@ -1991,10 +2028,10 @@ Allow the Camera permission for UY Force Lab in Android settings.`), r("camOn").
       } else n.classList.toggle("large");
       i = null;
     }
-  }, r("btnStop").onclick = En, r("simEffort").oninput = (l) => {
-    const v = Number(l.target.value);
-    ee && (ee.effort = v), r("simVal").textContent = String(v);
-  }, r("exercise").onchange = T, ft(r("exercise"), { recent: gt, all: () => L, onCreate: Yt }), ft(r("maxExercise"), { recent: gt, all: () => L, onCreate: Yt }), ft(r("histExercise"), { recent: gt, all: () => L, allOption: { value: "", label: "All exercises" } }), r("btnNewEx").onclick = () => {
+  }, r("btnStop").onclick = $n, r("simEffort").oninput = (l) => {
+    const m = Number(l.target.value);
+    ee && (ee.effort = m), r("simVal").textContent = String(m);
+  }, r("exercise").onchange = R, gt(r("exercise"), { recent: vt, all: () => C, onCreate: Xt }), gt(r("maxExercise"), { recent: vt, all: () => C, onCreate: Xt }), gt(r("histExercise"), { recent: vt, all: () => C, allOption: { value: "", label: "All exercises" } }), r("btnNewEx").onclick = () => {
     r("newExBox").classList.remove("hidden"), r("newExName").focus();
   }, r("btnNewExCancel").onclick = () => {
     r("newExBox").classList.add("hidden"), r("newExName").value = "";
@@ -2002,53 +2039,53 @@ Allow the Camera permission for UY Force Lab in Android settings.`), r("camOn").
   const a = async () => {
     const l = r("newExName").value.trim();
     if (l) {
-      if (!L.includes(l)) {
-        const v = Z();
-        v ? (v.addExercise(l), L = v.exerciseNames()) : (L.push(l), await I.saveExercises(L));
+      if (!C.includes(l)) {
+        const m = Z();
+        m ? (m.addExercise(l), C = m.exerciseNames()) : (C.push(l), await I.saveExercises(C));
       }
-      he(), r("exercise").value = l, r("newExBox").classList.add("hidden"), r("newExName").value = "", ne(), await T();
+      he(), r("exercise").value = l, r("newExBox").classList.add("hidden"), r("newExName").value = "", ne(), await R();
     }
   };
   r("btnNewExSave").onclick = a, r("newExName").onkeydown = (l) => {
     l.key === "Enter" && a();
-  }, r("side").onchange = T, r("contraction").onchange = T;
+  }, r("side").onchange = R, r("contraction").onchange = R;
   const o = () => `ufl.repdet.${r("exercise").value}`, c = () => {
     const l = JSON.parse(localStorage.getItem(o()) ?? "{}");
-    r("repStart").value = l.start ?? "", r("repEnd").value = l.end ?? "", r("repMinS").value = l.minS ?? "", r("repRef").value = l.ref ?? "set", Gt();
-  }, d = () => {
+    r("repStart").value = l.start ?? "", r("repEnd").value = l.end ?? "", r("repMinS").value = l.minS ?? "", r("repRef").value = l.ref ?? "set", Jt();
+  }, u = () => {
     const l = { start: r("repStart").value, end: r("repEnd").value, minS: r("repMinS").value, ref: r("repRef").value };
-    !l.start && !l.end && !l.minS && l.ref === "set" ? localStorage.removeItem(o()) : localStorage.setItem(o(), JSON.stringify(l)), Gt(), T();
+    !l.start && !l.end && !l.minS && l.ref === "set" ? localStorage.removeItem(o()) : localStorage.setItem(o(), JSON.stringify(l)), Jt(), R();
   };
-  for (const l of ["repStart", "repEnd", "repMinS"]) r(l).oninput = d;
-  r("repRef").onchange = d, r("btnRepReset").onclick = () => {
-    localStorage.removeItem(o()), c(), T();
+  for (const l of ["repStart", "repEnd", "repMinS"]) r(l).oninput = u;
+  r("repRef").onchange = u, r("btnRepReset").onclick = () => {
+    localStorage.removeItem(o()), c(), R();
   }, r("exercise").addEventListener("change", c), setTimeout(c, 0), r("zoneRef").value = localStorage.getItem("ufl.zoneRef") ?? "best", r("zoneRef").onchange = () => {
-    localStorage.setItem("ufl.zoneRef", r("zoneRef").value), T();
+    localStorage.setItem("ufl.zoneRef", r("zoneRef").value), R();
   };
-  const u = (l) => Math.max(1, Number(localStorage.getItem(`ufl.links.${l}`) ?? "1") || 1), h = () => {
-    r("links").value = String(Math.min(8, u(r("exercise").value)));
+  const d = (l) => Math.max(1, Number(localStorage.getItem(`ufl.links.${l}`) ?? "1") || 1), h = () => {
+    r("links").value = String(Math.min(8, d(r("exercise").value)));
   };
   r("exercise").addEventListener("change", () => {
     h(), pe();
   }), r("extKg").oninput = () => {
-    pe(), T();
+    pe(), R();
   };
-  const f = (l) => Number(localStorage.getItem(`ufl.offset.${l}`) ?? "0") || 0, m = () => {
+  const f = (l) => Number(localStorage.getItem(`ufl.offset.${l}`) ?? "0") || 0, g = () => {
     r("offsetKg").value = String(f(r("exercise").value));
   };
-  r("exercise").addEventListener("change", m), setTimeout(m, 0), r("offsetKg").oninput = () => localStorage.setItem(`ufl.offset.${r("exercise").value}`, String(Qe())), r("btnOffsetNow").onclick = () => {
+  r("exercise").addEventListener("change", g), setTimeout(g, 0), r("offsetKg").oninput = () => localStorage.setItem(`ufl.offset.${r("exercise").value}`, String(Be())), r("btnOffsetNow").onclick = () => {
     if (J !== "live" && !ee) {
       alert("Connect the scale (or the simulator) first, then hang from it and tap again.");
       return;
     }
-    r("offsetKg").value = (Math.round(vn * 10) / 10).toFixed(1), localStorage.setItem(`ufl.offset.${r("exercise").value}`, String(Qe()));
+    r("offsetKg").value = (Math.round(wn * 10) / 10).toFixed(1), localStorage.setItem(`ufl.offset.${r("exercise").value}`, String(Be()));
   }, r("links").onchange = () => {
-    localStorage.setItem(`ufl.links.${r("exercise").value}`, String(Ne())), pe(), T();
+    localStorage.setItem(`ufl.links.${r("exercise").value}`, String(Ne())), pe(), R();
   }, setTimeout(h, 0), r("preCount").value = localStorage.getItem("ufl.preCount") ?? "10", r("preCount").onchange = () => localStorage.setItem("ufl.preCount", String(Math.max(0, Number(r("preCount").value) || 0)));
-  const p = r("handle"), g = localStorage.getItem("ufl.handle") ?? "";
-  g && ![...p.options].some((l) => l.value === g) && p.insertAdjacentHTML("beforeend", `<option>${$(g)}</option>`), p.value = g;
-  const x = JSON.parse(localStorage.getItem("ufl.handles") ?? "[]");
-  for (const l of x) [...p.options].some((v) => v.value === l) || p.insertAdjacentHTML("beforeend", `<option>${$(l)}</option>`);
+  const p = r("handle"), y = localStorage.getItem("ufl.handle") ?? "";
+  y && ![...p.options].some((l) => l.value === y) && p.insertAdjacentHTML("beforeend", `<option>${O(y)}</option>`), p.value = y;
+  const b = JSON.parse(localStorage.getItem("ufl.handles") ?? "[]");
+  for (const l of b) [...p.options].some((m) => m.value === l) || p.insertAdjacentHTML("beforeend", `<option>${O(l)}</option>`);
   p.onchange = () => {
     if (p.value === "__custom") {
       const l = (prompt("Handle / attachment name") ?? "").trim();
@@ -2056,111 +2093,111 @@ Allow the Camera permission for UY Force Lab in Android settings.`), r("camOn").
         p.value = localStorage.getItem("ufl.handle") ?? "";
         return;
       }
-      [...p.options].some((v) => v.value === l) || (p.insertAdjacentHTML("beforeend", `<option>${$(l)}</option>`), x.push(l), localStorage.setItem("ufl.handles", JSON.stringify(x))), p.value = l;
+      [...p.options].some((m) => m.value === l) || (p.insertAdjacentHTML("beforeend", `<option>${O(l)}</option>`), b.push(l), localStorage.setItem("ufl.handles", JSON.stringify(b))), p.value = l;
     }
-    localStorage.setItem("ufl.handle", p.value), pe(), T();
-  }, r("protocol").onchange = () => bn(), r("params").oninput = () => r("protocolHelp").textContent = _e(r("protocol").value, we()).describe;
-  for (const l of ["zoneOn", "zoneLo", "zoneHi"]) r(l).oninput = T;
-  r("ghostOn").checked = Re, r("ghostOn").onchange = (l) => {
-    Re = l.target.checked, localStorage.setItem("ufl.ghostOn", Re ? "1" : "0"), T();
-  }, r("histExercise").onchange = se, r("btnCsv").onclick = () => wt(`uy-force-lab-${nn()}.csv`, hs(U), "text/csv"), r("btnJson").onclick = () => wt(`uy-force-lab-${nn()}.json`, JSON.stringify(U, null, 1), "application/json"), r("voiceOn").onchange = (l) => k.enabled = l.target.checked, r("keepAwake").checked = xn(), r("keepAwake").onchange = (l) => {
-    localStorage.setItem("ufl.keepAwake", l.target.checked ? "1" : "0"), Sn();
-  }, r("autoConnect").checked = kn(), r("autoConnect").onchange = (l) => {
-    localStorage.setItem("ufl.autoConnect", l.target.checked ? "1" : "0"), tt = !1, Lt();
+    localStorage.setItem("ufl.handle", p.value), pe(), R();
+  }, r("protocol").onchange = () => kn(), r("params").oninput = () => r("protocolHelp").textContent = Ie(r("protocol").value, we()).describe;
+  for (const l of ["zoneOn", "zoneLo", "zoneHi"]) r(l).oninput = R;
+  r("ghostOn").checked = Ae, r("ghostOn").onchange = (l) => {
+    Ae = l.target.checked, localStorage.setItem("ufl.ghostOn", Ae ? "1" : "0"), R();
+  }, r("histExercise").onchange = se, r("btnCsv").onclick = () => kt(`uy-force-lab-${an()}.csv`, gs(U), "text/csv"), r("btnJson").onclick = () => kt(`uy-force-lab-${an()}.json`, JSON.stringify(U, null, 1), "application/json"), r("voiceOn").onchange = (l) => $.enabled = l.target.checked, r("keepAwake").checked = Sn(), r("keepAwake").onchange = (l) => {
+    localStorage.setItem("ufl.keepAwake", l.target.checked ? "1" : "0"), En();
+  }, r("autoConnect").checked = Ln(), r("autoConnect").onchange = (l) => {
+    localStorage.setItem("ufl.autoConnect", l.target.checked ? "1" : "0"), nt = !1, Pt();
   }, document.addEventListener("visibilitychange", async () => {
     if (document.visibilityState === "hidden") {
-      _ instanceof ge && !B.recording && (await _.stop(), _ = null, Ie("idle"), mt = !0);
+      F instanceof ge && !B.recording && (await F.stop(), F = null, _e("idle"), yt = !0);
       return;
     }
-    (mt || J === "idle" || J === "error") && (mt = !1, tt = !1, Lt());
-  }), k.rate = Number(Le("ufl.voiceRate", "1.2")) || 1.2, k.pitch = Number(Le("ufl.voicePitch", "1")) || 1;
-  const E = (l, v, O, D) => {
-    const F = r(l);
-    F.value = String(D), r(l + "Val").textContent = D.toFixed(1) + "×", F.oninput = () => {
-      const b = Number(F.value);
-      O(b), localStorage.setItem(v, String(b)), r(l + "Val").textContent = b.toFixed(1) + "×";
+    (yt || J === "idle" || J === "error") && (yt = !1, nt = !1, Pt());
+  }), $.rate = Number(Le("ufl.voiceRate", "1.2")) || 1.2, $.pitch = Number(Le("ufl.voicePitch", "1")) || 1;
+  const S = (l, m, T, M) => {
+    const N = r(l);
+    N.value = String(M), r(l + "Val").textContent = M.toFixed(1) + "×", N.oninput = () => {
+      const k = Number(N.value);
+      T(k), localStorage.setItem(m, String(k)), r(l + "Val").textContent = k.toFixed(1) + "×";
     };
   };
-  E("voiceRate", "ufl.voiceRate", (l) => k.rate = l, k.rate), E("voicePitch", "ufl.voicePitch", (l) => k.pitch = l, k.pitch), r("beepOn").onchange = (l) => V = l.target.checked, r("calloutEvery").value = String(ze), r("calloutEvery").onchange = (l) => {
-    ze = Math.max(1, Number(l.target.value) || 1), localStorage.setItem("ufl.calloutEvery", String(ze));
+  S("voiceRate", "ufl.voiceRate", (l) => $.rate = l, $.rate), S("voicePitch", "ufl.voicePitch", (l) => $.pitch = l, $.pitch), r("beepOn").onchange = (l) => V = l.target.checked, r("calloutEvery").value = String(Ge), r("calloutEvery").onchange = (l) => {
+    Ge = Math.max(1, Number(l.target.value) || 1), localStorage.setItem("ufl.calloutEvery", String(Ge));
   };
-  const C = (l, v, O, D) => {
-    const F = r(l);
-    F.checked = D, F.onchange = () => {
-      O(F.checked), localStorage.setItem(v, F.checked ? "1" : "0");
+  const E = (l, m, T, M) => {
+    const N = r(l);
+    N.checked = M, N.onchange = () => {
+      T(N.checked), localStorage.setItem(m, N.checked ? "1" : "0");
     };
   };
-  C("calloutOn", "ufl.calloutOn", (l) => bt = l, bt), C("secBeep", "ufl.secBeep", (l) => xt = l, xt), C("secCount", "ufl.secCount", (l) => St = l, St);
-  let q = null;
-  k.onSpeak = (l) => {
-    const v = r("said");
-    v.textContent = `🔊 ${l}`, v.classList.add("on"), q && clearTimeout(q), q = setTimeout(() => v.classList.remove("on"), 900);
-  }, document.addEventListener("pointerdown", () => k.unlock(), { once: !0 }), document.addEventListener("visibilitychange", () => {
-    document.visibilityState === "visible" && k.reset();
+  E("calloutOn", "ufl.calloutOn", (l) => St = l, St), E("secBeep", "ufl.secBeep", (l) => Et = l, Et), E("secCount", "ufl.secCount", (l) => Lt = l, Lt);
+  let x = null;
+  $.onSpeak = (l) => {
+    const m = r("said");
+    m.textContent = `🔊 ${l}`, m.classList.add("on"), x && clearTimeout(x), x = setTimeout(() => m.classList.remove("on"), 900);
+  }, document.addEventListener("pointerdown", () => $.unlock(), { once: !0 }), document.addEventListener("visibilitychange", () => {
+    document.visibilityState === "visible" && $.reset();
   }), r("btnTestVoice").onclick = async () => {
-    k.reset();
+    $.reset();
     const l = r("voiceStatus");
-    l.textContent = await k.status(), k.say("Force lab voice check, 1, 2, 3", !0);
+    l.textContent = await $.status(), $.say("Force lab voice check, 1, 2, 3", !0);
   }, r("btnSetMax").onclick = async () => {
     const l = Number(r("maxKg").value);
-    l && (await I.setMax(ke(r("maxExercise").value, r("maxSide").value), l), r("maxKg").value = "", ne(), T());
+    l && (await I.setMax(Se(r("maxExercise").value, r("maxSide").value), l), r("maxKg").value = "", ne(), R());
   }, r("btnAddEx").onclick = async () => {
     const l = r("newEx").value.trim();
-    if (!(!l || L.includes(l))) {
+    if (!(!l || C.includes(l))) {
       {
-        const v = Z();
-        v ? (v.addExercise(l), L = v.exerciseNames()) : (L.push(l), await I.saveExercises(L));
+        const m = Z();
+        m ? (m.addExercise(l), C = m.exerciseNames()) : (C.push(l), await I.saveExercises(C));
       }
       r("newEx").value = "", he(), ne();
     }
   };
 }
-function nt(t) {
+function st(t) {
   return /^(UY|IF_ISO)/i.test(t) ? "ESP32 scale" : t || "scale";
 }
-let Qt = 0;
-function en(t) {
+let tn = 0;
+function nn(t) {
   const e = Date.now();
-  if (e - Qt < 1e3) return;
-  Qt = e;
+  if (e - tn < 1e3) return;
+  tn = e;
   const n = r("scaleSel"), s = localStorage.getItem("ufl.scaleId") ?? "", i = [...t.seen.values()].filter((o) => o.kg !== null), a = JSON.parse(localStorage.getItem("ufl.scales") ?? "{}");
   for (const o of i) a[o.id] = o.name || o.id;
-  localStorage.setItem("ufl.scales", JSON.stringify(a)), n.innerHTML = '<option value="">Auto — first scale heard</option>' + Object.entries(a).map(([o, c]) => `<option value="${$(o)}">${$(nt(c))} · ${$(c)} (${$(o.slice(-5))})${t.activeId === o ? " — active" : ""}</option>`).join(""), n.value = s;
+  localStorage.setItem("ufl.scales", JSON.stringify(a)), n.innerHTML = '<option value="">Auto — first scale heard</option>' + Object.entries(a).map(([o, c]) => `<option value="${O(o)}">${O(st(c))} · ${O(c)} (${O(o.slice(-5))})${t.activeId === o ? " — active" : ""}</option>`).join(""), n.value = s;
 }
-let tn = 0;
-function Dn(t) {
+let sn = 0;
+function Mn(t) {
   const e = Date.now();
-  if (e - tn < 1e3 || r("tab-settings").classList.contains("active") === !1) return;
-  tn = e;
+  if (e - sn < 1e3 || r("tab-settings").classList.contains("active") === !1) return;
+  sn = e;
   const n = [...t.seen.values()].sort((s, i) => i.t - s.t).slice(0, 12);
-  r("seenBody").innerHTML = n.map((s) => `<tr><td>${$(s.name || "(no name)")}<br><small class="muted">${$(s.id)}</small></td><td>${s.rssi}</td><td>${$(s.keys || "–")}</td><td style="white-space:normal;font-family:monospace;font-size:11px">${$(s.hex || "–")}</td><td>${s.kg === null ? "–" : s.kg.toFixed(2)}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">Listening… nothing heard yet.</td></tr>';
+  r("seenBody").innerHTML = n.map((s) => `<tr><td>${O(s.name || "(no name)")}<br><small class="muted">${O(s.id)}</small></td><td>${s.rssi}</td><td>${O(s.keys || "–")}</td><td style="white-space:normal;font-family:monospace;font-size:11px">${O(s.hex || "–")}</td><td>${s.kg === null ? "–" : s.kg.toFixed(2)}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">Listening… nothing heard yet.</td></tr>';
 }
-function A(t) {
+function P(t) {
   return t >= 100 ? t.toFixed(0) : t.toFixed(1);
 }
-function Tn(t) {
+function Rn(t) {
   const e = Math.floor(t / 60), n = Math.floor(t % 60);
   return `${e}:${n.toString().padStart(2, "0")}`;
 }
-function nn() {
+function an() {
   return (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
 }
-function $(t) {
+function O(t) {
   return t.replace(/[&<>"]/g, (e) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[e]);
 }
-Ss();
+Ls();
 window.ForceLab = {
   onShow() {
-    z.resize(), Lt();
+    z.resize(), Pt();
   },
   // called by the host after it renamed an exercise in its own data
   renameExercise(t, e) {
-    yn(t, e).then(async () => {
-      L = Z()?.exerciseNames() ?? L, he(), ne(), se(), await T();
+    bn(t, e).then(async () => {
+      C = Z()?.exerciseNames() ?? C, he(), ne(), se(), await R();
     });
   }
 };
-async function Ms(t, e, n) {
+async function Is(t, e, n) {
   let s;
   return Promise.race([
     t,
@@ -2169,7 +2206,7 @@ async function Ms(t, e, n) {
     })
   ]).finally(() => clearTimeout(s));
 }
-class Rs extends ce {
+class Fs extends ce {
   constructor() {
     super(...arguments), this.deviceMap = /* @__PURE__ */ new Map(), this.discoveredDevices = /* @__PURE__ */ new Map(), this.scan = null, this.DEFAULT_CONNECTION_TIMEOUT = 1e4, this.onAdvertisementReceivedCallback = this.onAdvertisementReceived.bind(this), this.onDisconnectedCallback = this.onDisconnected.bind(this), this.onCharacteristicValueChangedCallback = this.onCharacteristicValueChanged.bind(this);
   }
@@ -2233,16 +2270,16 @@ class Rs extends ce {
     const o = !this.discoveredDevices.has(a);
     if (!(!((n = this.requestBleDeviceOptions) === null || n === void 0) && n.serviceData && !this.matchesServiceDataFilter(e)) && (o || !((s = this.requestBleDeviceOptions) === null || s === void 0) && s.allowDuplicates)) {
       this.discoveredDevices.set(a, !0);
-      const c = this.getBleDevice(e.device), d = {
+      const c = this.getBleDevice(e.device), u = {
         device: c,
         localName: c.name,
         rssi: e.rssi,
         txPower: e.txPower,
-        manufacturerData: qt(e.manufacturerData),
-        serviceData: qt(e.serviceData),
-        uuids: (i = e.uuids) === null || i === void 0 ? void 0 : i.map(Hn)
+        manufacturerData: Ut(e.manufacturerData),
+        serviceData: Ut(e.serviceData),
+        uuids: (i = e.uuids) === null || i === void 0 ? void 0 : i.map(Wn)
       };
-      this.notifyListeners("onScanResult", d);
+      this.notifyListeners("onScanResult", u);
     }
   }
   async stopLEScan() {
@@ -2270,7 +2307,7 @@ class Rs extends ce {
       throw new Error("No gatt server available.");
     try {
       const o = (n = e.timeout) !== null && n !== void 0 ? n : this.DEFAULT_CONNECTION_TIMEOUT;
-      await Ms(i.gatt.connect(), o, a);
+      await Is(i.gatt.connect(), o, a);
     } catch (o) {
       throw await ((s = i.gatt) === null || s === void 0 ? void 0 : s.disconnect()), o === a ? new Error("Connection timeout") : o;
     }
@@ -2293,14 +2330,14 @@ class Rs extends ce {
     var n, s;
     const i = (s = await ((n = this.getDeviceFromMap(e.deviceId).gatt) === null || n === void 0 ? void 0 : n.getPrimaryServices())) !== null && s !== void 0 ? s : [], a = [];
     for (const o of i) {
-      const c = await o.getCharacteristics(), d = [];
-      for (const u of c)
-        d.push({
-          uuid: u.uuid,
-          properties: this.getProperties(u),
-          descriptors: await this.getDescriptors(u)
+      const c = await o.getCharacteristics(), u = [];
+      for (const d of c)
+        u.push({
+          uuid: d.uuid,
+          properties: this.getProperties(d),
+          descriptors: await this.getDescriptors(d)
         });
-      a.push({ uuid: o.uuid, characteristics: d });
+      a.push({ uuid: o.uuid, characteristics: u });
     }
     return { services: a };
   }
@@ -2354,12 +2391,12 @@ class Rs extends ce {
   async write(e) {
     const n = await this.getCharacteristic(e);
     let s;
-    typeof e.value == "string" ? s = Ae(e.value) : s = e.value, await n?.writeValueWithResponse(at(s));
+    typeof e.value == "string" ? s = Me(e.value) : s = e.value, await n?.writeValueWithResponse(rt(s));
   }
   async writeWithoutResponse(e) {
     const n = await this.getCharacteristic(e);
     let s;
-    typeof e.value == "string" ? s = Ae(e.value) : s = e.value, await n?.writeValueWithoutResponse(at(s));
+    typeof e.value == "string" ? s = Me(e.value) : s = e.value, await n?.writeValueWithoutResponse(rt(s));
   }
   async readDescriptor(e) {
     const n = await this.getDescriptor(e);
@@ -2368,7 +2405,7 @@ class Rs extends ce {
   async writeDescriptor(e) {
     const n = await this.getDescriptor(e);
     let s;
-    typeof e.value == "string" ? s = Ae(e.value) : s = e.value, await n?.writeValue(at(s));
+    typeof e.value == "string" ? s = Me(e.value) : s = e.value, await n?.writeValue(rt(s));
   }
   async startNotifications(e) {
     const n = await this.getCharacteristic(e);
@@ -2420,23 +2457,23 @@ class Rs extends ce {
       const o = new Uint8Array(a.buffer), c = i.dataPrefix;
       if (!(o.length < c.byteLength))
         if (i.mask) {
-          const d = i.mask;
-          let u = !0;
-          for (let h = 0; h < c.byteLength; h++)
-            if ((o[h] & d.getUint8(h)) !== (c.getUint8(h) & d.getUint8(h))) {
-              u = !1;
-              break;
-            }
-          if (u)
-            return !0;
-        } else {
+          const u = i.mask;
           let d = !0;
-          for (let u = 0; u < c.byteLength; u++)
-            if (o[u] !== c.getUint8(u)) {
+          for (let h = 0; h < c.byteLength; h++)
+            if ((o[h] & u.getUint8(h)) !== (c.getUint8(h) & u.getUint8(h))) {
               d = !1;
               break;
             }
           if (d)
+            return !0;
+        } else {
+          let u = !0;
+          for (let d = 0; d < c.byteLength; d++)
+            if (o[d] !== c.getUint8(d)) {
+              u = !1;
+              break;
+            }
+          if (u)
             return !0;
         }
     }
@@ -2457,11 +2494,11 @@ class Rs extends ce {
     };
   }
 }
-const Is = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Ns = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  BluetoothLeWeb: Rs
+  BluetoothLeWeb: Fs
 }, Symbol.toStringTag, { value: "Module" }));
-class _s extends ce {
+class Bs extends ce {
   constructor() {
     super(), this.speechSynthesis = null, "speechSynthesis" in window && (this.speechSynthesis = window.speechSynthesis, window.addEventListener("beforeunload", () => {
       this.stop();
@@ -2494,8 +2531,8 @@ class _s extends ce {
     this.throwUnimplementedError();
   }
   createSpeechSynthesisUtterance(e) {
-    const n = this.getSpeechSynthesisVoices(), s = new SpeechSynthesisUtterance(), { text: i, lang: a, rate: o, pitch: c, volume: d, voice: u } = e;
-    return u !== void 0 && (s.voice = n[u]), d !== void 0 && (s.volume = d >= 0 && d <= 1 ? d : 1), o !== void 0 && (s.rate = o >= 0.1 && o <= 10 ? o : 1), c !== void 0 && (s.pitch = c >= 0 && c <= 2 ? c : 2), a && (s.lang = a), s.text = i, s;
+    const n = this.getSpeechSynthesisVoices(), s = new SpeechSynthesisUtterance(), { text: i, lang: a, rate: o, pitch: c, volume: u, voice: d } = e;
+    return d !== void 0 && (s.voice = n[d]), u !== void 0 && (s.volume = u >= 0 && u <= 1 ? u : 1), o !== void 0 && (s.rate = o >= 0.1 && o <= 10 ? o : 1), c !== void 0 && (s.pitch = c >= 0 && c <= 2 ? c : 2), a && (s.lang = a), s.text = i, s;
   }
   getSpeechSynthesisVoices() {
     return this.speechSynthesis || this.throwUnsupportedError(), (!this.supportedVoices || this.supportedVoices.length < 1) && (this.supportedVoices = this.speechSynthesis.getVoices()), this.supportedVoices;
@@ -2507,11 +2544,11 @@ class _s extends ce {
     throw this.unimplemented("Not implemented on web.");
   }
 }
-const Fs = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const qs = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  TextToSpeechWeb: _s
+  TextToSpeechWeb: Bs
 }, Symbol.toStringTag, { value: "Module" }));
-class Ns extends ce {
+class js extends ce {
   constructor() {
     super(...arguments), this.wakeLock = null, this._isSupported = typeof navigator < "u" && "wakeLock" in navigator, this.handleVisibilityChange = () => {
       document.visibilityState === "visible" && this.keepAwake();
@@ -2538,11 +2575,11 @@ class Ns extends ce {
     throw this.unavailable("Screen Wake Lock API not available in this browser.");
   }
 }
-const Bs = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Us = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  KeepAwakeWeb: Ns
+  KeepAwakeWeb: js
 }, Symbol.toStringTag, { value: "Module" }));
-class qs extends ce {
+class Vs extends ce {
   constructor() {
     super(...arguments), this.group = "CapacitorStorage";
   }
@@ -2569,8 +2606,8 @@ class qs extends ce {
     var e;
     const n = [], s = [], i = "_cap_", a = Object.keys(this.impl).filter((o) => o.indexOf(i) === 0);
     for (const o of a) {
-      const c = o.substring(i.length), d = (e = this.impl.getItem(o)) !== null && e !== void 0 ? e : "", { value: u } = await this.get({ key: c });
-      typeof u == "string" ? s.push(c) : (await this.set({ key: c, value: d }), n.push(c));
+      const c = o.substring(i.length), u = (e = this.impl.getItem(o)) !== null && e !== void 0 ? e : "", { value: d } = await this.get({ key: c });
+      typeof d == "string" ? s.push(c) : (await this.set({ key: c, value: u }), n.push(c));
     }
     return { migrated: n, existing: s };
   }
@@ -2592,51 +2629,51 @@ class qs extends ce {
     return this.prefix + e;
   }
 }
-const js = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Ks = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  PreferencesWeb: qs
+  PreferencesWeb: Vs
 }, Symbol.toStringTag, { value: "Module" }));
-function sn(t) {
+function rn(t) {
   const e = t.split("/").filter((s) => s !== "."), n = [];
   return e.forEach((s) => {
     s === ".." && n.length > 0 && n[n.length - 1] !== ".." ? n.pop() : n.push(s);
   }), n.join("/");
 }
-function Us(t, e) {
-  t = sn(t), e = sn(e);
+function Hs(t, e) {
+  t = rn(t), e = rn(e);
   const n = t.split("/"), s = e.split("/");
   return t !== e && n.every((i, a) => i === s[a]);
 }
-class st extends ce {
+class it extends ce {
   constructor() {
     super(...arguments), this.DB_VERSION = 1, this.DB_NAME = "Disc", this._writeCmds = ["add", "put", "delete"], this.downloadFile = async (e) => {
       var n, s;
-      const i = an(e, e.webFetchExtra), a = await fetch(e.url, i);
+      const i = on(e, e.webFetchExtra), a = await fetch(e.url, i);
       let o;
       if (!e.progress)
         o = await a.blob();
       else if (!a?.body)
         o = new Blob();
       else {
-        const d = a.body.getReader();
-        let u = 0;
-        const h = [], f = a.headers.get("content-type"), m = parseInt(a.headers.get("content-length") || "0", 10);
+        const u = a.body.getReader();
+        let d = 0;
+        const h = [], f = a.headers.get("content-type"), g = parseInt(a.headers.get("content-length") || "0", 10);
         for (; ; ) {
-          const { done: x, value: E } = await d.read();
-          if (x)
+          const { done: b, value: S } = await u.read();
+          if (b)
             break;
-          h.push(E), u += E?.length || 0;
-          const C = {
+          h.push(S), d += S?.length || 0;
+          const E = {
             url: e.url,
-            bytes: u,
-            contentLength: m
+            bytes: d,
+            contentLength: g
           };
-          this.notifyListeners("progress", C);
+          this.notifyListeners("progress", E);
         }
-        const p = new Uint8Array(u);
-        let g = 0;
-        for (const x of h)
-          typeof x > "u" || (p.set(x, g), g += x.length);
+        const p = new Uint8Array(d);
+        let y = 0;
+        for (const b of h)
+          typeof b > "u" || (p.set(b, y), y += b.length);
         o = new Blob([p.buffer], { type: f || void 0 });
       }
       return { path: (await this.writeFile({
@@ -2657,7 +2694,7 @@ class st extends ce {
       throw this.unavailable("This browser doesn't support IndexedDB");
     return new Promise((e, n) => {
       const s = indexedDB.open(this.DB_NAME, this.DB_VERSION);
-      s.onupgradeneeded = st.doUpgrade, s.onsuccess = () => {
+      s.onupgradeneeded = it.doUpgrade, s.onsuccess = () => {
         this._db = s.result, e(s.result);
       }, s.onerror = () => n(s.error), s.onblocked = () => {
         console.warn("db blocked");
@@ -2676,8 +2713,8 @@ class st extends ce {
   async dbRequest(e, n) {
     const s = this._writeCmds.indexOf(e) !== -1 ? "readwrite" : "readonly";
     return this.initDb().then((i) => new Promise((a, o) => {
-      const u = i.transaction(["FileStorage"], s).objectStore("FileStorage")[e](...n);
-      u.onsuccess = () => a(u.result), u.onerror = () => o(u.error);
+      const d = i.transaction(["FileStorage"], s).objectStore("FileStorage")[e](...n);
+      d.onsuccess = () => a(d.result), d.onerror = () => o(d.error);
     }));
   }
   async dbIndexRequest(e, n, s) {
@@ -2721,9 +2758,9 @@ class st extends ce {
     if (await this.dbRequest("get", [c]) === void 0) {
       const f = c.indexOf("/", 1);
       if (f !== -1) {
-        const m = c.substr(f);
+        const g = c.substr(f);
         await this.mkdir({
-          path: m,
+          path: g,
           directory: e.directory,
           recursive: a
         });
@@ -2731,13 +2768,13 @@ class st extends ce {
     }
     if (!i && !(s instanceof Blob) && (s = s.indexOf(",") >= 0 ? s.split(",")[1] : s, !this.isBase64String(s)))
       throw Error("The supplied data is not valid base64 content.");
-    const u = Date.now(), h = {
+    const d = Date.now(), h = {
       path: n,
       folder: c,
       type: "file",
       size: s instanceof Blob ? s.size : s.length,
-      ctime: u,
-      mtime: u,
+      ctime: d,
+      mtime: d,
       content: s
     };
     return await this.dbRequest("put", [h]), {
@@ -2754,15 +2791,15 @@ class st extends ce {
     let s = e.data;
     const i = e.encoding, a = n.substr(0, n.lastIndexOf("/")), o = Date.now();
     let c = o;
-    const d = await this.dbRequest("get", [n]);
-    if (d && d.type === "directory")
+    const u = await this.dbRequest("get", [n]);
+    if (u && u.type === "directory")
       throw Error("The supplied path is a directory.");
     if (await this.dbRequest("get", [a]) === void 0) {
       const f = a.indexOf("/", 1);
       if (f !== -1) {
-        const m = a.substr(f);
+        const g = a.substr(f);
         await this.mkdir({
-          path: m,
+          path: g,
           directory: e.directory,
           recursive: !0
         });
@@ -2770,10 +2807,10 @@ class st extends ce {
     }
     if (!i && !this.isBase64String(s))
       throw Error("The supplied data is not valid base64 content.");
-    if (d !== void 0) {
-      if (d.content instanceof Blob)
+    if (u !== void 0) {
+      if (u.content instanceof Blob)
         throw Error("The occupied entry contains a Blob object which cannot be appended to.");
-      d.content !== void 0 && !i ? s = btoa(atob(d.content) + atob(s)) : s = d.content + s, c = d.ctime;
+      u.content !== void 0 && !i ? s = btoa(atob(u.content) + atob(s)) : s = u.content + s, c = u.ctime;
     }
     const h = {
       path: n,
@@ -2820,15 +2857,15 @@ class st extends ce {
         recursive: s
       });
     }
-    const d = Date.now(), u = {
+    const u = Date.now(), d = {
       path: n,
       folder: i,
       type: "directory",
       size: 0,
-      ctime: d,
-      mtime: d
+      ctime: u,
+      mtime: u
     };
-    await this.dbRequest("put", [u]);
+    await this.dbRequest("put", [d]);
   }
   /**
    * Remove a directory
@@ -2843,9 +2880,9 @@ class st extends ce {
     const c = await this.readdir({ path: n, directory: s });
     if (c.files.length !== 0 && !i)
       throw Error("Folder is not empty");
-    for (const d of c.files) {
-      const u = `${n}/${d.name}`;
-      (await this.stat({ path: u, directory: s })).type === "file" ? await this.deleteFile({ path: u, directory: s }) : await this.rmdir({ path: u, directory: s, recursive: i });
+    for (const u of c.files) {
+      const d = `${n}/${u.name}`;
+      (await this.stat({ path: d, directory: s })).type === "file" ? await this.deleteFile({ path: d, directory: s }) : await this.rmdir({ path: d, directory: s, recursive: i });
     }
     await this.dbRequest("delete", [a]);
   }
@@ -2936,38 +2973,38 @@ class st extends ce {
     if (!i || !a)
       throw Error("Both to and from must be provided");
     s || (s = o);
-    const c = this.getPath(o, a), d = this.getPath(s, i);
-    if (c === d)
+    const c = this.getPath(o, a), u = this.getPath(s, i);
+    if (c === u)
       return {
-        uri: d
+        uri: u
       };
-    if (Us(c, d))
+    if (Hs(c, u))
       throw Error("To path cannot contain the from path");
-    let u;
+    let d;
     try {
-      u = await this.stat({
+      d = await this.stat({
         path: i,
         directory: s
       });
     } catch {
-      const g = i.split("/");
-      g.pop();
-      const x = g.join("/");
-      if (g.length > 0 && (await this.stat({
-        path: x,
+      const y = i.split("/");
+      y.pop();
+      const b = y.join("/");
+      if (y.length > 0 && (await this.stat({
+        path: b,
         directory: s
       })).type !== "directory")
         throw new Error("Parent directory of the to path is a file");
     }
-    if (u && u.type === "directory")
+    if (d && d.type === "directory")
       throw new Error("Cannot overwrite a directory with a file");
     const h = await this.stat({
       path: a,
       directory: o
-    }), f = async (p, g, x) => {
-      const E = this.getPath(s, p), C = await this.dbRequest("get", [E]);
-      C.ctime = g, C.mtime = x, await this.dbRequest("put", [C]);
-    }, m = h.ctime ? h.ctime : Date.now();
+    }), f = async (p, y, b) => {
+      const S = this.getPath(s, p), E = await this.dbRequest("get", [S]);
+      E.ctime = y, E.mtime = b, await this.dbRequest("put", [E]);
+    }, g = h.ctime ? h.ctime : Date.now();
     switch (h.type) {
       case "file": {
         const p = await this.readFile({
@@ -2978,35 +3015,35 @@ class st extends ce {
           path: a,
           directory: o
         });
-        let g;
-        !(p.data instanceof Blob) && !this.isBase64String(p.data) && (g = Je.UTF8);
-        const x = await this.writeFile({
+        let y;
+        !(p.data instanceof Blob) && !this.isBase64String(p.data) && (y = Ze.UTF8);
+        const b = await this.writeFile({
           path: i,
           directory: s,
           data: p.data,
-          encoding: g
+          encoding: y
         });
-        return n && await f(i, m, h.mtime), x;
+        return n && await f(i, g, h.mtime), b;
       }
       case "directory": {
-        if (u)
+        if (d)
           throw Error("Cannot move a directory over an existing object");
         try {
           await this.mkdir({
             path: i,
             directory: s,
             recursive: !1
-          }), n && await f(i, m, h.mtime);
+          }), n && await f(i, g, h.mtime);
         } catch {
         }
         const p = (await this.readdir({
           path: a,
           directory: o
         })).files;
-        for (const g of p)
+        for (const y of p)
           await this._copy({
-            from: `${a}/${g.name}`,
-            to: `${i}/${g.name}`,
+            from: `${a}/${y.name}`,
+            to: `${i}/${y.name}`,
             directory: o,
             toDirectory: s
           }, n);
@@ -3017,7 +3054,7 @@ class st extends ce {
       }
     }
     return {
-      uri: d
+      uri: u
     };
   }
   isBase64String(e) {
@@ -3028,12 +3065,12 @@ class st extends ce {
     }
   }
 }
-st._debug = !0;
-const Vs = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+it._debug = !0;
+const Ws = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  FilesystemWeb: st
+  FilesystemWeb: it
 }, Symbol.toStringTag, { value: "Module" }));
-class Hs extends ce {
+class zs extends ce {
   async canShare() {
     return typeof navigator > "u" || !navigator.share ? { value: !1 } : { value: !0 };
   }
@@ -3047,7 +3084,7 @@ class Hs extends ce {
     }), {};
   }
 }
-const Ks = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Gs = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  ShareWeb: Hs
+  ShareWeb: zs
 }, Symbol.toStringTag, { value: "Module" }));
