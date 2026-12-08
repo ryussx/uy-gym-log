@@ -890,6 +890,12 @@
             <option value="__custom">Other…</option>
           </select>
         </label>
+        <label>Location
+          <select id="location" title="Where the set is done. Different anchors and rigs are not comparable, so each location keeps its own bests">
+            <option value="">—</option>
+            <option value="__custom">Add…</option>
+          </select>
+        </label>
         <label style="max-width:90px">Links <select id="links" title="Carabiners / hooks / shackles between anchor and handle"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
         <label style="max-width:130px">External load (kg) <input type="number" id="extKg" min="0" max="500" step="0.5" value="0" title="Weighted vest, belt, dumbbell held — not measured by the scale" /></label>
         <label style="max-width:170px">Offset (kg) <span style="display:flex;gap:4px"><input type="number" id="offsetKg" min="0" max="500" step="0.1" value="0" title="Subtracted from every reading — e.g. your body weight when hanging from the scale" /><button type="button" id="btnOffsetNow" class="sm ghost" title="Use the current reading as the offset">Set from current</button></span></label>
@@ -1017,6 +1023,9 @@
         <button id="btnSetMax" class="sm">Save</button>
       </div>
 
+      <h3>Locations</h3>
+      <p class="help">Each location keeps its own previous peak, all-time best and target zone, because a different anchor or rig is a different lift. Renaming updates every set recorded there, in the Gym Log too.</p>
+      <div id="locationList" class="exlist"></div>
       <h3>Exercises</h3>
       <div id="exList" class="exlist"></div>
       <div class="row"><input type="text" id="newEx" placeholder="New exercise name" /><button id="btnAddEx" class="sm">Add</button></div>
@@ -1802,11 +1811,11 @@ function applyRenames() {
 }
 applyRenames();
 
-function renameExerciseEverywhere(oldName, newName) {
+function renameExerciseEverywhere(oldName, newName, silent) {
   oldName = (oldName || '').trim(); newName = (newName || '').trim();
   if (!oldName || !newName || oldName === newName) return false;
   const exists = findExerciseStrict(newName);
-  if (exists && !confirm(`"${newName}" already exists. Merge "${oldName}" into it? All history from both will be combined under "${newName}".`)) return false;
+  if (exists && !silent && !confirm(`"${newName}" already exists. Merge "${oldName}" into it? All history from both will be combined under "${newName}".`)) return false;
   const def = findExercise(oldName);
   let builtIn = false;
   for (const cat in LIBRARY) if (LIBRARY[cat].some(e => e.name === oldName)) { builtIn = true; LIBRARY[cat] = LIBRARY[cat].filter(e => e.name !== oldName); }
@@ -1837,7 +1846,7 @@ function renameExerciseEverywhere(oldName, newName) {
   for (const h of state.history) fix(h);
   fix(state.active);
   saveState();
-  if (window.ForceLab && window.ForceLab.renameExercise) window.ForceLab.renameExercise(oldName, newName);
+  if (!silent && window.ForceLab && window.ForceLab.renameExercise) window.ForceLab.renameExercise(oldName, newName);
   return true;
 }
 let pickerCallback = null;
@@ -3244,6 +3253,8 @@ window.GymLog = {
     state.custom.push({ name, track: "reps", category: "Force Lab" }); saveState(); return true;
   },
   renameExercise(oldName, newName) { return renameExerciseEverywhere(oldName, newName); },
+  // exact-name rename/merge of one Force variant (e.g. after a location rename) — no prompts, no callback into the Force tab
+  renameVariant(oldName, newName) { return renameExerciseEverywhere(oldName, newName, true); },
   removeExercise(name) {
     const i = state.custom.findIndex(e => e.name === name); if (i < 0) return false;
     state.custom.splice(i, 1); saveState(); return true;

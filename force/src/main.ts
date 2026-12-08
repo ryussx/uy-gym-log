@@ -111,6 +111,7 @@ function applyRepRules(mine: SetRecord[]) {
 }
 
 // ---------- header ----------
+function locationValue() { const v = $<HTMLSelectElement>("location").value; return v === "__custom" ? "" : v; }
 function handleValue() { const v = $<HTMLSelectElement>("handle").value; return v === "__custom" ? "" : v; }
 function linksValue() { return Math.max(1, Math.floor(Number($<HTMLSelectElement>("links").value) || 1)); }
 let rawKg = 0;
@@ -119,7 +120,7 @@ function extKgValue() { return Math.max(0, Math.round((Number($<HTMLInputElement
 function updateHeader() {
   const ex = $<HTMLSelectElement>("exercise").value || "Choose exercise";
   const side = $<HTMLSelectElement>("side").value, mode = $<HTMLSelectElement>("protocol").value, con = $<HTMLSelectElement>("contraction").value;
-  $("hdrExName").textContent = $<HTMLSelectElement>("exercise").value ? displayName(ex, side, con, handleValue(), linksValue(), extKgValue()) : ex;
+  $("hdrExName").textContent = $<HTMLSelectElement>("exercise").value ? displayName(ex, side, con, handleValue(), linksValue(), extKgValue(), locationValue()) : ex;
   $("hdrExMeta").textContent = mode;
 }
 
@@ -147,7 +148,7 @@ async function init() {
   renderHistory();
   renderSettings();
   bindUI();
-  drawLoop();
+  requestAnimationFrame(drawLoop);
   voice.enabled = $<HTMLInputElement>("voiceOn").checked;
 }
 
@@ -199,15 +200,15 @@ function readParams(): Record<string, number> {
 async function refreshExerciseContext() {
   const ex = $<HTMLSelectElement>("exercise").value;
   const side = $<HTMLSelectElement>("side").value;
-  const con = $<HTMLSelectElement>("contraction").value, hd = handleValue(), lk = linksValue(), ek = extKgValue();
-  const mine = sets.filter((s) => sameVariant(s, ex, side, con, hd, lk, ek));
+  const con = $<HTMLSelectElement>("contraction").value, hd = handleValue(), lk = linksValue(), ek = extKgValue(), lc = locationValue();
+  const mine = sets.filter((s) => sameVariant(s, ex, side, con, hd, lk, ek, lc));
   lastSetForExercise = mine.length ? mine[mine.length - 1] : null;
   bestOutputForExercise = mine.reduce((m, s) => Math.max(m, s.output), 0);
   const maxes = await store.maxes(); maxesCache = maxes;
   // reference for the target zone: all-time best peak, last set's peak, or a recorded Max test
   const bestPeakEver = mine.reduce((m, s) => Math.max(m, s.peak), 0);
   const ref = $<HTMLSelectElement>("zoneRef").value;
-  currentMax = ref === "last" ? (lastSetForExercise?.peak ?? 0) : ref === "maxtest" ? (maxes[variantKey(ex, side, con, hd, lk, ek)]?.kg ?? 0) : Math.max(maxes[variantKey(ex, side, con, hd, lk, ek)]?.kg ?? 0, bestPeakEver);
+  currentMax = ref === "last" ? (lastSetForExercise?.peak ?? 0) : ref === "maxtest" ? (maxes[variantKey(ex, side, con, hd, lk, ek, lc)]?.kg ?? 0) : Math.max(maxes[variantKey(ex, side, con, hd, lk, ek, lc)]?.kg ?? 0, bestPeakEver);
   applyRepRules(mine);
   // previous peak for this exact variant, visible before the set starts
   if (!recorder.recording) {
@@ -224,7 +225,7 @@ async function refreshExerciseContext() {
   }
   $("zoneMax").textContent = currentMax ? `(${ref === "last" ? "last" : ref === "maxtest" ? "max test" : "best"} ${currentMax.toFixed(1)} kg → ${zoneKg().lo.toFixed(1)}–${zoneKg().hi.toFixed(1)} kg)` : (ref === "maxtest" ? "(no Max test for this exercise yet)" : "(no previous set for this exercise yet)");
   $("sGoal").textContent = bestOutputForExercise ? fmt(bestOutputForExercise) : "–";
-  chart.opts.ghost = ghostOn ? (lastSetForExercise?.samples ?? null) : null;
+  chart.opts.ghost = ghostOn && lastSetForExercise ? (lastSetForExercise.samples ?? await store.samples(lastSetForExercise.id)) : null;
   chart.opts.zone = zoneActive() ? zoneKg() : null;
   if (!recorder.recording) { chart.opts.marks = []; }
 }
@@ -420,7 +421,7 @@ async function stopSet() {
   const side = $<HTMLSelectElement>("side").value as SetRecord["side"];
   const mode = $<HTMLSelectElement>("protocol").value;
   const contraction = $<HTMLSelectElement>("contraction").value as Contraction;
-  const rec = recorder.finish({ exercise: ex, side, mode, contraction, handle: handleValue(), links: linksValue(), extKg: extKgValue(), offsetKg: offsetValue() });
+  const rec = recorder.finish({ exercise: ex, side, mode, contraction, handle: handleValue(), links: linksValue(), extKg: extKgValue(), offsetKg: offsetValue(), location: locationValue() });
   // default the logged reps to the auto-detected count; the user can change it before/after saving
   if (rec && rec.manualReps === undefined && (rec.reps?.length ?? 0) >= 2) rec.manualReps = rec.reps!.length;
   lastFinished = rec; // Train chart now shows the whole set
@@ -432,7 +433,7 @@ async function stopSet() {
   if (!rec) return;
   // Max test: record the best 5-second effort as the new max
   if (mode === "maxtest" && rec.peak > 0) {
-    await store.setMax(variantKey(ex, side, contraction, handleValue(), linksValue(), extKgValue()), rec.peak);
+    await store.setMax(variantKey(ex, side, contraction, handleValue(), linksValue(), extKgValue(), locationValue()), rec.peak);
     voice.say(`New max ${rec.peak.toFixed(0)} kilos`, true);
   }
   await store.saveSet(rec);
@@ -471,7 +472,7 @@ function startCallouts() {
 function stopCallouts() { if (secTimer) clearInterval(secTimer); secTimer = null; }
 
 function lockInputs(lock: boolean) {
-  for (const id of ["exercise", "side", "protocol", "contraction", "handle", "links", "extKg", "offsetKg", "preCount"]) ($(id) as HTMLSelectElement).disabled = lock;
+  for (const id of ["exercise", "side", "protocol", "contraction", "handle", "location", "links", "extKg", "offsetKg", "preCount"]) ($(id) as HTMLSelectElement).disabled = lock;
 }
 
 function setBanner(cue: string, name: string, time: string) {
@@ -515,16 +516,16 @@ async function showSummary(rec: SetRecord) {
   }
   let lr = "";
   if (other) {
-    const bestOf = (sd: string) => sets.filter((s) => sameVariant(s, rec.exercise, sd, rec.contraction, rec.handle, rec.links, rec.extKg)).reduce((m, s) => Math.max(m, s.peak), 0);
-    const a = Math.max(maxes[variantKey(rec.exercise, rec.side, rec.contraction, rec.handle, rec.links, rec.extKg)]?.kg ?? 0, bestOf(rec.side)) || undefined;
-    const b = Math.max(maxes[variantKey(rec.exercise, other, rec.contraction, rec.handle, rec.links, rec.extKg)]?.kg ?? 0, bestOf(other)) || undefined;
+    const bestOf = (sd: string) => sets.filter((s) => sameVariant(s, rec.exercise, sd, rec.contraction, rec.handle, rec.links, rec.extKg, rec.location)).reduce((m, s) => Math.max(m, s.peak), 0);
+    const a = Math.max(maxes[variantKey(rec.exercise, rec.side, rec.contraction, rec.handle, rec.links, rec.extKg, rec.location)]?.kg ?? 0, bestOf(rec.side)) || undefined;
+    const b = Math.max(maxes[variantKey(rec.exercise, other, rec.contraction, rec.handle, rec.links, rec.extKg, rec.location)]?.kg ?? 0, bestOf(other)) || undefined;
     if (a && b) {
       const gap = ((Math.abs(a - b) / Math.max(a, b)) * 100).toFixed(0);
       lr = line("Left/right gap", `${gap}% (L ${fmt(rec.side === "left" ? a : b)} / R ${fmt(rec.side === "left" ? b : a)})`, Number(gap) > 10 ? `<span class="badge warn">asymmetry</span>` : `<span class="badge good">balanced</span>`);
     }
   }
   const box = $("summary");
-  box.innerHTML = `<h4>${esc(displayName(rec.exercise, rec.side, rec.contraction, rec.handle, rec.links, rec.extKg))} · ${rec.mode}</h4>${lines.join("")}${lr}${reps}
+  box.innerHTML = `<h4>${esc(displayName(rec.exercise, rec.side, rec.contraction, rec.handle, rec.links, rec.extKg, rec.location))} · ${rec.mode}</h4>${lines.join("")}${lr}${reps}
     ${setEditorHtml(rec, "sum")}`;
   box.classList.remove("hidden");
   bindSetEditor(rec, "sum", async () => { await refreshExerciseContext(); renderHistory(); });
@@ -570,13 +571,21 @@ function delta(now: number, prev?: number) {
 }
 
 // ---------- draw loop ----------
-function drawLoop() {
+// The chart is redrawn at ~15 fps and the metrics/rep detection (which walk every sample of the set)
+// at 4×/s, instead of once per screen refresh: a long set used to get heavier every second and
+// could stall the WebView. Nothing is drawn while the Train tab is hidden.
+let lastDraw = 0, lastMetrics = 0, lastSampleCount = -1;
+function drawLoop(now = performance.now()) {
+  requestAnimationFrame(drawLoop);
+  if (!$("tab-train").classList.contains("active") || document.visibilityState !== "visible") return;
+  if (now - lastDraw < 66) return;
+  lastDraw = now;
   const samples = recorder.current();
   const el = recorder.recording ? recorder.elapsed() : (lastFinished?.durationS ?? recorder.elapsed());
   $("liveKg").textContent = liveKg.toFixed(1);
   $("elapsed").textContent = fmtT(el);
-  chart.draw(samples, el, liveKg);
-  if (recorder.recording && samples.length > 2) {
+  if (recorder.recording && samples.length > 2 && now - lastMetrics >= 250 && samples.length !== lastSampleCount) {
+    lastMetrics = now; lastSampleCount = samples.length;
     const m = computeMetrics(samples);
     $("sPeak").textContent = fmt(m.peak);
     $("sAvg").textContent = fmt(m.avg);
@@ -592,7 +601,7 @@ function drawLoop() {
     $("sReps").textContent = reps.length ? String(reps.length) : "–";
     $("dReps").textContent = reps.length ? `last ${reps[reps.length - 1].peak.toFixed(0)} kg` : "";
   }
-  requestAnimationFrame(drawLoop);
+  chart.draw(samples, el, liveKg);
 }
 
 // ---------- history ----------
@@ -604,7 +613,7 @@ function renderHistory() {
   const list = sets.filter((s) => !f || s.exercise === f).slice().sort((a, b) => performedAt(b) - performedAt(a) || b.startedAt - a.startedAt);
   $("histBody").innerHTML = list.map((s) => `<tr data-id="${s.id}" class="${selectedHist?.id === s.id ? "sel" : ""}">
       <td>${new Date(performedAt(s)).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</td>
-      <td>${esc(displayName(s.exercise, s.side, s.contraction, s.handle, s.links, s.extKg))}</td>
+      <td>${esc(displayName(s.exercise, s.side, s.contraction, s.handle, s.links, s.extKg, s.location))}</td>
       <td>${s.mode}</td><td>${repsFor(s)}</td><td>${fmtT(s.durationS)}</td><td>${fmt(s.peak)}</td><td>${fmt(s.avg)}</td><td>${fmt(s.output)}</td><td>${s.inroad.toFixed(0)}%</td>
       <td><button data-del="${s.id}">✕</button></td></tr>`).join("") || `<tr><td colspan="10" class="muted">No sets yet.</td></tr>`;
   $("histBody").querySelectorAll<HTMLTableRowElement>("tr[data-id]").forEach((tr) => {
@@ -637,12 +646,12 @@ function renderHistory() {
   drawProgress(f ? list.slice().reverse() : []);
 }
 
-function showHistDetail() {
+async function showHistDetail() {
   const s = selectedHist;
   const box = $("histDetail");
   if (!s) { box.classList.add("hidden"); return; }
   box.classList.remove("hidden");
-  box.innerHTML = `<h4>${esc(displayName(s.exercise, s.side, s.contraction, s.handle, s.links, s.extKg))} · ${new Date(s.startedAt).toLocaleString()}</h4>
+  box.innerHTML = `<h4>${esc(displayName(s.exercise, s.side, s.contraction, s.handle, s.links, s.extKg, s.location))} · ${new Date(s.startedAt).toLocaleString()}</h4>
     <div class="chartwrap small"><canvas id="histCanvas"></canvas></div>
     ${line("Peak", `${fmt(s.peak)} kg`)}${line("Intensity", `${fmt(s.avg)} kg`)}${line("Output", fmt(s.output))}${line("Inroad", `${s.inroad.toFixed(0)}%`)}
     ${line("Reps (logged)", String(repsFor(s)))}
@@ -653,12 +662,13 @@ function showHistDetail() {
     ${setEditorHtml(s, "hist")}
     <div class="actions-inline" style="margin-top:8px"><button class="sm" id="btnUseGhost">Use as ghost trace</button><button class="sm ghost" id="btnSetCsv">Export samples CSV</button></div>`;
   bindSetEditor(s, "hist", async () => { renderHistory(); await refreshExerciseContext(); });
+  const samples = s.samples ?? await store.samples(s.id);
   const c = new ForceChart($<HTMLCanvasElement>("histCanvas"));
   c.opts.windowS = Math.max(10, Math.ceil(s.durationS / 10) * 10);
-  c.opts.peaks = detectReps(s.samples).map((r) => ({ t: r.peakT ?? r.startS, kg: r.peak }));
-  c.draw(s.samples, s.durationS, 0);
-  $("btnUseGhost").onclick = () => { ghostOn = true; localStorage.setItem("ufl.ghostOn", "1"); $<HTMLInputElement>("ghostOn").checked = true; chart.opts.ghost = s.samples; switchTab("train"); };
-  $("btnSetCsv").onclick = () => exportText(`set-${s.id}.csv`, samplesCSV(s), "text/csv");
+  c.opts.peaks = detectReps(samples).map((r) => ({ t: r.peakT ?? r.startS, kg: r.peak }));
+  c.draw(samples, s.durationS, 0);
+  $("btnUseGhost").onclick = () => { ghostOn = true; localStorage.setItem("ufl.ghostOn", "1"); $<HTMLInputElement>("ghostOn").checked = true; chart.opts.ghost = samples; switchTab("train"); };
+  $("btnSetCsv").onclick = () => exportText(`set-${s.id}.csv`, samplesCSV(samples), "text/csv");
 }
 
 /** Progress chart: peak and intensity per set over time for the filtered exercise. */
@@ -694,13 +704,39 @@ function drawProgress(list: SetRecord[]) {
 async function renderSettings() {
   const maxes = await store.maxes();
   const rows = Object.entries(maxes).map(([k, v]) => {
-    const [ex, side, con, hd, lk, ek] = k.split("|");
-    return `<tr><td>${esc(displayName(ex, "both", con, hd, Number((lk ?? "").replace("L", "")) || 0, Number((ek ?? "").replace("E", "")) || 0))}</td><td>${side}</td><td>${fmt(v.kg)}</td><td>${new Date(v.at).toLocaleDateString()}</td><td><button data-mdel="${esc(k)}">✕</button></td></tr>`;
+    const parts = k.split("|"); const loc = parts.find((x) => x.startsWith("@"))?.slice(1);
+    const [ex, side, con, hd, lk, ek] = parts.filter((x) => !x.startsWith("@"));
+    return `<tr><td>${esc(displayName(ex, "both", con, hd, Number((lk ?? "").replace("L", "")) || 0, Number((ek ?? "").replace("E", "")) || 0, loc))}</td><td>${side}</td><td>${fmt(v.kg)}</td><td>${new Date(v.at).toLocaleDateString()}</td><td><button data-mdel="${esc(k)}">✕</button></td></tr>`;
   });
   $("maxBody").innerHTML = rows.join("") || `<tr><td colspan="5" class="muted">No maxes yet.</td></tr>`;
   $("maxBody").querySelectorAll<HTMLButtonElement>("button[data-mdel]").forEach((b) => (b.onclick = async () => {
     await store.deleteMax(b.dataset.mdel!);
     renderSettings(); refreshExerciseContext();
+  }));
+  const locs: string[] = JSON.parse(localStorage.getItem("ufl.locations") ?? "[]");
+  // a location rename/removal changes the full exercise name of every set logged under it, in Gym Log too
+  const relocate = async (old: string, nn: string) => {
+    const h = host();
+    const names = new Map<string, string>();
+    for (const s of sets) if (s.location === old) names.set(displayName(s.exercise, s.side, s.contraction, s.handle, s.links, s.extKg, old), displayName(s.exercise, s.side, s.contraction, s.handle, s.links, s.extKg, nn || undefined));
+    for (const [a, b] of names) h?.renameVariant?.(a, b);
+    await store.renameLocation(old, nn); sets = await store.sets();
+    exercises = h?.exerciseNames() ?? exercises; fillExerciseSelects();
+    (window as any).__fillLocations?.(); renderSettings(); renderHistory(); await refreshExerciseContext();
+  };
+  $("locationList").innerHTML = locs.length ? locs.map((l) => `<span>${esc(l)}<button data-lren="${esc(l)}" title="Rename">✎</button><button data-ldel="${esc(l)}">✕</button></span>`).join("") : `<span class="muted">No locations yet — add one from the Train tab.</span>`;
+  $("locationList").querySelectorAll<HTMLButtonElement>("button[data-lren]").forEach((b) => (b.onclick = async () => {
+    const old = b.dataset.lren!; const n = (prompt(`Rename location "${old}" to:`, old) ?? "").trim(); if (!n || n === old) return;
+    localStorage.setItem("ufl.locations", JSON.stringify([...new Set(locs.map((l) => (l === old ? n : l)))]));
+    if (localStorage.getItem("ufl.location") === old) localStorage.setItem("ufl.location", n);
+    await relocate(old, n);
+  }));
+  $("locationList").querySelectorAll<HTMLButtonElement>("button[data-ldel]").forEach((b) => (b.onclick = async () => {
+    const old = b.dataset.ldel!;
+    if (!confirm(`Remove location "${old}"? Sets recorded there keep their history but lose the location tag (and merge with the "no location" variant), here and in the Gym Log.`)) return;
+    localStorage.setItem("ufl.locations", JSON.stringify(locs.filter((l) => l !== old)));
+    if (localStorage.getItem("ufl.location") === old) localStorage.setItem("ufl.location", "");
+    await relocate(old, "");
   }));
   $("exList").innerHTML = exercises.map((e) => `<span>${esc(e)}<button data-xren="${esc(e)}" title="Rename">✎</button><button data-xdel="${esc(e)}">✕</button></span>`).join("");
   $("exList").querySelectorAll<HTMLButtonElement>("button[data-xren]").forEach((b) => (b.onclick = async () => {
@@ -725,7 +761,7 @@ function bindUI() {
   document.querySelectorAll<HTMLButtonElement>(".fl-tabs button").forEach((b) => (b.onclick = () => switchTab(b.dataset.tab!)));
   // header shows the current exercise; tap to change
   $("hdrExercise").onclick = () => { if (!recorder.recording) openPickerFor($<HTMLSelectElement>("exercise")); };
-  for (const id of ["exercise", "side", "protocol", "contraction", "handle", "links", "extKg"]) $(id).addEventListener("change", updateHeader);
+  for (const id of ["exercise", "side", "protocol", "contraction", "handle", "location", "links", "extKg"]) $(id).addEventListener("change", updateHeader);
   updateHeader();
   // scale chooser (Settings → Scale)
   const knownScales: Record<string, string> = JSON.parse(localStorage.getItem("ufl.scales") ?? "{}");
@@ -875,6 +911,26 @@ function bindUI() {
     }
     localStorage.setItem("ufl.handle", hsel.value); updateHeader(); refreshExerciseContext();
   };
+  // location: remembered across sets (you train in one place per session); "Add…" asks for a name
+  const lsel = $<HTMLSelectElement>("location");
+  const fillLocations = () => {
+    const cur = localStorage.getItem("ufl.location") ?? "";
+    const list: string[] = JSON.parse(localStorage.getItem("ufl.locations") ?? "[]");
+    lsel.innerHTML = `<option value="">—</option>${list.map((l) => `<option>${esc(l)}</option>`).join("")}<option value="__custom">Add…</option>`;
+    lsel.value = list.includes(cur) ? cur : "";
+  };
+  fillLocations();
+  lsel.onchange = () => {
+    if (lsel.value === "__custom") {
+      const n = (prompt("Location name (e.g. Home, Gym, Office)") ?? "").trim();
+      if (!n) { fillLocations(); return; }
+      const list: string[] = JSON.parse(localStorage.getItem("ufl.locations") ?? "[]");
+      if (!list.includes(n)) { list.push(n); localStorage.setItem("ufl.locations", JSON.stringify(list)); }
+      localStorage.setItem("ufl.location", n); fillLocations();
+    } else localStorage.setItem("ufl.location", lsel.value);
+    updateHeader(); refreshExerciseContext();
+  };
+  (window as any).__fillLocations = fillLocations;
   $("protocol").onchange = () => renderParams();
   $("params").oninput = () => ($("protocolHelp").textContent = buildProtocol($<HTMLSelectElement>("protocol").value, readParams()).describe);
   for (const id of ["zoneOn", "zoneLo", "zoneHi"]) $(id).oninput = refreshExerciseContext;

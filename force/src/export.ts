@@ -6,16 +6,16 @@ import { repsFor, performedAt, type SetRecord } from "./metrics";
 import { variationFor } from "./store";
 
 export function toCSV(sets: SetRecord[]): string {
-  const head = ["id", "date_performed", "recorded_at", "exercise", "side", "contraction", "handle", "links", "external_kg", "offset_kg", "lowest_kg", "left_peak", "right_peak", "left_reps", "right_reps", "mode", "duration_s", "peak_kg", "avg_kg", "output_kgs", "inroad_pct", "reps", "auto_reps", "rep_peaks"];
+  const head = ["id", "date_performed", "recorded_at", "exercise", "side", "contraction", "handle", "location", "links", "external_kg", "offset_kg", "lowest_kg", "left_peak", "right_peak", "left_reps", "right_reps", "mode", "duration_s", "peak_kg", "avg_kg", "output_kgs", "inroad_pct", "reps", "auto_reps", "rep_peaks"];
   const rows = sets.map((s) => [
-    s.id, isoDate(performedAt(s)), new Date(s.startedAt).toISOString(), q(s.exercise), s.side, s.contraction ?? "complete", q(s.handle ?? ""), s.links ?? 0, s.extKg ?? 0, s.offsetKg ?? 0, s.low ?? 0, s.sides?.left?.peak ?? "", s.sides?.right?.peak ?? "", s.sides?.left?.reps ?? "", s.sides?.right?.reps ?? "", s.mode, s.durationS.toFixed(1),
+    s.id, isoDate(performedAt(s)), new Date(s.startedAt).toISOString(), q(s.exercise), s.side, s.contraction ?? "complete", q(s.handle ?? ""), q(s.location ?? ""), s.links ?? 0, s.extKg ?? 0, s.offsetKg ?? 0, s.low ?? 0, s.sides?.left?.peak ?? "", s.sides?.right?.peak ?? "", s.sides?.left?.reps ?? "", s.sides?.right?.reps ?? "", s.mode, s.durationS.toFixed(1),
     s.peak, s.avg, s.output, s.inroad, repsFor(s), s.reps?.length ?? 0, q((s.reps ?? []).map((r) => r.peak).join(" ")),
   ].join(","));
   return [head.join(","), ...rows].join("\n");
 }
 
-export function samplesCSV(s: SetRecord): string {
-  return ["t_s,kg", ...s.samples.map((p) => `${p.t.toFixed(2)},${p.kg.toFixed(2)}`)].join("\n");
+export function samplesCSV(samples: NonNullable<SetRecord["samples"]>): string {
+  return ["t_s,kg", ...samples.map((p) => `${p.t.toFixed(2)},${p.kg.toFixed(2)}`)].join("\n");
 }
 
 function q(v: string) { return `"${v.replace(/"/g, '""')}"`; }

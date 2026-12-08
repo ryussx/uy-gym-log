@@ -5,21 +5,24 @@ export type Contraction = "complete" | "concentric" | "eccentric";
 export const SIDE_LABEL: Record<string, string> = { both: "", left: "Left", right: "Right", altLR: "Alt L→R", altRL: "Alt R→L" };
 export const CONTRACTION_LABEL: Record<string, string> = { complete: "", concentric: "Concentric", eccentric: "Eccentric" };
 /** Display name with how it was performed, e.g. "SR Chest Press — Right, Eccentric". */
-export function displayName(exercise: string, side: string, contraction?: string, handle?: string, links?: number, extKg?: number) {
-  const parts = [handle?.trim() ?? "", SIDE_LABEL[side] ?? "", CONTRACTION_LABEL[contraction ?? "complete"] ?? "", (links ?? 0) > 1 ? `${links} links` : "", extKg ? `+${extKg} kg` : ""].filter(Boolean);
+export function displayName(exercise: string, side: string, contraction?: string, handle?: string, links?: number, extKg?: number, location?: string) {
+  const parts = [handle?.trim() ?? "", SIDE_LABEL[side] ?? "", CONTRACTION_LABEL[contraction ?? "complete"] ?? "", (links ?? 0) > 1 ? `${links} links` : "", extKg ? `+${extKg} kg` : "", location?.trim() ? `@ ${location.trim()}` : ""].filter(Boolean);
   return parts.length ? `${exercise} — ${parts.join(", ")}` : exercise;
 }
 /** Key for maxes / comparisons. Complete contraction keeps the legacy "exercise|side" key. */
-export function variantKey(exercise: string, side: string, contraction?: string, handle?: string, links?: number, extKg?: number) {
+export function variantKey(exercise: string, side: string, contraction?: string, handle?: string, links?: number, extKg?: number, location?: string) {
   const c = contraction ?? "complete", h = handle?.trim() ?? "", l = (links ?? 0) > 1 ? links! : 0, e = extKg ?? 0;
   let k = c === "complete" && !h && !l && !e ? `${exercise}|${side}` : `${exercise}|${side}|${c}`;
   if (h || l || e) k += `|${h}`;
   if (l || e) k += `|${l}L`;
   if (e) k += `|${e}E`;
+  // location is appended only when set, so every pre-location key stays valid
+  const loc = location?.trim() ?? "";
+  if (loc) k += `|@${loc}`;
   return k;
 }
-export function sameVariant(s: SetRecord, exercise: string, side: string, contraction?: string, handle?: string, links?: number, extKg?: number) {
-  return s.exercise === exercise && s.side === side && (s.contraction ?? "complete") === (contraction ?? "complete") && (s.handle ?? "") === (handle?.trim() ?? "") && Math.max(1, s.links ?? 1) === Math.max(1, links ?? 1) && (s.extKg ?? 0) === (extKg ?? 0);
+export function sameVariant(s: SetRecord, exercise: string, side: string, contraction?: string, handle?: string, links?: number, extKg?: number, location?: string) {
+  return s.exercise === exercise && s.side === side && (s.contraction ?? "complete") === (contraction ?? "complete") && (s.handle ?? "") === (handle?.trim() ?? "") && Math.max(1, s.links ?? 1) === Math.max(1, links ?? 1) && (s.extKg ?? 0) === (extKg ?? 0) && (s.location ?? "") === (location?.trim() ?? "");
 }
 
 export interface SetRecord {
@@ -28,6 +31,7 @@ export interface SetRecord {
   side: "both" | "left" | "right" | "altLR" | "altRL";
   contraction?: Contraction; // undefined = complete
   handle?: string; // bar, rings, straps… (empty = unspecified)
+  location?: string; // where it was done — different rigs/anchors are not comparable (empty = unspecified)
   sides?: SidesStats; // per-side metrics for alternating sets
   links?: number; // connectors (carabiners, hooks, shackles) in the rig; 0 = unspecified
   extKg?: number; // external load worn/held (vest, belt), separate from scale force
@@ -36,7 +40,7 @@ export interface SetRecord {
   mode: string; // free | hold | ramp | reps | maxtest | critical
   startedAt: number;
   durationS: number;
-  samples: { t: number; kg: number }[]; // t = seconds from start
+  samples?: { t: number; kg: number }[]; // t = seconds from start; stored separately, load with store.samples(id)
   peak: number;
   avg: number; // "intensity"
   output: number; // kg·s, force integrated over time
@@ -117,7 +121,7 @@ export class SetRecorder {
     return this.samples;
   }
 
-  finish(meta: { exercise: string; side: SetRecord["side"]; mode: string; contraction?: Contraction; handle?: string; links?: number; extKg?: number; offsetKg?: number }): SetRecord | null {
+  finish(meta: { exercise: string; side: SetRecord["side"]; mode: string; contraction?: Contraction; handle?: string; links?: number; extKg?: number; offsetKg?: number; location?: string }): SetRecord | null {
     this.recording = false;
     const s = this.samples;
     if (s.length < 3) return null;
@@ -128,6 +132,7 @@ export class SetRecorder {
       side: meta.side,
       contraction: meta.contraction ?? "complete",
       handle: meta.handle?.trim() || undefined,
+      location: meta.location?.trim() || undefined,
       links: meta.links || undefined,
       extKg: meta.extKg || undefined,
       offsetKg: meta.offsetKg || undefined,
