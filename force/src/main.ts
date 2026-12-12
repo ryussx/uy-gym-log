@@ -6,7 +6,7 @@ import { buildProtocol, expand, ProtocolRunner, type Phase } from "./protocols";
 import { sounds, Voice, spokenCount } from "./audio";
 import { Capacitor } from "@capacitor/core";
 import { KeepAwake } from "@capacitor-community/keep-awake";
-import { store } from "./store";
+import { store, type MaxMap } from "./store";
 import { exportText, toCSV, samplesCSV, isoDate } from "./export";
 import { CamPreview } from "./camera";
 import { host, toHostSet, seedHostExercises } from "./bridge";
@@ -1029,6 +1029,29 @@ init();
 // Host hook: called by Gym Log when the Force view becomes visible.
 (window as any).ForceLab = {
   onShow() { chart.resize(); autoConnect(); },
+  // backup: everything the Force tab stores (curves included) so a Gym Log backup carries it
+  async exportData() {
+    const all = await store.sets();
+    const withCurves = [] as SetRecord[];
+    for (const s of all) withCurves.push({ ...s, samples: await store.samples(s.id) });
+    return { sets: withCurves, maxes: await store.maxes(), exercises: await store.exercises(), locations: JSON.parse(localStorage.getItem("ufl.locations") ?? "[]") };
+  },
+  // restore: merge=true adds what is missing (sets by id, higher max per variant), merge=false replaces
+  async importData(data: any, merge: boolean) {
+    if (!data || typeof data !== "object") return { added: 0, skipped: 0 };
+    const inSets: SetRecord[] = Array.isArray(data.sets) ? data.sets : [];
+    let added = 0, skipped = 0;
+    if (!merge) { for (const s of await store.sets()) await store.deleteSet(s.id); for (const k of Object.keys(await store.maxes())) await store.deleteMax(k); }
+    const have = new Set((await store.sets()).map((s) => s.id));
+    for (const s of inSets) { if (have.has(s.id)) { skipped++; continue; } await store.saveSet(s); have.add(s.id); added++; }
+    const curMax = await store.maxes();
+    for (const [k, v] of Object.entries((data.maxes ?? {}) as MaxMap)) if (!curMax[k] || curMax[k].kg < v.kg) await store.setMax(k, v.kg);
+    if (Array.isArray(data.exercises)) await store.saveExercises([...new Set([...(merge ? await store.exercises() : []), ...data.exercises])]);
+    if (Array.isArray(data.locations)) { const cur: string[] = merge ? JSON.parse(localStorage.getItem("ufl.locations") ?? "[]") : []; localStorage.setItem("ufl.locations", JSON.stringify([...new Set([...cur, ...data.locations])])); (window as any).__fillLocations?.(); }
+    sets = await store.sets(); maxesCache = await store.maxes();
+    exercises = host()?.exerciseNames() ?? exercises; fillExerciseSelects(); renderSettings(); renderHistory(); await refreshExerciseContext();
+    return { added, skipped };
+  },
   // called by the host after it renamed an exercise in its own data
   renameExercise(oldName: string, newName: string) { applyRenameToForceData(oldName, newName).then(async () => { exercises = host()?.exerciseNames() ?? exercises; fillExerciseSelects(); renderSettings(); renderHistory(); await refreshExerciseContext(); }); },
 };

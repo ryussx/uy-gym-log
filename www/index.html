@@ -3161,7 +3161,10 @@ function backupClipboardFallback(json) {
 }
 
 document.getElementById('btnExportData').onclick = async () => {
-  const json = JSON.stringify(state, null, 2);
+  // the backup also carries the Force tab's data (sets, curves, maxes), under "force"
+  let force = null;
+  try { if (window.ForceLab && window.ForceLab.exportData) force = await window.ForceLab.exportData(); } catch (e) {}
+  const json = JSON.stringify(force ? { ...state, force } : state, null, 2);
   const filename = `gym-log-backup-${todayISO()}.json`;
   const Cap = window.Capacitor;
   const isNative = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
@@ -3213,19 +3216,70 @@ document.getElementById('importFile').addEventListener('change', (e) => {
   const f = e.target.files[0];
   if (!f) return;
   const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const parsed = JSON.parse(reader.result);
-      if (!confirm('This will replace your current data. Continue?')) return;
-      state = parsed;
+  reader.onload = async () => {
+    let parsed;
+    try { parsed = JSON.parse(reader.result); if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.history)) throw 0; }
+    catch (err) { toast("INVALID FILE"); return; }
+    const { force, ...incoming } = parsed;
+    const merge = await askImportMode(incoming.history.length);
+    if (merge === null) return;
+    if (merge) {
+      const r = mergeImportedState(incoming);
+      let f = { added: 0, skipped: 0 };
+      try { if (force && window.ForceLab && window.ForceLab.importData) f = await window.ForceLab.importData(force, true); } catch (e) {}
+      saveState(); renderWorkout(); if (currentView === 'history') renderHistory();
+      alert(`Merged.\nSessions: ${r.newSessions} added, ${r.mergedSessions} combined with a same-day session, ${r.sameSessions} already present.\nSets added: ${r.newSets}. Exercises added: ${r.newExercises}.` + (force ? `\nForce sets: ${f.added} added, ${f.skipped} already present.` : ''));
+    } else {
+      state = incoming;
+      if (!state.history) state.history = [];
+      if (!state.custom) state.custom = [];
       editingHistoryId = state.editingHistoryId || null;
       saveState();
+      try { if (force && window.ForceLab && window.ForceLab.importData) await window.ForceLab.importData(force, false); } catch (e) {}
       toast("IMPORTED");
       renderWorkout();
-    } catch (err) { toast("INVALID FILE"); }
+    }
   };
   reader.readAsText(f);
 });
+// Replace or merge? Resolves true (merge), false (replace) or null (cancelled).
+function askImportMode(n) {
+  return new Promise((resolve) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'modal-backdrop open';
+    wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px';
+    wrap.innerHTML = `<div style="background:var(--card,#1a1a1a);border:1px solid var(--line,#333);border-radius:12px;padding:18px;max-width:360px;width:100%">
+      <div class="sec-head" style="margin-bottom:8px">IMPORT BACKUP</div>
+      <p class="help" style="margin:0 0 14px">The file has ${n} session${n === 1 ? '' : 's'}. How do you want to import it?</p>
+      <button class="btn" id="impMerge" style="width:100%;margin-bottom:8px">MERGE INTO EXISTING</button>
+      <p class="help" style="margin:0 0 12px">Keeps everything on this phone and adds what is missing. Same-day sessions are combined; nothing is duplicated.</p>
+      <button class="btn ghost" id="impReplace" style="width:100%;margin-bottom:8px">REPLACE EVERYTHING</button>
+      <p class="help" style="margin:0 0 12px">Deletes this phone's history and uses the file instead.</p>
+      <button class="btn ghost" id="impCancel" style="width:100%">CANCEL</button></div>`;
+    document.body.appendChild(wrap);
+    const done = (v) => { wrap.remove(); resolve(v); };
+    wrap.querySelector('#impMerge').onclick = () => done(true);
+    wrap.querySelector('#impReplace').onclick = () => { done(confirm('This will replace all data on this phone. Continue?') ? false : null); };
+    wrap.querySelector('#impCancel').onclick = () => done(null);
+  });
+}
+// Add an imported state to the current one without removing anything.
+// Sessions: by id (already here → skipped), else folded into a same-date session (sets deduped by id), else added.
+function mergeImportedState(inc) {
+  const r = { newSessions: 0, mergedSessions: 0, sameSessions: 0, newSets: 0, newExercises: 0 };
+  const countSets = (s) => (s.exercises || []).reduce((n, e) => n + (e.sets || []).length, 0);
+  for (const sess of (inc.history || [])) {
+    if (!sess || !sess.id) continue;
+    if (state.history.some(h => h.id === sess.id)) { r.sameSessions++; continue; }
+    const same = state.history.find(h => h.date === sess.date);
+    if (same) { const before = countSets(same); mergeSessionInto(same, sess); const n = countSets(same) - before; r.newSets += n; if (n) r.mergedSessions++; else r.sameSessions++; }
+    else { state.history.push(JSON.parse(JSON.stringify(sess))); r.newSets += countSets(sess); r.newSessions++; }
+  }
+  for (const c of (inc.custom || [])) if (c && c.name && !state.custom.some(x => x.name === c.name)) { state.custom.push(c); r.newExercises++; }
+  if (inc.renames) { if (!state.renames) state.renames = {}; for (const k in inc.renames) if (!state.renames[k]) state.renames[k] = inc.renames[k]; applyRenames(); }
+  sortHistory();
+  return r;
+}
 // ---- Force Lab (built-in) host API ----
 // The Force tab (www/force/force.js) calls these: shared exercise list and automatic
 // logging of every force set into that day's session (one session per date).
